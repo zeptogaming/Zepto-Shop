@@ -1,0 +1,79 @@
+h1{
+   body {
+    margin: 0;
+    font-family: Arial;
+    background: #0f0f0f;
+    color: white;
+}
+
+header {
+    background: #000;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background: #111;
+    text-align: center;
+    padding: 10px;
+}
+
+nav a {
+    color: white;
+    margin: 15px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: red;
+}
+
+.hero {
+    text-align: center;
+    padding: 50px;
+    background: linear-gradient(45deg, black, red);
+}
+
+.hero button {
+    padding: 10px 20px;
+    border: none;
+    background: red;
+    color: white;
+    cursor: pointer;
+}
+
+.products {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px;
+}
+
+.card {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    width: 200px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card span {
+    display: block;
+    margin: 10px 0;
+    color: red;
+    font-size: 18px;
+}
+
+.card button {
+    background: red;
+    border: none;
+    padding: 10px;
+    color: white;
+    cursor: pointer;
+} color: red;
+}
