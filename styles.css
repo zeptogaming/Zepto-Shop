@@ -7,47 +7,36 @@
 }
 
 body {
-    background-color: #0f0c29; /* Tünd göy/qara fon */
-    color: white;
+    background-color: #05070a;
+    color: #ffffff;
     overflow-x: hidden;
     line-height: 1.6;
 }
 
-/* Böyük Gradient Fon */
+/* Dinamik Gradient Fon Effekti */
 .background-glow {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at 50% 50%, #24243e 0%, #0f0c29 100%);
+    background: radial-gradient(circle at 50% -20%, #1e2a4a 0%, #05070a 100%);
     z-index: -1;
 }
 
-.background-glow::before {
-    content: '';
-    position: absolute;
-    top: -20%;
-    left: -10%;
-    width: 600px;
-    height: 600px;
-    background: rgba(111, 66, 193, 0.3);
-    filter: blur(120px);
-    border-radius: 50%;
-}
-
+/* Konteyner - Sağ və soldan məsafəni bu tənzimləyir */
 .container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 40px; /* Kenarlardan güvenli boşluk */
 }
 
 /* Header & Nav */
 header {
-    padding: 20px 0;
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px 20px;
+    background: rgba(0, 0, 0, 0.9);
+    border-bottom: 2px solid #00d2ff;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -60,161 +49,188 @@ header .container {
 }
 
 .logo {
-    font-weight: 800;
-    letter-spacing: 2px;
+    font-weight: 900;
+    letter-spacing: 3px;
     font-size: 24px;
+    text-transform: uppercase;
+    flex-shrink: 0;
 }
 
 .logo span {
     color: #00d2ff;
+    text-shadow: 0 0 10px #00d2ff;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
 }
 
 nav a {
-    color: white;
+    color: #ffffff;
     text-decoration: none;
-    margin-left: 25px;
-    font-weight: 400;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
     transition: 0.3s;
+    white-space: nowrap;
 }
 
 nav a:hover {
     color: #00d2ff;
+    text-shadow: 0 0 10px #00d2ff;
 }
 
 /* Hero Section */
 .hero {
     text-align: center;
-    padding: 100px 20px;
-    background: linear-gradient(to bottom, rgba(0,0,0,0), #0f0c29);
+    padding: 100px 0;
 }
 
 .hero h2 {
-    font-size: 3rem;
-    font-weight: 800;
-    margin-bottom: 15px;
+    font-size: clamp(2rem, 5vw, 3.5rem); /* Ekran ölçüsünə görə avtomatik kiçilir */
+    font-weight: 900;
+    margin-bottom: 20px;
+    text-transform: uppercase;
 }
 
 .hero h2 span {
-    background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+    background: linear-gradient(90deg, #00d2ff, #9d50bb);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .hero p {
-    font-size: 1.2rem;
-    color: #ccc;
-    margin-bottom: 30px;
+    font-size: 1.1rem;
+    color: #8f9bb3;
+    max-width: 800px;
+    margin: 0 auto 40px;
 }
 
-.btn-main {
-    padding: 15px 40px;
-    font-size: 18px;
-    font-weight: 600;
-    color: white;
-    background: linear-gradient(45deg, #00d2ff, #92fe9d);
-    border: none;
-    border-radius: 50px;
-    cursor: pointer;
-    transition: 0.3s transform;
-    box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3);
-}
-
-.btn-main:hover {
-    transform: scale(1.05);
-}
-
-/* Məhsul Kartları (Glassmorphism) */
+/* Məhsullar Bölməsi */
 .products {
+    margin: 0 20px;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 30px;
-    padding: 50px 0;
+    padding: 60px 0; /* Üst və alt boşluq */
 }
 
+/* Kartlar */
 .card {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 20px;
-    padding: 30px;
+    background: #0f1218;
+    border: 1px solid #1e242e;
+    border-radius: 12px;
+    padding: 40px 25px;
     text-align: center;
     position: relative;
-    transition: 0.4s;
-    backdrop-filter: blur(5px);
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .card:hover {
     transform: translateY(-10px);
     border-color: #00d2ff;
-    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 40px rgba(0, 210, 255, 0.2);
 }
 
 .card-badge {
     position: absolute;
-    top: 15px;
-    right: 15px;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
     background: #ff416c;
+    color: white;
     font-size: 10px;
-    padding: 4px 10px;
-    border-radius: 20px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 4px;
     text-transform: uppercase;
 }
 
-.card h3 {
-    margin-bottom: 15px;
-    font-size: 22px;
-}
-
 .price {
-    font-size: 28px;
-    font-weight: 800;
+    font-size: 32px;
+    font-weight: 900;
     color: #00d2ff;
-    margin-bottom: 20px;
+    margin: 20px 0;
 }
 
 .card ul {
     list-style: none;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
     text-align: left;
-    color: #bbb;
 }
 
 .card ul li {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     font-size: 14px;
+    color: #8f9bb3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .card ul li::before {
-    content: '✓ ';
-    color: #92fe9d;
+    content: '▶';
+    color: #00d2ff;
+    font-size: 10px;
 }
 
-.contact {
-    font-size: 12px;
-    color: #888;
-    margin-bottom: 15px;
+/* Düymələr */
+.btn-main {
+    display: inline-block;
+    padding: 18px 50px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #000;
+    background: linear-gradient(45deg, #00d2ff, #92fe9d);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s;
+    animation: pulse-animation 2s infinite;
 }
 
 .btn-card {
     width: 100%;
     padding: 12px;
     background: transparent;
-    border: 1px solid #00d2ff;
-    color: white;
-    border-radius: 10px;
+    border: 2px solid #1e242e;
+    color: #ffffff;
+    border-radius: 6px;
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 700;
+    text-transform: uppercase;
     transition: 0.3s;
 }
 
 .btn-card:hover {
     background: #00d2ff;
     color: #000;
+    border-color: #00d2ff;
 }
 
 /* Footer */
 footer {
     text-align: center;
-    padding: 50px;
-    color: #555;
-    font-size: 14px;
+    padding: 60px 0;
+    color: #434d5e;
+    border-top: 1px solid #1e242e;
+}
+
+/* Animasiyalar */
+@keyframes pulse-animation {
+    0% { box-shadow: 0 0 0 0px rgba(0, 210, 255, 0.7); }
+    70% { box-shadow: 0 0 0 20px rgba(0, 210, 255, 0); }
+    100% { box-shadow: 0 0 0 0px rgba(0, 210, 255, 0); }
+}
+
+/* Mobil Uyğunluq */
+@media (max-width: 768px) {
+    .container { padding: 0 20px; }
+    header .container { flex-direction: column; gap: 15px; }
+    nav { gap: 10px; }
+    .hero { padding: 60px 0; }
 }
