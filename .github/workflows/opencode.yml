@@ -37,6 +37,13 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+      - name: Install fallback plugin
+        run: |
+          mkdir -p "$HOME/.config/opencode"
+          if [ ! -d "$HOME/.config/opencode/node_modules/opencode-runtime-fallback" ]; then
+            npm install --prefix "$HOME/.config/opencode" opencode-runtime-fallback
+          fi
+
       - name: Run OpenCode
         uses: anomalyco/opencode/github@latest
         env:
@@ -67,6 +74,13 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Install fallback plugin
+        run: |
+          mkdir -p "$HOME/.config/opencode"
+          if [ ! -d "$HOME/.config/opencode/node_modules/opencode-runtime-fallback" ]; then
+            npm install --prefix "$HOME/.config/opencode" opencode-runtime-fallback
+          fi
 
       - name: Run OpenCode on issue
         uses: anomalyco/opencode/github@latest
