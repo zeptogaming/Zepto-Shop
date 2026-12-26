@@ -20,7 +20,7 @@ jobs:
       contains(github.event.comment.body, '/opencode') ||
       contains(github.event.comment.body, '/oc')
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     permissions:
       id-token: write
       contents: write
@@ -58,7 +58,7 @@ jobs:
   opencode-issue:
     if: github.event_name == 'issues'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     permissions:
       id-token: write
       contents: write
@@ -92,8 +92,16 @@ jobs:
           model: opencode/muse-ember-1.1-free
           use_github_token: true
           prompt: |
+            Read AGENTS.md in the repo root first and follow its work-system rules.
             Review this newly opened issue.
-            If there is a clear, safe fix or implementation, make the changes
-            on a new branch and open a pull request.
-            Otherwise, reply on the issue with a short explanation of what is
-            needed. Do not make unrelated changes.
+            If PLAN.md exists in the repo root and this issue asks to start
+            executing it, then execute every task in PLAN.md step by step to
+            the last detail without waiting for further approval. Do not
+            silently skip tasks; note any task you could not complete, and
+            why, in the final report. When finished, append a detailed report
+            to AGENTS.md (date, work done, files changed, checks performed,
+            problems encountered), commit everything, and open a pull request.
+            Otherwise, keep normal triage: if there is a clear, safe fix or
+            implementation, make the changes on a new branch and open a pull
+            request. Otherwise, reply on the issue with a short explanation
+            of what is needed. Do not make unrelated changes.
