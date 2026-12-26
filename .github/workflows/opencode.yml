@@ -7,6 +7,10 @@ on:
     types: [created]
   issues:
     types: [opened]
+  # GITHUB_TOKEN ile şərh yazmaq növbəti workflow-u başlatmır (GitHub rekursiya
+  # qoruyucusu); davam sessiyası bu repository_dispatch ilə işə düşür.
+  repository_dispatch:
+    types: [opencode-continue]
 
 jobs:
   # Issue/PR şərhində /opencode və ya /oc yazıldıqda işə düşür.
@@ -20,7 +24,7 @@ jobs:
       contains(github.event.comment.body, '/opencode') ||
       contains(github.event.comment.body, '/oc')
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     permissions:
       id-token: write
       contents: write
@@ -45,6 +49,7 @@ jobs:
           fi
 
       - name: Run OpenCode
+        timeout-minutes: 170
         uses: anomalyco/opencode/github@latest
         env:
           VERSION: "1.19.6"
@@ -54,11 +59,52 @@ jobs:
           model: opencode/muse-ember-1.1-free
           use_github_token: true
 
+      # PLAN.md-də [ ] tapşırıqlar qalıbsa: tərəqqini yadda saxla, issue-yə
+      # davam şərhini yaz və repository_dispatch ilə yeni sessiyanı başlat.
+      # (GITHUB_TOKEN şərhi özü workflow başlatmır; əsl tetik dispetch-dir.)
+      - name: Continue PLAN.md if unfinished tasks remain
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || github.event.client_payload.issue_number }}
+        run: |
+          if [ -z "$ISSUE_NUMBER" ] || [ ! -f PLAN.md ]; then
+            echo "No issue context or no PLAN.md; nothing to continue."
+            exit 0
+          fi
+          if ! grep -Eq '^- \[ \]' PLAN.md; then
+            echo "PLAN.md has no unfinished [ ] tasks."
+            exit 0
+          fi
+          PROGRESS=0
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
+            PROGRESS=1
+          fi
+          if ! git diff --quiet -- PLAN.md; then
+            PROGRESS=1
+          fi
+          if [ "$PROGRESS" = "0" ]; then
+            echo "No progress made in this session; not dispatching a continuation (loop guard)."
+            exit 0
+          fi
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add PLAN.md
+          if ! git diff --cached --quiet; then
+            git commit -m "PLAN.md progress update (auto-save before continuation)"
+          fi
+          BRANCH=$(git branch --show-current)
+          git push origin HEAD || echo "::warning::Progress push failed (detached HEAD?) - dispatching continuation anyway."
+          jq -n --arg body "/opencode PLAN.md-də qalan fazaları davam et" '{body: $body}' | curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -d @- "https://api.github.com/repos/$REPO/issues/$ISSUE_NUMBER/comments" || echo "::warning::Issue comment failed."
+          jq -n --argjson n "$ISSUE_NUMBER" --arg b "$BRANCH" '{event_type: "opencode-continue", client_payload: {issue_number: $n, branch: $b}}' | curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -d @- "https://api.github.com/repos/$REPO/dispatches"
+          echo "Continuation dispatched for issue #$ISSUE_NUMBER (branch: ${BRANCH:-default})."
+
   # Yeni issue açıldıqda avtomatik işə düşür (issues hadisəsi üçün prompt məcburidir).
   opencode-issue:
-    if: github.event_name == 'issues'
+    if: github.event_name == 'issues' || github.event_name == 'repository_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     permissions:
       id-token: write
       contents: write
@@ -83,6 +129,7 @@ jobs:
           fi
 
       - name: Run OpenCode on issue
+        timeout-minutes: 170
         uses: anomalyco/opencode/github@latest
         env:
           VERSION: "1.19.6"
@@ -95,13 +142,66 @@ jobs:
             Read AGENTS.md in the repo root first and follow its work-system rules.
             Review this newly opened issue.
             If PLAN.md exists in the repo root and this issue asks to start
-            executing it, then execute every task in PLAN.md step by step to
-            the last detail without waiting for further approval. Do not
-            silently skip tasks; note any task you could not complete, and
-            why, in the final report. When finished, append a detailed report
-            to AGENTS.md (date, work done, files changed, checks performed,
-            problems encountered), commit everything, and open a pull request.
+            executing it (or to continue its remaining phases), then execute
+            the unfinished tasks in PLAN.md step by step to the last detail
+            without waiting for further approval. If a continuation branch is
+            supplied (${{ github.event.client_payload.branch }}), check out
+            that branch first; otherwise look for the open pull request
+            branch from the previous session for this issue and continue
+            there instead of restarting finished phases from the default
+            branch. Do not silently skip tasks; note any task you could not
+            complete, and why, in the final report.
+            Progress saving for long runs: keep PLAN.md checkboxes up to date
+            as you work - change "- [ ]" to "- [x]" for each phase you finish
+            (add such a checklist to PLAN.md if it does not have one), and
+            commit and push your progress after every phase so a timeout
+            cannot lose finished work. If a phase is blocked, change its
+            marker to "- [!]" and note the reason in PLAN.md instead of
+            leaving it unchecked. When all phases are finished, append a
+            detailed report to AGENTS.md (date, work done, files changed,
+            checks performed, problems encountered), commit everything, and
+            open a pull request.
             Otherwise, keep normal triage: if there is a clear, safe fix or
             implementation, make the changes on a new branch and open a pull
             request. Otherwise, reply on the issue with a short explanation
             of what is needed. Do not make unrelated changes.
+
+      # PLAN.md-də [ ] tapşırıqlar qalıbsa: tərəqqini yadda saxla, issue-yə
+      # davam şərhini yaz və repository_dispatch ilə yeni sessiyanı başlat.
+      - name: Continue PLAN.md if unfinished tasks remain
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || github.event.client_payload.issue_number }}
+        run: |
+          if [ -z "$ISSUE_NUMBER" ] || [ ! -f PLAN.md ]; then
+            echo "No issue context or no PLAN.md; nothing to continue."
+            exit 0
+          fi
+          if ! grep -Eq '^- \[ \]' PLAN.md; then
+            echo "PLAN.md has no unfinished [ ] tasks."
+            exit 0
+          fi
+          PROGRESS=0
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then
+            PROGRESS=1
+          fi
+          if ! git diff --quiet -- PLAN.md; then
+            PROGRESS=1
+          fi
+          if [ "$PROGRESS" = "0" ]; then
+            echo "No progress made in this session; not dispatching a continuation (loop guard)."
+            exit 0
+          fi
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add PLAN.md
+          if ! git diff --cached --quiet; then
+            git commit -m "PLAN.md progress update (auto-save before continuation)"
+          fi
+          BRANCH=$(git branch --show-current)
+          git push origin HEAD || echo "::warning::Progress push failed (detached HEAD?) - dispatching continuation anyway."
+          jq -n --arg body "/opencode PLAN.md-də qalan fazaları davam et" '{body: $body}' | curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -d @- "https://api.github.com/repos/$REPO/issues/$ISSUE_NUMBER/comments" || echo "::warning::Issue comment failed."
+          jq -n --argjson n "$ISSUE_NUMBER" --arg b "$BRANCH" '{event_type: "opencode-continue", client_payload: {issue_number: $n, branch: $b}}' | curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -d @- "https://api.github.com/repos/$REPO/dispatches"
+          echo "Continuation dispatched for issue #$ISSUE_NUMBER (branch: ${BRANCH:-default})."
