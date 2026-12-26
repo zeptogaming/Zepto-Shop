@@ -12,6 +12,11 @@ on:
   repository_dispatch:
     types: [opencode-continue]
 
+# QEYDA: Bulud agenti (opencode) icra zamanı qətiyyən `.github/workflows/` qovluğundakı
+# heç bir faylı dəyişdirməməz, yaratməz və toxunməz (məs. opencode.yml). GITHUB_TOKEN-un
+# `workflows` icazəsi yoxdur və belə dəyişikliklər push zamanı rədd olunur.
+# Yalnız sayt faylları və AGENTS.md-də tərtibat olunur.
+
 jobs:
   # Issue/PR şərhində /opencode və ya /oc yazıldıqda işə düşür.
   # OpenCode tapşırığı icra edir, dəyişiklikləri yeni branch + PR kimi göndərir.
@@ -165,6 +170,11 @@ jobs:
             implementation, make the changes on a new branch and open a pull
             request. Otherwise, reply on the issue with a short explanation
             of what is needed. Do not make unrelated changes.
+
+            CRITICAL: Do NOT touch any file under `.github/workflows/` (no create,
+            modify, or delete — e.g. `opencode.yml`). The `GITHUB_TOKEN` has no
+            `workflows` permission, so such changes are rejected on push and fail
+            the run. Only site files and AGENTS.md may be edited.
 
       # PLAN.md-də [ ] tapşırıqlar qalıbsa: tərəqqini yadda saxla, issue-yə
       # davam şərhini yaz və repository_dispatch ilə yeni sessiyanı başlat.

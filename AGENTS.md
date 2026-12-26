@@ -30,3 +30,5 @@ işə başlamazdan əvvəl bu qaydaları, varsa `PLAN.md` faylını oxumalıdır
   tapşırılan hissəyə müdaxilə et.
 - Heç bir API açarını və ya secreti fayla yazma.
 - Hər dəyişiklikdən sonra fayl/konfiq validasiyasını yoxla, nəticəni hesabatda göstər.
+
+- **QEYDA (bulud agenti / GitHub Actions):** icra zamanı **qətiyyən `.github/workflows/` qovluğundakı heç bir faylı dəyişdirməsin, yaratmasın və toxunmasın** (məs. `opencode.yml`). `GITHUB_TOKEN`-in `workflows` icazəsi yoxdur və belə dəyişikliklər push zamanı rədd olunur. Yalnız sayt faylları və `AGENTS.md`-də tərtibat olunur.
