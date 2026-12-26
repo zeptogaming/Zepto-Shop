@@ -1,0 +1,59 @@
+name: opencode
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  issues:
+    types: [opened]
+
+jobs:
+  # Issue/PR şərhində /opencode və ya /oc yazıldıqda işə düşür.
+  # OpenCode tapşırığı icra edir, dəyişiklikləri yeni branch + PR kimi göndərir.
+  # Yalnız pulsuz opencode modelləri işlədilir — heç bir API açarı (secret) lazım deyil.
+  # Limit (429/quota) xətası olarsa opencode.json-dakı fallback zənciri növbəti pulsuz modeli işə salır.
+  opencode:
+    if: |
+      contains(github.event.comment.body, '/opencode') ||
+      contains(github.event.comment.body, '/oc')
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Run OpenCode
+        uses: anomalyco/opencode/github@latest
+        with:
+          model: opencode/muse-ember-1.1-free
+
+  # Yeni issue açıldıqda avtomatik işə düşür (issues hadisəsi üçün prompt məcburidir).
+  opencode-issue:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Run OpenCode on issue
+        uses: anomalyco/opencode/github@latest
+        with:
+          model: opencode/muse-ember-1.1-free
+          prompt: |
+            Review this newly opened issue.
+            If there is a clear, safe fix or implementation, make the changes
+            on a new branch and open a pull request.
+            Otherwise, reply on the issue with a short explanation of what is
+            needed. Do not make unrelated changes.

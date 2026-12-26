@@ -1,0 +1,5590 @@
+/* ===== Zepto Shop ===== */
+
+:root {
+  --bg: #07070d;
+  --bg-2: #0c0d17;
+  --card: #12131f;
+  --card-2: #171929;
+  --line: rgba(255, 255, 255, .08);
+  --text: #eef0ff;
+  --muted: #9aa0c0;
+  --neon: #00f0ff;
+  --neon-2: #a855ff;
+  --neon-3: #ff2d9b;
+  --wa: #25d366;
+  --radius: 16px;
+  --heading: "Plus Jakarta Sans", sans-serif;
+  --gradient: linear-gradient(120deg, var(--neon), var(--neon-2));
+  --coin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23e99809'/%3E%3Ccircle cx='24' cy='24' r='21.5' fill='%23ffd66a'/%3E%3Ccircle cx='24' cy='24' r='17.7' fill='%23ffa300' stroke='%23ed9000'/%3E%3Cpath fill='white' d='M25 12h4c.4 3.7 2.6 6.1 6 6.6v4.1a12 12 0 0 1-6-2.3v9a8.2 8.2 0 1 1-8.2-8.2h1.1v4.2a4.1 4.1 0 1 0 3.1 4V12Z'/%3E%3C/svg%3E");
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+[hidden] { display: none !important; }
+
+body {
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  font-size: clamp(0.85rem, 1vw, 0.95rem);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  color: white;
+  background: var(--neon-2);
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-inline: clamp(14px, 3vw, 24px);
+}
+
+section[id] { scroll-margin-top: 80px; }
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--neon);
+  outline-offset: 4px;
+}
+
+/* Arxa fon */
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(168,85,255,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,240,255,.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 60% at 50% 0%,
+    #000 40%, transparent
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 60% at 50% 0%,
+    #000 40%, transparent
+  );
+}
+
+.bg-glow {
+  position: fixed;
+  z-index: -2;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: .5;
+  pointer-events: none;
+}
+
+.glow-1 {
+  top: -180px;
+  left: -120px;
+  width: 520px;
+  height: 520px;
+  background: var(--neon-2);
+}
+
+.glow-2 {
+  top: 320px;
+  right: -160px;
+  width: 480px;
+  height: 480px;
+  background: var(--neon);
+  opacity: .35;
+}
+
+/* Düymələr */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: 600 .95rem/1.6 "Inter", sans-serif;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform .18s,
+    box-shadow .25s,
+    background-color .25s;
+}
+
+.btn-primary,
+.btn-wa {
+  font-family: var(--heading);
+  font-weight: 700;
+}
+
+.btn-primary {
+  background: var(--gradient);
+  color: #04040a;
+  box-shadow: 0 0 24px rgba(0,240,255,.35);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.btn-wa {
+  background: var(--wa);
+  color: #04120a;
+  box-shadow: 0 0 22px rgba(37,211,102,.35);
+}
+
+.btn-lg {
+  padding: 16px 40px;
+  font-size: 1.1rem;
+}
+
+.wa-icon { font-size: 1.1em; }
+
+/* Başlıq və menyu */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(7,7,13,.8);
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: clamp(64px, 4.5vw, 70px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.logo-mark {
+  font-size: 1.5rem;
+  filter: drop-shadow(0 0 8px var(--neon));
+}
+
+.logo-img {
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: 100%;
+  filter: drop-shadow(0 0 10px rgba(168,85,255,.45));
+}
+
+.logo-text {
+  color: var(--text);
+  font: 800 1.3rem/1.3 var(--heading);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+.logo-accent { color: var(--neon); }
+.header-cta { padding: 9px 18px; }
+
+.nav {
+  display: flex;
+  gap: 28px;
+}
+
+.nav a {
+  position: relative;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--gradient);
+}
+
+.nav a:hover { color: var(--muted); }
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover::after { width: 100%; }
+}
+
+/* Mobil menyu düyməsi */
+
+.burger {
+  display: none;
+  flex: 0 0 44px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.burger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+.burger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.burger.open span:nth-child(2) { opacity: 0; }
+
+.burger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Əsas səhifə */
+
+.hero {
+  position: relative;
+  padding: 90px 0 70px;
+  text-align: center;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 26px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--neon);
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.hero-badge-icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+
+.hero-title {
+  margin-bottom: 22px;
+  font: 800 clamp(2.4rem, 6vw, 4rem)/1.15 var(--heading);
+  letter-spacing: -.03em;
+}
+
+.grad-text {
+  background: linear-gradient(
+    120deg,
+    var(--neon),
+    var(--neon-2),
+    var(--neon-3)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  max-width: 640px;
+  margin: 0 auto 36px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.hero-actions,
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.hero-actions {
+  gap: 14px;
+  margin-bottom: 56px;
+}
+
+.hero-stats { gap: 48px; }
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-num,
+.card-price .amount {
+  font-family: var(--heading);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-num { font-size: 2.2rem; }
+
+.stat-label {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 500;
+}
+
+/* Bölmələr və kateqoriyalar */
+
+.section { padding: 80px 0; }
+
+.section-alt {
+  background: var(--bg-2);
+  border-block: 1px solid var(--line);
+}
+
+.section-head {
+  max-width: 640px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--neon-3);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin: 12px 0 14px;
+  font: 800 clamp(1.7rem, 4vw, 2.4rem)/1.3 var(--heading);
+  letter-spacing: -.02em;
+}
+
+.section-desc {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.catalog-view { padding-top: 36px; }
+.games,
+.cards {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 22px;
+}
+
+.game {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: 220px;
+  padding: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.game-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-position: center;
+  background-size: cover;
+  opacity: .85;
+}
+
+.game-emoji,
+.game-name,
+.game-tag,
+.game-link {
+  position: relative;
+  z-index: 2;
+}
+
+.game-emoji {
+  display: flex;
+  align-items: center;
+  height: 1.6em;
+  margin-bottom: auto;
+  font-size: 2.6rem;
+}
+
+.game-name {
+  margin-bottom: 4px;
+  font: 700 1.35rem/1.5 var(--heading);
+}
+
+.game-tag {
+  margin-bottom: 12px;
+  color: rgba(238,240,255,.82);
+  font-size: .88rem;
+}
+
+.game-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--neon);
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+/* TikTok Jeton nişanı */
+
+.jeton-icon {
+  display: inline-block;
+  background: var(--coin) center / contain no-repeat;
+}
+
+/* Oyun paketləri */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 26px 22px;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.card-emoji {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 2.4rem;
+}
+
+.card-tier {
+  margin-bottom: 6px;
+  font: 700 1.25rem/1.5 var(--heading);
+  letter-spacing: -.01em;
+}
+
+.card-type {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 500;
+}
+
+.card-price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: auto 0 20px;
+}
+
+.card-price .amount {
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+.card-price .cur {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.card .btn { width: 100%; }
+
+.package-link {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.ribbon {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  right: -34px;
+  padding: 4px 40px;
+  transform: rotate(45deg);
+  background: var(--neon-3);
+  color: white;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+/* TikTok Jeton paketləri */
+
+.jeton-panel {
+  grid-column: 1 / -1;
+  width: min(100%, 680px);
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.jeton-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.jeton-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.jeton-package {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.jeton-icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+
+.jeton-icon > svg,
+.jeton-icon > img {
+  display: none;
+}
+
+.jeton-price {
+  color: #7aefa6;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.jeton-order {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 5px 14px;
+  border: 1px solid #ad85ff;
+  border-radius: 10px;
+  background: #6532a9;
+  color: white;
+  font: 700 .9rem/1.2 var(--heading);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.jeton-row:focus-within {
+  border-color: var(--neon-2);
+}
+
+.jeton-instructions {
+  margin-top: 20px;
+  padding: 18px;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.jeton-instructions h2 {
+  margin-bottom: 6px;
+  font: 700 1.1rem/1.4 var(--heading);
+}
+
+.jeton-instructions p {
+  color: var(--muted);
+}
+
+/* Niyə biz və FAQ */
+
+.features-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 20px;
+}
+
+.feature {
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+.feature h3 {
+  margin-bottom: 10px;
+  font: 700 1.2rem/1.5 var(--heading);
+}
+
+.feature p {
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color .25s, box-shadow .25s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .faq-item:hover {
+    border-color: rgba(168,85,255,.3);
+  }
+}
+
+.faq-item[open] {
+  border-color: rgba(168,85,255,.55);
+  box-shadow: 0 8px 32px rgba(168,85,255,.18);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  list-style: none;
+  cursor: pointer;
+  font: 700 1.05rem/1.5 var(--heading);
+  overflow-wrap: anywhere;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  flex-shrink: 0;
+  color: var(--neon);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  padding: 0 22px 20px;
+  color: var(--muted);
+  font-size: .97rem;
+  overflow-wrap: anywhere;
+}
+
+/* Əlaqə və footer */
+
+.cta {
+  padding: 80px 0;
+  border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--bg), var(--bg-2));
+  text-align: center;
+}
+
+.cta-title {
+  margin-bottom: 15px;
+  font: 800 2.5rem/1.3 var(--heading);
+}
+
+.cta-sub {
+  margin-bottom: 30px;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.footer {
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  text-align: center;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer .logo-img { height: 64px; }
+
+.footer-text {
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.footer-copy {
+  color: rgba(255,255,255,.5);
+  font-size: .85rem;
+}
+
+/* WhatsApp düyməsi */
+
+.fab-wa {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--wa);
+  color: white;
+  font-size: 24px;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(37,211,102,.4);
+  transition: transform .2s;
+}
+
+/* Paket məlumat səhifəsi */
+
+.details-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.details-main {
+  flex: 1;
+  padding-bottom: 80px;
+}
+
+.details-hero {
+  padding: 64px 0 24px;
+  text-align: center;
+}
+
+.details-hero .hero-title {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  overflow-wrap: anywhere;
+}
+
+.details-hero .hero-sub {
+  margin-bottom: 24px;
+}
+
+.back-button {
+  flex-shrink: 0;
+  padding: 10px 18px;
+}
+
+.cards.single-package {
+  grid-template-columns: minmax(0, 440px);
+  justify-content: center;
+}
+
+@media (min-width: 1100px) {
+  .cards.pubg-package-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cards.pubg-package-grid > .package-link:nth-child(5) {
+    grid-column: 2;
+  }
+
+  .cards.pubg-package-grid > .package-link:nth-child(6) {
+    grid-column: 3;
+  }
+}
+
+.product-detail { padding: 40px 28px; }
+.product-detail .card-emoji { font-size: 3.5rem; }
+.product-detail .card-tier { font-size: 1.6rem; }
+.product-detail .card-price .amount { font-size: 1.4rem; }
+
+.category-contact {
+  grid-column: 1 / -1;
+  padding: 32px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: center;
+}
+
+.category-contact p {
+  margin-bottom: 24px;
+  color: var(--muted);
+}
+
+.category-contact > a:not(.btn) {
+  color: var(--neon);
+}
+
+.product-detail .config-description {
+  width: 100%;
+  margin: 6px 0 24px;
+  padding: 20px;
+  border: 1px solid rgba(168,85,255,.42);
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    rgba(120,65,205,.17),
+    rgba(0,210,255,.07)
+  );
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  text-align: left;
+}
+
+.config-description-title {
+  margin-bottom: 14px;
+  font: 800 1.06rem/1.5 var(--heading);
+}
+
+.config-description-list {
+  display: grid;
+  gap: 7px;
+  list-style: none;
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+.config-description-extra {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.13);
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.product-detail .config-card-price {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 0;
+}
+
+.config-price-label {
+  margin-right: 2px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.product-detail .config-card-price .cur { font-size: 1rem; }
+
+/* Hover effektləri */
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:hover,
+  .package-link:hover .btn-primary {
+    box-shadow: 0 0 36px rgba(168,85,255,.55);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--neon);
+    color: var(--neon);
+  }
+
+  .btn-wa:hover {
+    box-shadow: 0 0 34px rgba(37,211,102,.6);
+  }
+
+  .fab-wa:hover {
+    transform: scale(1.1);
+  }
+
+  .game:hover {
+    box-shadow: 0 16px 50px rgba(0,240,255,.18);
+  }
+
+  .package-link:hover {
+    border-color: rgba(168,85,255,.45);
+    box-shadow: 0 16px 50px rgba(168,85,255,.18);
+  }
+
+  .jeton-row:hover {
+    border-color: var(--neon-2);
+    background: var(--card-2);
+  }
+
+  .jeton-order:hover {
+    background: #7944ba;
+  }
+}
+
+@media (min-width: 769px) {
+  .nav a,
+  .nav a:visited,
+  .nav a:hover,
+  .nav a:focus,
+  .nav a:focus-visible,
+  .nav a:active {
+    color: var(--muted);
+    transition: none;
+  }
+
+  .header .container.header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    max-width: none;
+    padding-inline: 12px;
+  }
+
+  .header-inner > .logo {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .header-inner > .nav {
+    grid-column: 2;
+    justify-self: center;
+    gap: 24px;
+  }
+
+  .header-inner > .nav a {
+    font-size: .95rem;
+  }
+
+  .header-inner > .header-cta,
+  .header-inner > .back-button {
+    grid-column: 3;
+    justify-self: end;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 899px) {
+  .header-inner > .nav {
+    gap: 10px;
+  }
+
+  .header-inner > .nav a {
+    font-size: .9rem;
+  }
+}
+
+/* Mobil görünüş */
+
+@media (max-width: 768px) {
+  .header-inner {
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .header .logo,
+  .header .burger {
+    position: static !important;
+  }
+
+  .logo-img { height: 38px; }
+  .footer .logo-img { height: 56px; }
+  .header-cta { display: none !important; }
+  .burger { display: flex; }
+
+  .nav {
+    display: none !important;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    max-height: calc(100vh - 72px);
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    padding: 12px 20px 20px;
+    background: var(--bg-2);
+    border-bottom: 1px solid rgba(168,85,255,.35);
+    box-shadow: 0 18px 32px rgba(0,0,0,.45);
+  }
+
+  .nav.active {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .nav a {
+    display: block;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav a:hover {
+      background: rgba(168,85,255,.12);
+    }
+  }
+
+  .nav a:focus-visible {
+    color: var(--muted);
+    background: rgba(168,85,255,.12);
+  }
+
+  .nav a::after { display: none; }
+
+  .details-hero { padding-top: 40px; }
+  .details-main { padding-bottom: 76px; }
+  .back-button { padding: 9px 12px; }
+  .product-detail .config-description { padding: 16px; }
+  .config-description-list { font-size: .91rem; }
+}
+
+@media (max-width: 480px) {
+  .jeton-row {
+    gap: 8px;
+    padding: 5px 8px;
+    font-size: .87rem;
+  }
+
+  .jeton-package { gap: 5px; }
+  .jeton-icon { width: 24px; height: 24px; }
+  .jeton-order { padding-inline: 9px; font-size: .81rem; }
+  .jeton-instructions { padding: 15px; }
+}
+
+@media (max-width: 380px) {
+  .header-inner { gap: 8px; }
+  .header .logo { gap: 5px; }
+  .header .logo-text { font-size: 1.05rem; }
+  .header .logo-img { height: 32px; }
+  .back-button { padding: 8px 10px; }
+  .category-contact .btn { white-space: normal; }
+}
+
+/* ===== PUBG UC - yeni kateqoriya ===== */
+
+/* 5 kateqoriya geniş ekranda bir sətirdə */
+
+#oyunlar > .container {
+  max-width: 1360px;
+}
+
+#catalog-cards {
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+}
+
+/* UC və Prime paketləri */
+
+.uc-panel .uc-section-title {
+  margin: 22px 0 12px;
+  color: var(--text);
+  font: 700 1.08rem/1.5 var(--heading);
+  text-align: left;
+}
+
+.uc-panel .uc-section-title:first-child {
+  margin-top: 0;
+}
+
+.uc-panel .jeton-list { margin: 0; }
+
+.uc-panel .uc-row .jeton-package {
+  min-width: 0;
+}
+
+.uc-panel .uc-row .uc-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* PUBG UC logosu */
+
+.uc-icon {
+  display: block;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,.45));
+}
+
+/* Prime xəbərdarlığı */
+
+.uc-panel .uc-warning {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255,180,74,.28);
+  border-radius: 12px;
+  background: rgba(255,180,74,.06);
+  color: #e7d9c8;
+  font-size: .91rem;
+  line-height: 1.6;
+}
+
+/* Kiçik telefonlar */
+
+@media (max-width: 480px) {
+  .uc-panel .uc-row {
+    gap: 7px;
+  }
+
+  .uc-panel .uc-icon {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+  }
+
+  .uc-panel .uc-row .jeton-package {
+    gap: 5px;
+    font-size: .84rem;
+  }
+
+  .uc-panel .uc-row .jeton-price {
+    font-size: .87rem;
+  }
+
+  .uc-panel .uc-row .jeton-order {
+    min-height: 40px;
+    padding-inline: 8px;
+    font-size: .82rem;
+  }
+}
+
+/* ===== Steam aciqlamasi - incə, kiçik neon çərçivə ===== */
+/* Yalniz Steam paket siyahisinda gorunur; diger kateqoriyalara toxunmur. */
+
+body.details-page:has(#packages-container.steam-layout)
+  #game-subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 24px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      115deg,
+      rgba(10, 17, 32, .96),
+      rgba(18, 11, 32, .96)
+    ) padding-box,
+    linear-gradient(
+      110deg,
+      rgba(0, 240, 255, .7),
+      rgba(168, 85, 255, .8)
+    ) border-box;
+  color: #e8edff;
+  font-size: .88rem;
+  font-weight: 500;
+  line-height: 1.5;
+  box-shadow: 0 0 12px rgba(60, 105, 235, .12);
+  overflow-wrap: anywhere;
+}
+
+body.details-page:has(#packages-container.steam-layout)
+  #game-subtitle::before {
+  content: "🎮";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  flex: none;
+  padding-right: 10px;
+  border-right: 1px solid rgba(118, 197, 255, .5);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+@media (max-width: 480px) {
+  body.details-page:has(#packages-container.steam-layout)
+    #game-subtitle {
+    gap: 7px;
+    padding: 8px 11px;
+    border-radius: 18px;
+    font-size: .8rem;
+  }
+
+  body.details-page:has(#packages-container.steam-layout)
+    #game-subtitle::before {
+    padding-right: 7px;
+  }
+}
+/* Steam ikonunu bir az saga cek */
+body.details-page:has(#packages-container.steam-layout)
+#game-subtitle::before {
+  margin-left: 9px;
+}
+
+/* ===== Steam: ferdi oyun secimi ve kompakt paketler ===== */
+#packages-container.steam-layout { display: block; }
+.steam-page-wrap { width: min(100%, 980px); margin: 0 auto; }
+
+.steam-builder {
+  width: min(100%, 640px);
+  margin: 0 auto 32px;
+  padding: 24px 28px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgba(15, 19, 37, .97), rgba(20, 13, 36, .97)) padding-box,
+    linear-gradient(115deg, rgba(0,240,255,.52), rgba(168,85,255,.55)) border-box;
+  box-shadow: 0 12px 45px rgba(0,0,0,.28), 0 0 24px rgba(100,63,199,.1);
+}
+.steam-builder-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.steam-builder-icon {
+  width: 45px; height: 45px; flex: 0 0 45px;
+  display: grid; place-items: center;
+  border-radius: 13px; background: rgba(0, 240, 255, .09);
+  border: 1px solid rgba(0,240,255,.25); font-size: 1.5rem;
+}
+.steam-builder-heading h2 { font: 800 1.16rem/1.35 var(--heading); color: #fff; }
+.steam-builder-heading p { margin-top: 4px; color: var(--muted); font-size: .81rem; }
+.steam-selector-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: end; }
+.steam-quantity-field > label, .steam-total > span {
+  display: block; margin-bottom: 9px; color: var(--muted); font-size: .83rem; font-weight: 600;
+}
+.steam-stepper {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 52px; overflow: hidden; border: 1px solid rgba(168,85,255,.45);
+  border-radius: 12px; background: rgba(4,8,19,.75);
+}
+.steam-stepper button {
+  flex: 0 0 50px; align-self: stretch; background: transparent; border: 0;
+  color: #ecedff; font-size: 1.6rem; cursor: pointer; transition: background-color .2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .steam-stepper button:hover { background: rgba(168,85,255,.16); }
+}
+.steam-stepper button:focus-visible, .steam-stepper input:focus-visible {
+  outline: 2px solid var(--neon); outline-offset: -2px;
+}
+.steam-stepper input {
+  width: 100%; min-width: 0; height: 52px; border: 0;
+  border-left: 1px solid rgba(255,255,255,.1);
+  border-right: 1px solid rgba(255,255,255,.1);
+  border-radius: 0; background: transparent; color: #fff;
+  font: 800 1.25rem/1 var(--heading); text-align: center; outline: none;
+}
+.steam-stepper input[aria-invalid="true"] { color: #ff979f; }
+.steam-total { text-align: left; }
+.steam-total strong {
+  display: flex; align-items: center; min-height: 52px;
+  color: #8ef1ff; font: 800 1.72rem/1.2 var(--heading); white-space: nowrap;
+}
+.steam-error {
+  margin-top: 13px; padding: 10px 12px; background: rgba(244,63,94,.09);
+  border: 1px solid rgba(251,113,133,.42); border-radius: 10px;
+  color: #ffb4bd; font-size: .85rem; font-weight: 600;
+}
+.steam-error[hidden] { display: none !important; }
+.steam-order-button {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 47px; margin-top: 20px; padding: 11px 16px;
+  border-radius: 12px; color: #04150d; background: #26d367;
+  box-shadow: 0 0 20px rgba(37,211,102,.18);
+  font: 800 .94rem/1.4 var(--heading); text-decoration: none;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .steam-order-button:hover { background: #55e78a; box-shadow: 0 0 25px rgba(37,211,102,.3); }
+}
+.steam-order-button.steam-order-disabled { opacity: .48; cursor: not-allowed; pointer-events: none; }
+.steam-builder-footnote { margin-top: 12px; color: var(--muted); text-align: center; font-size: .78rem; }
+
+.steam-quick-section > h2 {
+  margin: 0 0 19px; font: 800 1.35rem/1.4 var(--heading); text-align: center;
+}
+.steam-quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.steam-quick-grid .steam-quick-card {
+  min-height: 250px; padding: 24px 16px 20px;
+  border-color: rgba(168,85,255,.18);
+}
+.steam-quick-grid .steam-quick-card .card-emoji { font-size: 2rem; margin-bottom: 8px; }
+.steam-quick-grid .steam-quick-card .card-tier { font-size: 1.05rem; }
+.steam-quick-grid .steam-quick-card .card-type { margin-bottom: 12px; font-size: .8rem; }
+.steam-quick-grid .steam-quick-card .card-price { margin-bottom: 14px; }
+.steam-quick-grid .steam-quick-card .amount { font-size: 1.4rem; }
+.steam-quick-grid .steam-quick-card .btn { padding: 10px 10px; font-size: .82rem; }
+.steam-discount-note {
+  margin: 20px auto 0; padding: 12px 16px; width: fit-content; max-width: 100%;
+  text-align: center; font-size: .85rem; color: #c4e8ff;
+  background: rgba(41,38,97,.24); border: 1px solid rgba(105,143,255,.2); border-radius: 12px;
+}
+
+/* Geri don mobilde gizlenir; ana sehifede de gosterilmir. */
+@media (max-width: 768px) {
+  .back-button, #back-link { display: none !important; }
+  .steam-page-wrap { max-width: 640px; }
+  .steam-builder { padding: 20px; margin-bottom: 28px; }
+  .steam-quick-grid {
+    display: flex; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; gap: 13px; padding: 4px 4px 13px;
+    scrollbar-width: thin; scrollbar-color: #7355b8 transparent;
+  }
+  .steam-quick-grid .steam-quick-card {
+    flex: 0 0 196px; min-height: 224px;
+    scroll-snap-align: start;
+  }
+}
+@media (max-width: 480px) {
+  .steam-builder { padding: 17px 15px; border-radius: 17px; }
+  .steam-builder-heading { gap: 10px; margin-bottom: 17px; }
+  .steam-builder-icon { width: 38px; height: 38px; flex-basis: 38px; font-size: 1.2rem; }
+  .steam-builder-heading h2 { font-size: 1rem; }
+  .steam-builder-heading p { font-size: .74rem; }
+  .steam-selector-row { grid-template-columns: minmax(0, 1fr) minmax(0, .75fr); gap: 11px; }
+  .steam-stepper button { flex-basis: 37px; font-size: 1.35rem; }
+  .steam-stepper, .steam-stepper input { min-height: 46px; height: 46px; }
+  .steam-stepper input { font-size: 1.1rem; }
+  .steam-total strong { min-height: 46px; font-size: clamp(1.18rem, 5.5vw, 1.45rem); }
+  .steam-order-button { min-height: 45px; margin-top: 16px; font-size: .88rem; }
+  .steam-quick-section > h2 { font-size: 1.13rem; }
+  .steam-quick-grid .steam-quick-card { flex-basis: 176px; min-height: 210px; padding: 21px 11px 16px; }
+  .steam-quick-grid .steam-quick-card .card-tier { font-size: .96rem; }
+  .steam-quick-grid .steam-quick-card .amount { font-size: 1.4rem; }
+  .steam-quick-grid .steam-quick-card .ribbon { font-size: .6rem; top: 12px; right: -36px; }
+}
+
+/* ===== ZEPTO SHOP: daha kompakt loqo və problemsiz neon yazı ===== */
+/* Saytın qalan stillərinə toxunmur; yalnız header/footer brend elementləri. */
+.header .logo,
+.footer .logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 9px;
+  text-decoration: none;
+}
+
+.header .logo-img,
+.footer .logo-img {
+  display: block;
+  width: auto;
+  height: 44px;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 0 5px rgba(183, 79, 255, .48));
+}
+
+.header .logo-text,
+.footer .logo-text {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 2px 0 5px 10px;
+  border-left: 1px solid rgba(210, 187, 255, .55);
+  color: #fcfbff;
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  font-size: 1.34rem;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  /* Əlavə skew və ağır kölgə P hərfindəki kölgəli izi yaradırdı. */
+  transform: none;
+  text-shadow: none;
+}
+
+.header .logo-accent,
+.footer .logo-accent {
+  display: inline-block;
+  margin-left: .12em;
+  padding-right: .16em; /* Son P hərfinin kəsilməməsi üçün */
+  letter-spacing: normal;
+  background: linear-gradient(100deg, #00ecff 1%, #35caff 37%, #9682ff 68%, #ed50d9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #22d9fc;
+  filter: none;
+  text-shadow: none;
+}
+
+.header .logo-text::after,
+.footer .logo-text::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 4px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #a74bf5 22%, #00e5ff 57%, #e454d4 85%, transparent);
+  box-shadow: 0 0 5px rgba(0, 239, 255, .5);
+  pointer-events: none;
+}
+
+.footer .logo { gap: 11px; }
+.footer .logo-img { height: 59px; }
+.footer .logo-text {
+  padding-left: 12px;
+  font-size: 1.57rem;
+}
+.footer .logo-text::after { left: 13px; }
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .header .logo { gap: 7px; }
+  .header .logo-img { height: 40px; }
+  .header .logo-text { padding-left: 8px; font-size: 1.19rem; }
+  .header .logo-text::after { left: 9px; }
+}
+
+@media (max-width: 768px) {
+  .header .logo { gap: 6px; }
+  .header .logo-img { height: 35px; }
+  .header .logo-text {
+    padding: 1px 0 4px 7px;
+    font-size: 1.03rem;
+  }
+  .header .logo-text::after { left: 8px; height: 2px; }
+
+  .footer .logo { gap: 8px; }
+  .footer .logo-img { height: 49px; }
+  .footer .logo-text { padding: 1px 0 4px 9px; font-size: 1.28rem; }
+  .footer .logo-text::after { left: 10px; height: 2px; }
+}
+
+@media (max-width: 380px) {
+  .header .logo { gap: 5px; }
+  .header .logo-img { height: 32px; }
+  .header .logo-text { padding-left: 6px; font-size: .91rem; }
+  .header .logo-text::after { left: 7px; }
+  .footer .logo-img { height: 45px; }
+  .footer .logo-text { font-size: 1.15rem; }
+}
+
+
+/* ===== PUBG Random: hədiyyəli kampaniya, kompüter + telefon ===== */
+.pubg-campaign {
+  width: min(100%, 980px);
+  margin: -3px auto 30px;
+}
+.pubg-campaign-picture {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #100c21;
+  border: 1px solid rgba(168, 85, 255, .45);
+  box-shadow: 0 12px 38px rgba(8, 9, 20, .38), 0 0 22px rgba(168, 85, 255, .12);
+}
+.pubg-campaign-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pubg-campaign-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.pubg-campaign-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(168,85,255,.42);
+  background: linear-gradient(135deg, rgba(45,24,78,.92), rgba(18,20,42,.94));
+  color: #e8dcff;
+  font: 700 .78rem/1.4 var(--heading);
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 5px 16px rgba(0,0,0,.2), 0 0 14px rgba(168,85,255,.1);
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.pubg-campaign-actions a::after {
+  content: "\2192";
+  color: var(--neon);
+  font-size: 1.08rem;
+  transition: transform .2s ease;
+}
+.pubg-campaign-actions a:first-child {
+  border-color: rgba(168,85,255,.5);
+}
+.pubg-campaign-actions a:last-child {
+  border-color: rgba(0,240,255,.38);
+}
+.pubg-campaign-actions a:focus-visible {
+  background: rgba(45,24,78,.96);
+  border-color: var(--neon);
+  transform: translateY(-2px);
+}
+.pubg-campaign-actions a:focus-visible::after {
+  transform: translateX(3px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pubg-campaign-actions a:hover {
+    background: rgba(45,24,78,.96);
+    border-color: var(--neon);
+    transform: translateY(-2px);
+  }
+
+  .pubg-campaign-actions a:hover::after {
+    transform: translateX(3px);
+  }
+}
+.campaign-package-gift {
+  display: block;
+  max-width: 100%;
+  padding: 5px 9px;
+  margin: -4px 0 14px;
+  border-radius: 9px;
+  border: 1px solid rgba(168,85,255,.35);
+  background: rgba(168,85,255,.10);
+  color: #e0baff;
+  font: 700 .76rem/1.4 var(--heading);
+  overflow-wrap: anywhere;
+}
+.product-detail .campaign-package-gift { margin: 0 0 18px; }
+@media (max-width: 700px) {
+  .pubg-campaign { width: 100%; margin: -12px auto 25px; }
+  .pubg-campaign-picture { border-radius: 14px; }
+  .pubg-campaign-actions { gap: 8px; margin-top: 11px; }
+  .pubg-campaign-actions a {
+    width: 100%;
+    min-height: 42px;
+    border-radius: 12px;
+    font-size: .75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pubg-campaign { animation: none; }
+  .pubg-campaign-actions a { transition: none; }
+  .pubg-campaign-actions a::after { transition: none; }
+}
+
+
+/* ===== Mətn seçimi, sağ klik və mobil uzun basma məhdudiyyəti ===== */
+html,
+body {
+  -webkit-touch-callout: none;
+}
+
+body,
+body * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body img,
+body a {
+  -webkit-user-drag: none;
+}
+
+/* Giriş və digər yazı sahələri normal işləsin. */
+input,
+textarea,
+select,
+[contenteditable] {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/* =========================================
+   ZEPTO SHOP - PUBG RANDOM MOBIL BANNER
+   Sag ve sol neon cercive duzelisi
+   Yalniz telefon ucundur
+========================================= */
+
+@media (max-width: 700px) {
+
+  #pubg-campaign .pubg-campaign-picture {
+    display: block;
+    position: relative;
+
+    width: 100%;
+    padding: 2px;
+    box-sizing: border-box;
+
+    overflow: hidden;
+    border: 0;
+    border-radius: 12px;
+
+    background: linear-gradient(
+      110deg,
+      #9f39ee 0%,
+      #a342df 32%,
+      #05d9f5 100%
+    );
+
+    box-shadow:
+      0 10px 30px rgba(8, 9, 20, .35),
+      0 0 16px rgba(168, 85, 255, .18);
+  }
+
+  #pubg-campaign .pubg-campaign-picture img {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    border-radius: 10px;
+    object-fit: contain;
+  }
+}
+
+/* ========================================
+   ZEPTO SHOP — MOBIL KAMPANIYA DUZELISI
+   Ikiqat cerciveni legv et
+   Seklin oz neon cercivesini saxla
+======================================== */
+
+@media (max-width: 700px) {
+
+  #pubg-campaign .pubg-campaign-picture {
+    display: block !important;
+    position: relative;
+
+    width: 100% !important;
+    height: auto !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    box-shadow: none !important;
+
+    overflow: visible !important;
+    line-height: 0;
+  }
+
+  #pubg-campaign .pubg-campaign-picture img {
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    object-fit: contain !important;
+
+    box-shadow: none !important;
+    clip-path: none !important;
+  }
+}
+/* ========================================
+   PUBG RANDOM mobil banner - qara küncləri gizlət
+======================================== */
+
+@media (max-width: 700px) {
+
+  #pubg-campaign .pubg-campaign-picture {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: hidden !important;
+    border: none !important;
+    border-radius: 14px !important;
+
+    background: transparent !important;
+    box-shadow: none !important;
+    line-height: 0 !important;
+  }
+
+  #pubg-campaign .pubg-campaign-picture img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+
+    border: none !important;
+    border-radius: 14px !important;
+
+    object-fit: cover !important;
+    transform: scale(1.025) !important;
+    transform-origin: center center !important;
+
+    box-shadow: none !important;
+  }
+}
+
+/* PUBG RANDOM — MOBIL BANNER SON DUZELIS */
+
+@media (max-width: 700px) {
+
+  #pubg-campaign .pubg-campaign-picture {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: 0 !important;
+    border-radius: 4.4% / 9.2% !important;
+
+    overflow: hidden !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    line-height: 0 !important;
+  }
+
+  #pubg-campaign .pubg-campaign-picture img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    transform: none !important;
+    object-fit: contain !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+  }
+}
+
+
+/* ============================================
+   ZEPTO SHOP — 09.11.2026 (yenilənmiş)
+   Ana səhifə + kateqoriya səhifəsi:
+   - Footer loqosu bir az daha aşağıda
+   - Kartlar daha geniş və hündür
+   - Arxa fon şəkilləri kəsilmədən göstərilir
+   Digər səhifələrə, şəkillərə və animasiyalara toxunulmur.
+============================================ */
+
+/* Geniş ekranda beş kart daha rahat yerləşir. */
+#oyunlar > .container {
+  max-width: 1560px;
+}
+
+/* Başlıqdan kartlara qədər əvvəlki səliqəli məsafə qalır. */
+#oyunlar .section-head {
+  margin-bottom: 70px;
+}
+
+#catalog-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 24px;
+}
+
+#catalog-cards .game {
+  min-height: 298px;
+  padding: 26px;
+}
+
+/* Şəkli dartmadan və kəsmədən tam göstərmək üçün:
+   ilk lay gradient, ikinci lay orijinal şəkildir. */
+#catalog-cards .game-pubg .game-bg,
+#catalog-cards .game-uc .game-bg,
+#catalog-cards .game-steam .game-bg,
+#catalog-cards .game-config .game-bg {
+  background-size: 100% 100%, contain;
+  background-position: center, center top;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* TikTok kartında yalnız bir fon şəkli var. */
+#catalog-cards .game-tiktok .game-bg {
+  background-size: contain;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+/* Beş kart bir sırada, sıxılmadan. */
+@media (min-width: 1240px) {
+  #catalog-cards {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  #oyunlar .section-head {
+    margin-bottom: 62px;
+  }
+
+  #catalog-cards {
+    gap: 16px;
+  }
+
+  #catalog-cards .game {
+    min-height: 276px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  #catalog-cards {
+    grid-template-columns: 1fr;
+  }
+
+  #catalog-cards .game {
+    min-height: 312px;
+  }
+}
+
+
+/* ===== Zepto Shop: 1536x1024 sekillere uygun 3:2 kartlar ===== */
+/* Kateqoriyalarin fon sekilleri 1536 x 1024 (3:2).
+   Butun sekil kartin icini doldursun, altda qara zolaq qalmasin.
+   Footer, basliq, paketlerin ic sehifesi ve animasiyalar deyismir. */
+
+#oyunlar > .container {
+  max-width: 1640px;
+}
+
+#catalog-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 22px;
+}
+
+#catalog-cards .game {
+  aspect-ratio: 3 / 2;
+  min-height: 0;
+  padding: clamp(14px, 1.35vw, 22px);
+}
+
+/* Katalogdakı bos emoji sahesi fonu lazimsiz sixmasin. */
+#catalog-cards .game-emoji:empty {
+  display: none;
+}
+
+/* Butun fonlar kart boyu, kesilmeden (eyni 3:2 nisbet).
+   Yazilar oxunaqli qalsin deye altda yumsaq ton. */
+#catalog-cards .game-pubg .game-bg,
+#catalog-cards .game-uc .game-bg,
+#catalog-cards .game-tiktok .game-bg,
+#catalog-cards .game-steam .game-bg,
+#catalog-cards .game-config .game-bg {
+  background-size: 100% 100%, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+}
+
+#catalog-cards .game-pubg .game-bg {
+  background-image:
+    linear-gradient(to bottom, rgba(7,7,13,.02) 0%, rgba(7,7,13,.08) 38%, rgba(7,7,13,.35) 65%, rgba(7,7,13,.82) 100%),
+    var(--img-pubg-mobile-cover);
+}
+
+#catalog-cards .game-uc .game-bg {
+  background-image:
+    linear-gradient(to bottom, rgba(7,7,13,.02) 0%, rgba(7,7,13,.08) 38%, rgba(7,7,13,.35) 65%, rgba(7,7,13,.82) 100%),
+    var(--img-pubg-uc-cover);
+}
+
+#catalog-cards .game-tiktok .game-bg {
+  background-image:
+    linear-gradient(to bottom, rgba(7,7,13,.02) 0%, rgba(7,7,13,.08) 38%, rgba(7,7,13,.35) 65%, rgba(7,7,13,.82) 100%),
+    var(--img-tiktok-jeton-cover);
+}
+
+#catalog-cards .game-steam .game-bg {
+  background-image:
+    linear-gradient(to bottom, rgba(7,7,13,.02) 0%, rgba(7,7,13,.08) 38%, rgba(7,7,13,.35) 65%, rgba(7,7,13,.82) 100%),
+    var(--img-steam-cover);
+}
+
+#catalog-cards .game-config .game-bg {
+  background-image:
+    linear-gradient(to bottom, rgba(7,7,13,.02) 0%, rgba(7,7,13,.08) 38%, rgba(7,7,13,.35) 65%, rgba(7,7,13,.82) 100%),
+    var(--img-pubg-config-cover);
+}
+
+@media (min-width: 1240px) {
+  #catalog-cards {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  #catalog-cards .game {
+    min-height: 0;
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  #catalog-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #catalog-cards .game {
+    min-height: 0;
+    padding: 20px;
+  }
+}
+
+/* ==============================================================
+   ZEPTO SHOP — FOOTER XETTI VE QARA FON (DUZELDILDI)
+   Yalniz index.html (ana sehife ve #oyunlar gorunusu).
+   Random paketleri sehifesindeki kimi:
+   - neon fon footer-in ustunde qalir;
+   - footer-in ustunde tek, ince ufuqi xett gorunur;
+   - xettden asagi butun en boyunca qara fon olur.
+   Loqonun padding-i, kartlar ve animasiyalar deyismir.
+   ============================================================== */
+
+/* Kataloqdaki elave ayirici xetti legv et. */
+body.zepto-home #oyunlar.section-alt {
+  background: transparent;
+  border-top: 0;
+  border-bottom: 0;
+}
+
+/* Ayrica psevdokata ehtiyac yoxdur: qara fon birbasa footer-dir. */
+body.zepto-home .footer {
+  background: #07070d !important;
+  border-top: 1px solid rgba(255, 255, 255, .08) !important;
+}
+
+/* Evvelki ugursuz ::before fon qati yeniden gorunmesin. */
+body.zepto-home .footer-inner::before {
+  content: none !important;
+  display: none !important;
+}
+
+
+/* ============================================================
+   ZEPTO SHOP - HER IKI GORUNUSDE EYNİ FOOTER HUNDURLUYU
+   Nümunə: Random paketləri səhifəsindəki footer.
+   Yalnız index.html: əsas səhifə və #oyunlar kateqoriyaları.
+   Loqo və yazıların ölçüsü dəyişmir.
+   ============================================================ */
+body.zepto-home .footer {
+  padding: 40px 0 !important;
+  background: #07070d !important;
+  border-top: 1px solid rgba(255, 255, 255, .08) !important;
+}
+
+
+/* =========================================================
+   ZEPTO SHOP — FOOTER-İN YADDA SAXLANILMIŞ YERLƏŞMƏSİ
+   Əsas səhifə və #oyunlar üçün eyni hündürlük.
+   Xətt və loqo BİRLİKDƏ aşağı enir: boşluq footer-də
+   deyil, ondan əvvəlki əsas sahədə yaranır.
+   Digər səhifələrə və animasiyalara toxunulmur.
+   ========================================================= */
+body.zepto-home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+body.zepto-home > main {
+  flex: 1 0 auto;
+}
+
+body.zepto-home > .footer {
+  flex: 0 0 auto;
+  padding: 40px 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: #07070d !important;
+}
+
+body.zepto-home > .footer .footer-inner::before {
+  content: none !important;
+  display: none !important;
+}
+
+
+/* Masaüstündə kontentdən sonrakı artıq boşluğu main sahəsində
+   tənzimlə: xətt aşağıda qalsın, footer ekrana sığsın. */
+@media (min-width: 769px) {
+  body.zepto-home:not(:has(#oyunlar:target)) .header #back-link {
+    display: none !important;
+  }
+
+  body.zepto-home:not(:has(#oyunlar:target)) #home-view {
+    padding-bottom: 30px;
+  }
+
+  body.zepto-home:has(#oyunlar:target) #oyunlar {
+    padding-bottom: 45px;
+  }
+}
+
+/* Zepto Shop - Kateqoriyalarda torlu fonu sil */
+
+html:not(.uc-active) body.details-page .bg-grid {
+    display: none !important;
+}
+
+/* Ana sehifedeki yumsaq neon fon */
+html:not(.uc-active) body.details-page {
+    background:
+        radial-gradient(900px 620px at 0% 0%,
+            rgba(168, 85, 255, .30), transparent 65%),
+        radial-gradient(760px 560px at 100% 38%,
+            rgba(0, 240, 255, .13), transparent 65%),
+        radial-gradient(900px 600px at 50% 100%,
+            rgba(168, 85, 255, .12), transparent 70%),
+        #07070d;
+}
+
+/* ==========================================================
+   ZEPTO SHOP — HAQQIMIZDA mətn paneli
+========================================================== */
+
+.about-page .section-head {
+  max-width: none;
+  margin-bottom: 34px;
+  text-align: left;
+}
+
+/* VatanGame kimi: kontent paneli ekran boyu yayılsın */
+.about-page .info-main {
+  max-width: 1560px;
+}
+
+/* Səhifə ekran hündürlüyünü doldursun: main böyüyür,
+   footer həmişə aşağıda (boşluq qalmır) */
+.about-page > main {
+  flex: 1 0 auto;
+}
+
+.about-page > .footer {
+  flex: 0 0 auto;
+}
+
+.about-panel {
+  max-width: none;
+  margin: 0;
+  padding: 30px 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.about-panel p {
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.about-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.about-panel .about-lead {
+  color: var(--text);
+  font-size: 1.04rem;
+}
+
+.about-panel strong {
+  color: var(--text);
+}
+
+.about-slogan {
+  display: block;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--neon);
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .about-panel {
+    padding: 22px 18px;
+  }
+
+  .about-panel p {
+    font-size: .95rem;
+  }
+}
+
+/* ==========================================================
+   ZEPTO SHOP — HAQQIMIZDA səhifə başlığı
+   Forma: nişan pilli + böyük gradient başlıq (screenshot)
+   Rənglər saytın neon palitrasından istifadə edir.
+========================================================== */
+
+.about-page .section-head {
+  max-width: none;
+  margin-bottom: 34px;
+  text-align: left;
+}
+
+.about-page .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font-size: .76rem;
+}
+
+.about-page .eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--neon-3);
+  box-shadow: 0 0 8px rgba(255, 45, 155, .8);
+}
+
+.about-page .section-title {
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  background: linear-gradient(
+    120deg,
+    var(--neon),
+    var(--neon-2),
+    var(--neon-3)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================================
+   ZEPTO SHOP — KOMPÜTERDƏ SAYTIN GÖRÜNÜŞÜ 90%
+   Brauzer miqyası 100% olanda sayt 90% kimi görünsün.
+   Yalnız kompüter (769px və yuxarı). Telefona toxunulmur.
+   Hündürlük 90%-ə bölünür ki, footer yenə ekranın dibində qalsın.
+========================================================== */
+
+@media (min-width: 769px) {
+  html {
+    zoom: 0.9;
+  }
+
+  body.zepto-home,
+  body.details-page {
+    min-height: calc(100dvh / 0.9);
+  }
+}
+
+.fab-wa {
+  position: fixed;
+  right: 24px;
+    bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #f5f6ff;
+  font-size: inherit;
+  font-family: inherit;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  box-shadow: none;
+  animation: none;
+  transition: transform .2s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fab-wa:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.fab-wa-label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(168,85,255,.35);
+  border-radius: 999px;
+  background: rgba(15,14,34,.94);
+  color: #f5f6ff;
+  font-size: .88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 0 16px rgba(0,240,255,.12), 0 0 20px rgba(168,85,255,.14);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(6px, -50%);
+  transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
+}
+
+.fab-wa:hover .fab-wa-label,
+.fab-wa:focus-visible .fab-wa-label {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, -50%);
+}
+
+.fab-wa-status {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #32e89a;
+  box-shadow: 0 0 10px rgba(50,232,154,.9);
+}
+
+.fab-wa-icon {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 50%;
+  background: linear-gradient(145deg,#2cda78,#08b853);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(37,211,102,.4), inset 0 0 0 1px rgba(255,255,255,.12);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.fab-wa-icon::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  border: 1px solid rgba(220,255,235,.95);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(37,211,102,.75), 0 0 18px rgba(0,240,255,.45);
+  pointer-events: none;
+}
+
+.fab-wa-icon svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 27px;
+  height: 27px;
+  fill: currentColor;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fab-wa:hover .fab-wa-icon {
+    transform: scale(1.04);
+    box-shadow: 0 5px 20px rgba(37,211,102,.55), inset 0 0 0 1px rgba(255,255,255,.18);
+  }
+}
+
+@media (max-width: 768px) {
+  .fab-wa {
+    right: 16px;
+  bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .fab-wa-label {
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: .82rem;
+  }
+
+  .fab-wa-icon {
+    flex-basis: 52px;
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (hover: none) {
+  .fab-wa:hover .fab-wa-label,
+  .fab-wa:focus-visible .fab-wa-label {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(6px, -50%);
+  }
+
+  .fab-wa:active .fab-wa-label {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+  }
+}
+
+@media (min-width: 769px) {
+  .fab-wa {
+    zoom: 1.111111;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .btn:active {
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:active,
+  .package-link:active .btn-primary {
+    box-shadow: 0 0 36px rgba(168,85,255,.55);
+  }
+
+  .btn-ghost:active {
+    border-color: var(--neon);
+    color: var(--neon);
+  }
+
+  .btn-wa:active {
+    box-shadow: 0 0 34px rgba(37,211,102,.6);
+  }
+
+  .game:active {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 50px rgba(0,240,255,.18);
+  }
+
+  .game:active .game-bg {
+    transform: scale(1.05);
+  }
+
+  .package-link:active {
+    transform: translateY(-6px);
+    border-color: rgba(168,85,255,.45);
+    box-shadow: 0 16px 50px rgba(168,85,255,.18);
+  }
+
+  .jeton-row:active {
+    transform: translateY(-2px);
+    border-color: var(--neon-2);
+    background: var(--card-2);
+  }
+
+  .jeton-order:active {
+    background: #7944ba;
+  }
+
+  .faq-item:active {
+    border-color: rgba(168,85,255,.3);
+  }
+
+  .steam-stepper button:active {
+    background: rgba(168,85,255,.16);
+  }
+
+  .steam-order-button:active {
+    background: #55e78a;
+    box-shadow: 0 0 25px rgba(37,211,102,.3);
+  }
+
+  .pubg-campaign-actions a:active {
+    background: rgba(45,24,78,.96);
+    border-color: var(--neon);
+    transform: translateY(-2px);
+  }
+
+  .pubg-campaign-actions a:active::after {
+    transform: translateX(3px);
+  }
+
+  .nav a:active::after {
+    width: 100%;
+  }
+
+  .nav a:active {
+    background: rgba(168,85,255,.12);
+  }
+
+  .fab-wa:active {
+    transform: translateY(-2px) scale(1.1);
+  }
+
+  .fab-wa:active .fab-wa-icon {
+    transform: scale(1.04);
+    box-shadow: 0 5px 20px rgba(37,211,102,.55), inset 0 0 0 1px rgba(255,255,255,.18);
+  }
+}
+
+/* =========================================================
+   Zepto Shop — Hero CTA v3 (yalnız ana səhifəsi)
+   ========================================================= */
+.hero .hero-actions {
+  gap: 16px;
+  align-items: center;
+}
+
+.hero .hero-actions > a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 13px 25px;
+  border-radius: 999px;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  font-family: var(--heading);
+  font-size: .94rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  transition: all .3s ease;
+}
+
+.hero .hero-actions .hero-cta-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+}
+
+.hero .hero-actions .hero-cta-whatsapp {
+  width: 20px;
+  height: 20px;
+  color: #55e999;
+  -webkit-text-fill-color: initial;
+}
+
+/* Primary: oxunaqlı tünd neon gradient, təmkinli glow */
+.hero .hero-actions > a.btn-primary,
+.hero .hero-actions > a.btn-primary:visited {
+  color: #fff;
+  background: linear-gradient(115deg, #075377 0%, #253b8e 48%, #55278c 100%);
+  border: 1px solid rgba(110, 215, 255, .46);
+  box-shadow: 0 4px 15px rgba(0, 180, 255, .13),
+              0 4px 18px rgba(145, 72, 255, .10),
+              inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+
+/* WhatsApp: şüşə effektli tünd fon və tanınan yaşıl vurğu */
+.hero .hero-actions > a.btn-ghost,
+.hero .hero-actions > a.btn-ghost:visited {
+  color: #fff;
+  background: linear-gradient(125deg, rgba(13, 37, 37, .91), rgba(12, 20, 34, .94));
+  border: 1px solid rgba(73, 206, 140, .55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .16),
+              inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero .hero-actions > a.btn-primary:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    background: linear-gradient(115deg, #09638c 0%, #3048a0 48%, #63319e 100%);
+    border-color: rgba(132, 234, 255, .72);
+    box-shadow: 0 7px 22px rgba(0, 180, 255, .22),
+                0 7px 24px rgba(145, 72, 255, .17);
+  }
+
+  .hero .hero-actions > a.btn-ghost:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    background: linear-gradient(125deg, rgba(16, 56, 47, .96), rgba(15, 31, 41, .96));
+    border-color: rgba(93, 236, 165, .82);
+    box-shadow: 0 6px 21px rgba(37, 211, 102, .14);
+  }
+}
+
+.hero .hero-actions > a.btn:focus-visible {
+  outline: 3px solid #75f0ff;
+  outline-offset: 4px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .hero .hero-actions > a.btn:active {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+  }
+}
+
+/* Mobil: hər düymə ayrıca rahat toxunma səthi */
+@media (max-width: 480px) {
+  .hero .hero-actions {
+    flex-direction: column;
+    gap: 13px;
+    width: 100%;
+  }
+
+  .hero .hero-actions > a.btn {
+    width: min(100%, 320px);
+    min-height: 52px;
+    padding: 13px 20px;
+    font-size: .94rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-actions > a.btn {
+    transition: none;
+  }
+  .hero .hero-actions > a.btn:hover,
+  .hero .hero-actions > a.btn:active {
+    transform: none;
+  }
+}
+
+
+/* ===== ZEPTO SHOP: Inline vector shield (desktop + mobile) ===== */
+.header .logo .logo-shield,
+.footer .logo .logo-shield {
+  display: block;
+  width: auto;
+  height: 44px;
+  max-width: none;
+  flex: 0 0 auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 4px rgba(169, 75, 245, .34));
+}
+.footer .logo .logo-shield { height: 59px; }
+@media (min-width: 769px) and (max-width: 1100px) {
+  .header .logo .logo-shield { height: 40px; }
+}
+@media (max-width: 768px) {
+  .header .logo .logo-shield { height: 35px; }
+  .footer .logo .logo-shield { height: 49px; }
+}
+@media (max-width: 380px) {
+  .header .logo .logo-shield { height: 32px; }
+  .footer .logo .logo-shield { height: 45px; }
+}
+
+/* Hero statistika: yalnız 24/7 üçün zərif gradient ayırıcı */
+.hero-stats .stat-num .stat-slash {
+  display: inline-block;
+  width: 4.5px;
+  height: 0.82em;
+  margin: 0 13px 0 8px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #38bdf8, #a855f7);
+  vertical-align: middle;
+  transform: rotate(20deg) translateY(-0.04em);
+  transform-origin: center;
+  flex-shrink: 0;
+  opacity: .9;
+}
+
+
+/* Hero statistika: 500+, 24/7, 100% eyni parlaq gradient */
+.hero-stats .stat-num {
+  background-image: linear-gradient(120deg, #00f0ff 0%, #51c9ff 35%, #a855ff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+
+/* ===== Steam səhifəsi — dəqiq marşrut sinfi əsasında fon =====
+   Bu sinif index.html tərəfindən yalnız /category/steam üçün təyin edilir.
+   Mövcud digər kateqoriya fonlarına toxunmur. */
+html.steam-active body.details-page {
+  background-color: #050918 !important;
+  background-image:
+    linear-gradient(90deg,
+      rgba(3, 5, 17, .12) 0%,
+      rgba(3, 5, 17, .48) 32%,
+      rgba(3, 5, 17, .80) 50%,
+      rgba(3, 5, 17, .48) 68%,
+      rgba(3, 5, 17, .12) 100%),
+    url('/steam-desktop-background.webp') !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+html.steam-active .bg-glow { opacity: .08; }
+
+@media (max-width: 768px) {
+  html.steam-active body.details-page {
+    background-image:
+      linear-gradient(180deg, rgba(3,5,17,.78), rgba(3,5,17,.90)),
+      url('/steam-desktop-background.webp') !important;
+    background-size: cover !important;
+    background-position: center top !important;
+    background-attachment: scroll !important;
+  }
+}
+
+/* ===== TikTok səhifəsi — Steam-dəki kimi sabit tam ekran fon (yalnız desktop) ===== */
+@media (min-width: 769px) {
+  html.tiktok-active body.details-page {
+    background-color: #07070d !important;
+    background-image: url('/tiktok-desktop-background.webp') !important;
+    background-position: center top !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+  }
+}
+
+/* ==============================================================
+   ZEPTO SHOP — 2026-11-21 v7: BÜTÖV RƏNGLİ FON, XƏTTSİZ FOOTER
+   Köhnə v3–v6 footer overlay-ləri çıxarıldı.
+   Eyni arxa fon bütün viewport boyunca sabitdir: footer-də yeni
+   yarımşəffaf blok başlamır, ona görə üfüqi rəng sərhədi yoxdur.
+   Mətnlərə və statistik göstəricilərə overlay tətbiq edilmir.
+   =============================================================== */
+
+/* Şəkilli Steam / UC / TikTok kateqoriyalarının fonunu saxla. */
+html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.zepto-home,
+html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.details-page,
+html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.info-page,
+html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.about-page {
+  background-color: #090712 !important;
+  background-image:
+    radial-gradient(ellipse 75% 85% at 0% 5%, rgba(145, 66, 207, .38), transparent 74%),
+    radial-gradient(ellipse 65% 75% at 100% 48%, rgba(0, 183, 194, .29), transparent 77%),
+    radial-gradient(ellipse 65% 65% at 0% 100%, rgba(110, 45, 165, .20), transparent 76%),
+    radial-gradient(ellipse 70% 65% at 100% 100%, rgba(0, 125, 145, .23), transparent 78%) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+}
+
+/* Body fonu footer altında da aynıdır. Rəng fərqi yaradan örtüyü
+   ləğv edirik; xətt, box-shadow və yuxarı maska yoxdur. */
+html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.zepto-home > footer.footer,
+html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.details-page > footer.footer,
+html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.info-page > footer.footer,
+html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.about-page > footer.footer {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.zepto-home > footer.footer::before,
+html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.details-page > footer.footer::before,
+html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.info-page > footer.footer::before,
+html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.about-page > footer.footer::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Şəkilli səhifələrdə də footer-in sərt ayırıcı xətti olmasın;
+   mövcud şəkil fade-ləri qorunur. */
+body > footer.footer { border-top: 0 !important; box-shadow: none !important; }
+
+
+/* ===========================================================
+   ZEPTO SHOP v8 — bütün şəkilsiz səhifələrdə davamlı neon fon.
+   Eyni background viewport və footer boyunca gedir.
+   Arxa fon rəngini bloklayan alt örtük və üfüqi sərhəd yoxdur.
+   Xüsusi Steam / UC / TikTok şəkillərinə toxunulmur.
+   =========================================================== */
+html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.zepto-home,
+html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.details-page,
+html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.about-page {
+  background-color: #090712 !important;
+  background-image:
+    radial-gradient(ellipse 66vw 75vh at 0% 8%, rgba(145, 64, 206, .39), transparent 85%),
+    radial-gradient(ellipse 60vw 82vh at 100% 48%, rgba(0, 172, 187, .32), transparent 84%),
+    radial-gradient(ellipse 61vw 66vh at 0% 96%, rgba(117, 48, 170, .22), transparent 85%),
+    radial-gradient(ellipse 58vw 67vh at 100% 96%, rgba(0, 148, 167, .27), transparent 85%) !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+}
+/* Footer öz fon rəngini dəyişməsin: yuxarıdan aşağıya eyni şəkil. */
+body.zepto-home > footer.footer,
+body.details-page > footer.footer,
+body.about-page > footer.footer {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-top: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.zepto-home > footer.footer::before,
+body.details-page > footer.footer::before,
+body.about-page > footer.footer::before {
+  content: none !important;
+  display: none !important;
+}
+/* İşıqlar yazıları örtməsin; mobildə background scroll ilə işləsin. */
+@media (max-width: 768px) {
+  html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.zepto-home,
+  html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.details-page,
+  html:not(.steam-active):not(.uc-active):not(.tiktok-active) body.about-page {
+    background-attachment: scroll !important;
+  }
+}
+
+/* Reduce costly full-screen repaints; preserve static neon styling. */
+.header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+.fab-wa,.fab-wa::before,.fab-wa::after{animation:none!important;}
+body{background-attachment:scroll!important;}
+
+/* ZEPTO UNIVERSAL NAV START */
+
+html body header .nav a,
+html body header #uc-mobile-nav a {
+    position: relative !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html body header .nav a::after,
+html body header #uc-mobile-nav a::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: -4px !important;
+    width: 100% !important;
+    height: 2px !important;
+    border-radius: 6px;
+    background: linear-gradient(90deg,#a855f7,#22d3ee) !important;
+    transform: scaleX(0);
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (hover:hover) and (pointer:fine) {
+    html body header .nav a:hover,
+    html body header #uc-mobile-nav a:hover {
+        color: #c4b5fd !important;
+    }
+
+    html body header .nav a:hover::after,
+    html body header #uc-mobile-nav a:hover::after {
+        transform: scaleX(1) !important;
+        opacity: 1 !important;
+    }
+}
+
+html body header .nav a:active,
+html body header #uc-mobile-nav a:active {
+    color: #c4b5fd !important;
+    background-color: rgba(139,92,246,.15) !important;
+}
+
+@media (max-width:768px) {
+    html body header .nav a,
+    html body header #uc-mobile-nav a {
+        border-radius: 8px;
+    }
+
+    html body header .nav a::after,
+    html body header #uc-mobile-nav a::after {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    html body header .nav a,
+    html body header #uc-mobile-nav a,
+    html body header .nav a::after,
+    html body header #uc-mobile-nav a::after {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+/* ZEPTO UNIVERSAL NAV END */
+
+/* === Status badge-lər (v2, 05.12.2026) === */
+.zepto-status-badge,
+#zepto-live-stock{
+  position:absolute;
+  top:10px;
+  left:10px;
+  z-index:10;
+  padding:4px 8px;
+  border:1px solid #8055b5;
+  border-radius:6px;
+  background:#251638;
+  color:#e9d5ff;
+  font-size:11px;
+  font-weight:600;
+  line-height:1.2;
+  white-space:nowrap;
+  pointer-events:none;
+}
+.zepto-status-badge--ok{
+  border-color:#22c55e;
+  background:#10291e;
+  color:#86efac;
+}
+.zepto-status-badge--steam{
+  border-color:#a855f7;
+  background:#291539;
+  color:#e9d5ff;
+}
+#zepto-live-stock[data-state="ok"]{
+  border-color:#22c55e;
+  background:#10291e;
+  color:#86efac;
+}
+#zepto-live-stock[data-state="empty"]{
+  border-color:#ef4444;
+  background:#35151c;
+  color:#fca5a5;
+}
+#zepto-live-stock[data-state="unknown"]{
+  border-color:#8055b5;
+  background:#251638;
+  color:#e9d5ff;
+}
+
+/* Paketə bax — geniş detal görünüşü (preview, 2026-12-06) */
+.cards.single-package{grid-template-columns:minmax(0,880px)}
+.product-detail{padding:44px 40px}
+.product-detail .card-type{margin-bottom:20px}
+.package-description{width:100%;margin:0 0 20px;padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);text-align:left;color:var(--muted);font-size:.97rem;line-height:1.75}
+.package-description p{margin:0}
+.package-description p+p{margin-top:12px}
+.product-detail .config-description{padding:24px}
+.product-detail .btn{width:min(100%,440px)}
+@media(min-width:640px){
+  .product-detail .config-description-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+}
+@media(min-width:1100px){
+  .cards.pubg-package-grid > .package-link:nth-child(7){grid-column:4}
+}
+@media(max-width:639px){
+  .product-detail{padding:32px 18px}
+  .cards.single-package{grid-template-columns:minmax(0,1fr)}
+  .product-detail .config-description-list{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Mobil paket kartları — 2 sütunlu yığcam grid (preview, 2026-12-06) */
+@media(max-width:639px){
+  .cards:not(.single-package):not(.steam-layout){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cards:not(.single-package):not(.steam-layout)>.zs-card-fav-wrap:only-child,
+  .cards:not(.single-package):not(.steam-layout)>.package-link:only-child{grid-column:1/-1}
+  .cards:not(.single-package):not(.steam-layout) .card.package-link{padding:16px 10px 12px}
+  .cards:not(.single-package):not(.steam-layout) .card.package-link .card-emoji{font-size:1.55rem;margin-bottom:6px}
+  .cards:not(.single-package):not(.steam-layout) .card.package-link .card-tier{font-size:.98rem;line-height:1.3;margin-bottom:2px}
+  .cards:not(.single-package):not(.steam-layout) .card.package-link .card-type{font-size:.72rem;margin-bottom:8px}
+  .cards:not(.single-package):not(.steam-layout) .card.package-link .campaign-package-gift{font-size:.62rem;padding:4px 6px;margin:0 0 8px}
+  .cards:not(.single-package):not(.steam-layout) .card.package-link .card-price{margin:auto 0 10px}
+  .cards:not(.single-package):not(.steam-layout) .card.package-link .card-price .amount{font-size:1.4rem}
+  .cards:not(.single-package):not(.steam-layout) .card.package-link .card-price .cur{font-size:1rem}
+  .cards:not(.single-package):not(.steam-layout) .card.package-link .btn{padding:9px 6px;font-size:.8rem}
+  .cards:not(.single-package):not(.steam-layout) .card.package-link .ribbon{top:10px;right:-28px;padding:3px 34px;font-size:.64rem}
+  .cards:not(.single-package):not(.steam-layout)>.zs-card-fav-wrap:only-child .card.package-link,
+  .cards:not(.single-package):not(.steam-layout)>.package-link:only-child{padding:26px 22px}
+  .cards:not(.single-package):not(.steam-layout)>.zs-card-fav-wrap:only-child .card.package-link .card-emoji{font-size:2.4rem;margin-bottom:12px}
+  .cards:not(.single-package):not(.steam-layout)>.zs-card-fav-wrap:only-child .card.package-link .card-price{margin:auto 0 20px}
+  .cards:not(.single-package):not(.steam-layout)>.zs-card-fav-wrap:only-child .card.package-link .card-price .amount{font-size:1.4rem}
+  .cards:not(.single-package):not(.steam-layout)>.zs-card-fav-wrap:only-child .card.package-link .btn{padding:12px 24px;font-size:.95rem}
+}
+
+/* TikTok UI (2026-12-16): yığcam kartlar, 2 sütun, header blur, mobil banner */
+@media (min-width: 769px) {
+  .header { background: rgba(7,7,13,.82) !important; -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4); }
+  html.tiktok-active .jeton-panel { width: min(100%, 1040px); }
+  html.tiktok-active .jeton-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+html.tiktok-active .jeton-instructions { margin: 0 0 14px; padding: 14px 16px; }
+html.tiktok-active .jeton-row { grid-template-columns: minmax(0,1fr) auto auto auto; gap: 6px 10px; padding: 7px 10px; }
+html.tiktok-active .jeton-package { flex-wrap: wrap; gap: 6px 10px; }
+html.tiktok-active .jeton-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: linear-gradient(90deg, rgba(249,115,22,.22), rgba(239,68,68,.22)); border: 1px solid rgba(251,146,60,.55); color: #fdba74; font-size: .68rem; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+html.tiktok-active .jeton-row .zs-product-extras { display: contents; }
+html.tiktok-active .jeton-row .zs-reward { grid-column: 1; grid-row: 2; justify-self: start; margin-left: 40px; font-size: .78rem; }
+html.tiktok-active .jeton-row .zs-product-extras > button.zs-fav { grid-column: 4; grid-row: 1; align-self: center; width: 32px; height: 32px; min-width: 32px; min-height: 32px; }
+html.tiktok-active .jeton-order { min-height: 38px; padding: 5px 12px; }
+@media (max-width: 768px) {
+  html.tiktok-active .tiktok-mobile-banner img { height: 158px; object-fit: cover; object-position: center 38%; }
+  html.tiktok-active .jeton-badge { font-size: .62rem; }
+}
+
+/* ===== Kateqoriyalar: Məhsullar / Xidmətlər bölmələri (2026-12-17) ===== */
+/* Bölmələr arası boşluq: hər qrup tam enli, alt-alta. */
+.cat-group + .cat-group {
+  margin-top: 72px;
+}
+
+/* Xidmətlər şəbəkəsi: #catalog-cards ilə eyni kart ölçüsü.
+   auto-fill boş trekləri saxlayır ki, 2 kart da Məhsullar kartlarıyla
+   eyni en/hündürlükdə olsun (dartılmasın). */
+#catalog-cards-services {
+  grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+  gap: 22px;
+}
+
+#catalog-cards-services .game {
+  aspect-ratio: 3 / 2;
+  min-height: 0;
+  padding: clamp(14px, 1.35vw, 22px);
+}
+
+#catalog-cards-services .game-emoji:empty {
+  display: none;
+}
+
+#catalog-cards-services .game-uc .game-bg,
+#catalog-cards-services .game-tiktok .game-bg {
+  background-size: 100% 100%, cover !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat;
+}
+
+/* Yazıların oxunaqlığı: şəkil ilə mətn arasındakı tünd gradient örtük.
+   Mətnlər .game-bg qatından (z-index:-1) yuxarıda qalır (z-index:2). */
+#catalog-cards-services .game-uc .game-bg {
+  background-image:
+    linear-gradient(to top, rgba(10, 12, 24, 0.92) 0%, rgba(10, 12, 24, 0.55) 55%, rgba(10, 12, 24, 0.15) 100%),
+    var(--img-pubg-uc-cover);
+}
+
+#catalog-cards-services .game-tiktok .game-bg {
+  background-image:
+    linear-gradient(to top, rgba(10, 12, 24, 0.92) 0%, rgba(10, 12, 24, 0.55) 55%, rgba(10, 12, 24, 0.15) 100%),
+    var(--img-tiktok-jeton-cover);
+}
+
+#catalog-cards-services .game-freefire .game-bg {
+  background-size: 100% 100%, cover;
+  background-position: center, center top;
+  background-repeat: no-repeat, no-repeat;
+  background-image:
+    linear-gradient(to top, rgba(10, 12, 24, 0.92) 0%, rgba(10, 12, 24, 0.55) 55%, rgba(10, 12, 24, 0.15) 100%),
+    url("/free-fire-kart.webp");
+}
+
+#catalog-cards-services .game-roblox .game-bg {
+  background-size: 100% 100%, cover;
+  background-position: center, center top;
+  background-repeat: no-repeat, no-repeat;
+  background-image:
+    linear-gradient(to top, rgba(10, 12, 24, 0.92) 0%, rgba(10, 12, 24, 0.55) 55%, rgba(10, 12, 24, 0.15) 100%),
+    url("/assets/images/roblox-main.webp");
+}
+
+/* Kart mətnləri gradientin üstündə aydın görünsün */
+#catalog-cards-services .game-name,
+#catalog-cards-services .game-tag,
+#catalog-cards-services .game-link {
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+/* Roblox Robux: alt-kateqoriya kartları */
+.roblox-subcats-tabs {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015)), #141933;
+  border: 1px solid rgba(170, 180, 240, .12);
+  border-radius: 18px;
+  display: flex;
+  gap: 4px;
+  margin-bottom: 18px;
+  max-width: 100%;
+  padding: 5px;
+  width: fit-content;
+}
+.roblox-subcats-tab {
+  align-items: center;
+  background: linear-gradient(135deg, rgb(20, 184, 166) 0%, rgb(6, 182, 212) 55%, rgb(139, 92, 246) 100%);
+  border-radius: 13px;
+  box-shadow: 0 10px 24px -14px rgba(6, 182, 212, .9);
+  color: #fff;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  gap: 8px;
+  height: 46px;
+  margin: 0;
+  padding: 0 15px;
+}
+.roblox-subcats-tab svg {
+  flex: 0 0 auto;
+  height: 16px;
+  width: 16px;
+}
+.roblox-subcats-tab em {
+  background: hsla(0, 0%, 100%, .17);
+  border-radius: 8px;
+  display: grid;
+  font-size: 11px;
+  font-style: normal;
+  height: 22px;
+  min-width: 22px;
+  padding: 0 6px;
+  place-items: center;
+}
+.roblox-subcats {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 980px) {
+  .roblox-subcats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.roblox-subcat-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015)), #141933;
+  border: 1px solid rgba(170, 180, 240, .12);
+  border-radius: 24px;
+  box-shadow: 0 20px 48px -36px rgba(0, 0, 0, .9);
+  color: #f4f5ff;
+  display: grid;
+  grid-template-rows: 152px 1fr;
+  isolation: isolate;
+  min-height: 278px;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  text-decoration: none;
+  transition: transform .38s cubic-bezier(.16, 1, .3, 1), border-color .3s, box-shadow .38s;
+}
+.roblox-subcat-card:hover {
+  border-color: rgba(94, 234, 212, .38);
+  box-shadow: 0 28px 58px -38px rgba(20, 184, 166, .65);
+  transform: translateY(-3px);
+}
+/* Səhifə başlığı sticky menyunun altında qalmasın */
+.roblox-catalog {
+  padding-top: 20px;
+}
+.roblox-catalog .section-head {
+  padding-top: 32px;
+  scroll-margin-top: 96px;
+}
+body:has(.roblox-catalog) .zs-breadcrumbs {
+  padding-top: 36px;
+}
+@media (max-width: 640px) {
+  .roblox-catalog .section-head {
+    padding-top: 20px;
+  }
+  body:has(.roblox-catalog) .zs-breadcrumbs {
+    padding-top: 28px;
+  }
+}
+.roblox-subcat-media {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .025), rgba(255, 255, 255, 0)), #1a2040;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  position: relative;
+}
+.roblox-subcat-media--epin {
+  --roblox-cover: url("/assets/images/roblox-epin.webp?v=vatsection1");
+}
+.roblox-subcat-media--hesab {
+  --roblox-cover: url("/assets/images/roblox-hesab-cover.webp");
+}
+.roblox-subcat-amb {
+  background: var(--roblox-cover) center / cover;
+  filter: blur(34px) saturate(1.35);
+  inset: -18%;
+  opacity: .16;
+  pointer-events: none;
+  position: absolute;
+  transform: scale(1.05);
+  transition: opacity .45s, transform .6s cubic-bezier(.16, 1, .3, 1);
+}
+.roblox-subcat-card:hover .roblox-subcat-amb {
+  opacity: .24;
+  transform: scale(1.1);
+}
+.roblox-subcat-icon {
+  background: linear-gradient(100deg, rgba(52, 211, 153, .75), rgba(20, 184, 166, .7) 45%, rgba(139, 92, 246, .75));
+  border-radius: 26px;
+  box-shadow: 0 18px 36px -22px rgba(0, 0, 0, .85);
+  display: block;
+  height: 98px;
+  overflow: hidden;
+  padding: 3px;
+  position: relative;
+  width: 98px;
+  z-index: 1;
+}
+.roblox-subcat-icon img {
+  border-radius: 21px;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+/* 88px ikon rejimi yalnız tək ikonda (Hesaba girişlə boş bölməsində) qalır */
+.roblox-empty .roblox-subcat-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 20px;
+  flex: 0 0 auto;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+}
+.roblox-empty .roblox-subcat-icon img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 0;
+  transform: scale(1.06);
+}
+.roblox-subcat-body {
+  background: rgba(11, 14, 33, .18);
+  border-top: 1px solid rgba(170, 180, 240, .12);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 16px;
+}
+.roblox-subcat-eyebrow {
+  color: rgb(94, 234, 212);
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.roblox-subcat-name {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  display: -webkit-box;
+  font-family: var(--heading);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+  overflow: hidden;
+}
+.roblox-subcat-meta {
+  align-items: center;
+  border-top: 1px dashed rgba(170, 180, 240, .12);
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 13px;
+}
+.roblox-subcat-count {
+  align-items: center;
+  color: #9aa3c2;
+  display: inline-flex;
+  font-size: 12px;
+  gap: 5px;
+  min-width: 0;
+}
+.roblox-subcat-count svg {
+  color: rgb(94, 234, 212);
+  flex: 0 0 auto;
+  height: 14px;
+  width: 14px;
+}
+.roblox-subcat-count strong {
+  color: #f4f5ff;
+  font-size: 16px;
+  font-weight: 700;
+}
+.roblox-subcat-link {
+  align-items: center;
+  color: #9aa3c2;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 800;
+  gap: 7px;
+  transition: color .25s;
+}
+.roblox-subcat-link svg {
+  height: 15px;
+  transition: transform .35s cubic-bezier(.16, 1, .3, 1);
+  width: 15px;
+}
+.roblox-subcat-card:hover .roblox-subcat-link {
+  color: #f4f5ff;
+}
+.roblox-subcat-card:hover .roblox-subcat-link svg {
+  transform: translateX(3px);
+}
+.roblox-pkg-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+  gap: 14px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+.roblox-pkg {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(15, 12, 41, .45);
+  font-weight: 700;
+  text-align: center;
+}
+.roblox-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 30px 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(15, 12, 41, .45);
+  text-align: center;
+  color: var(--muted);
+}
+.roblox-back-link {
+  color: #70f6ff;
+  font-weight: 600;
+  text-decoration: none;
+}
+/* Roblox məhsul siyahısı (Epin / Hesaba girişlə) */
+.roblox-listing-page .section-head {
+  margin-bottom: 22px;
+  margin-inline: 0;
+  max-width: none;
+  text-align: left;
+}
+.roblox-listing-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.roblox-listing-tab {
+  align-items: center;
+  background: rgba(20, 25, 51, .55);
+  border: 1px solid rgba(170, 180, 240, .16);
+  border-radius: 999px;
+  color: #9aa3c2;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 8px;
+  padding: 10px 18px;
+  text-decoration: none;
+  transition: color .25s, border-color .25s, background .25s;
+}
+.roblox-listing-tab svg {
+  flex: 0 0 auto;
+}
+.roblox-listing-tab:hover {
+  color: #f4f5ff;
+}
+.roblox-listing-tab.is-on {
+  background: linear-gradient(135deg, rgb(20, 184, 166) 0%, rgb(6, 182, 212) 55%, rgb(139, 92, 246) 100%);
+  border-color: transparent;
+  box-shadow: 0 10px 24px -14px rgba(6, 182, 212, .9);
+  color: #fff;
+}
+.roblox-catalog-pill {
+  align-items: center;
+  border: 1px solid rgba(170, 180, 240, .18);
+  border-radius: 999px;
+  color: #9aa3c2;
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 800;
+  gap: 8px;
+  letter-spacing: .14em;
+  padding: 7px 13px;
+  text-transform: uppercase;
+}
+.roblox-catalog-pill i {
+  background: #2dd4bf;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(45, 212, 191, .8);
+  height: 7px;
+  width: 7px;
+}
+.roblox-listing-title {
+  font: 800 clamp(2rem, 4.5vw, 2.9rem)/1.15 var(--heading);
+  letter-spacing: -.02em;
+  margin: 14px 0 0;
+}
+.roblox-listing-title span {
+  background: linear-gradient(90deg, #2dd4bf, #22d3ee, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.roblox-toolbar {
+  align-items: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015)), #141933;
+  border: 1px solid rgba(170, 180, 240, .12);
+  border-radius: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 10px;
+}
+.roblox-search {
+  align-items: center;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(170, 180, 240, .14);
+  border-radius: 12px;
+  color: #9aa3c2;
+  display: flex;
+  flex: 1 1 220px;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  /* vat .vg-tools__search: border-color .3s, box-shadow .3s + focus halqası */
+  transition: border-color .3s, box-shadow .3s;
+}
+.roblox-search:focus-within {
+  border-color: rgba(94, 234, 212, .6);
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, .1);
+}
+.roblox-search input {
+  background: none;
+  border: 0;
+  color: #f4f5ff;
+  font: inherit;
+  font-size: 14px;
+  outline: 0;
+  width: 100%;
+}
+.roblox-search input::placeholder {
+  color: #7c86a8;
+}
+.roblox-sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.roblox-sort button {
+  align-items: center;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #c6cbe0;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  gap: 7px;
+  height: 40px;
+  padding: 0 12px;
+  /* vat .vg-tools__pill: background .3s, color .3s, box-shadow .3s */
+  transition: background .3s, color .3s, box-shadow .3s;
+}
+.roblox-sort button:hover {
+  background: rgba(255, 255, 255, .05);
+  color: #f4f5ff;
+}
+.roblox-sort button.is-on {
+  /* vat: --vg-grad + --vg-glow (0 12px 28px -12px rgba(160,77,255,.95)) */
+  background: linear-gradient(135deg, rgb(20, 184, 166) 0%, rgb(6, 182, 212) 55%, rgb(139, 92, 246) 100%);
+  box-shadow: 0 12px 28px -12px rgba(160, 77, 255, .95);
+  color: #fff;
+}
+.roblox-result-count {
+  align-items: center;
+  color: #9aa3c2;
+  display: inline-flex;
+  font-size: 13px;
+  gap: 7px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.roblox-result-count i {
+  background: #34d399;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(52, 211, 153, .8);
+  height: 8px;
+  width: 8px;
+}
+.roblox-tool-btn {
+  align-items: center;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(170, 180, 240, .14);
+  border-radius: 12px;
+  color: #9aa3c2;
+  cursor: pointer;
+  display: grid;
+  height: 40px;
+  place-items: center;
+  transition: border-color .3s, background .3s, color .3s;
+  width: 40px;
+}
+/* vat .vg-tools__filter:hover — kənar işığı */
+.roblox-tool-btn:hover {
+  border-color: rgba(94, 234, 212, .6);
+}
+.roblox-tool-btn.is-on {
+  background: linear-gradient(135deg, rgb(20, 184, 166) 0%, rgb(6, 182, 212) 55%, rgb(139, 92, 246) 100%);
+  border-color: transparent;
+  color: #fff;
+}
+.roblox-view-toggle {
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(170, 180, 240, .14);
+  border-radius: 12px;
+  display: flex;
+  overflow: hidden;
+}
+.roblox-view-toggle button {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: #9aa3c2;
+  cursor: pointer;
+  display: grid;
+  height: 40px;
+  place-items: center;
+  transition: background .3s, color .3s;
+  width: 40px;
+}
+.roblox-view-toggle button.is-on {
+  background: linear-gradient(135deg, rgb(20, 184, 166) 0%, rgb(6, 182, 212) 55%, rgb(139, 92, 246) 100%);
+  color: #fff;
+}
+@keyframes robloxRowIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.roblox-products {
+  display: grid;
+  gap: 14px;
+}
+/* PUBG UC səhifəsi: siyahı rejimində konteyner blok olur (cards grid yox) */
+#packages-container.uc-list-mode {
+  display: block;
+}
+.roblox-product {
+  align-items: center;
+  animation: robloxRowIn .5s cubic-bezier(.22, 1, .36, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015)), #141933;
+  border: 1px solid rgba(170, 180, 240, .12);
+  border-radius: 20px;
+  display: flex;
+  gap: 18px;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 14px 18px;
+  position: relative;
+  /* vatangame .vg-ccard: transform .5s ease, box-shadow .5s, border-color .4s */
+  transition: transform .5s cubic-bezier(.16, 1, .3, 1), box-shadow .5s, border-color .4s;
+}
+.roblox-product:hover {
+  border-color: rgba(94, 234, 212, .45);
+  box-shadow: 0 26px 50px -30px rgba(20, 184, 166, .75);
+  transform: translateY(-4px);
+}
+/* Arxa ambient glow (vat .vg-ccard__glow): blur(30px), opacity .25 / hover .55 */
+.roblox-product-glow {
+  background: var(--zs-glow-img) center / cover;
+  border-radius: 28px;
+  filter: blur(30px) saturate(1.7);
+  inset: 4% 6% 40%;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity .8s;
+  z-index: -1;
+}
+.roblox-product.is-lit .roblox-product-glow {
+  opacity: .25;
+}
+.roblox-product.is-lit:hover .roblox-product-glow {
+  opacity: .55;
+}
+.roblox-product-media {
+  border: 1px solid rgba(170, 180, 240, .14);
+  border-radius: 16px;
+  flex: 0 0 auto;
+  height: 92px;
+  overflow: hidden;
+  width: 92px;
+}
+.roblox-product-media img,
+.roblox-product-img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(.16, 1, .3, 1);
+  width: 100%;
+}
+.roblox-product:hover .roblox-product-media img,
+.roblox-product:hover .roblox-product-img {
+  transform: scale(1.05);
+}
+.roblox-product.is-out .roblox-product-media,
+.roblox-product.is-out .roblox-product-img {
+  filter: grayscale(.35);
+  opacity: .55;
+}
+.roblox-product-info {
+  flex: 1;
+  min-width: 0;
+}
+.roblox-product-eyebrow {
+  color: rgb(94, 234, 212);
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+.roblox-product-name {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin: 4px 0 0;
+}
+.roblox-product-desc {
+  color: #9aa3c2;
+  font-size: 13.5px;
+  margin: 5px 0 0;
+}
+.roblox-product-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.roblox-badge {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 11.5px;
+  font-weight: 700;
+  gap: 6px;
+  padding: 4px 10px;
+}
+.roblox-stock-badge::before {
+  background: currentColor;
+  border-radius: 50%;
+  content: "";
+  height: 6px;
+  width: 6px;
+}
+.roblox-badge.is-in {
+  background: rgba(46, 211, 138, .1);
+  border: 1px solid rgba(46, 211, 138, .3);
+  color: #34d399;
+}
+.roblox-badge.is-out {
+  background: rgba(255, 107, 138, .09);
+  border: 1px solid rgba(255, 107, 138, .32);
+  color: #fb7185;
+}
+.roblox-badge.is-points {
+  background: rgba(255, 194, 61, .08);
+  border: 1px solid rgba(255, 194, 61, .25);
+  color: #fbbf24;
+}
+.roblox-product-buy {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 10px;
+}
+.roblox-price-wrap {
+  text-align: right;
+}
+.roblox-product-old {
+  color: #7c86a8;
+  display: block;
+  font-size: 13px;
+  text-decoration: line-through;
+}
+.roblox-product-price {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.roblox-qty {
+  align-items: center;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(170, 180, 240, .14);
+  border-radius: 12px;
+  display: inline-flex;
+  height: 44px;
+  overflow: hidden;
+}
+.roblox-qty button {
+  background: none;
+  border: 0;
+  color: #f4f5ff;
+  cursor: pointer;
+  font-size: 18px;
+  height: 100%;
+  transition: background .2s;
+  width: 34px;
+}
+/* vat .vg-qty button:hover — yumşaq firuzəyi fon */
+.roblox-qty button:hover:not([disabled]) {
+  background: rgba(20, 184, 166, .15);
+}
+.roblox-qty-val {
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 26px;
+  text-align: center;
+}
+.roblox-btn {
+  align-items: center;
+  border-radius: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  gap: 8px;
+  height: 46px;
+  padding: 0 16px;
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+  white-space: nowrap;
+}
+.roblox-btn-cart {
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(170, 180, 240, .18);
+  color: #e8eaf6;
+}
+.roblox-btn-cart:hover {
+  border-color: rgba(94, 234, 212, .45);
+}
+.roblox-btn-buy {
+  background: linear-gradient(135deg, rgb(20, 184, 166) 0%, rgb(6, 182, 212) 55%, rgb(139, 92, 246) 100%);
+  border: 1px solid transparent;
+  box-shadow: 0 10px 24px -14px rgba(6, 182, 212, .8);
+  color: #fff;
+}
+.roblox-btn-buy:hover {
+  transform: translateY(-1px);
+}
+.roblox-btn:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+  transform: none;
+}
+/* Şəbəkə görünüşü: böyük kvadrat şəkil + ikon səbət + yayılan "İndi Al" */
+.roblox-products.is-grid {
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.roblox-products.is-grid .roblox-product {
+  align-items: stretch;
+  flex-direction: column;
+  gap: 0;
+  padding: 14px;
+}
+.roblox-products.is-grid .roblox-product-media {
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  height: auto;
+  width: 100%;
+}
+.roblox-products.is-grid .roblox-product-info {
+  flex: 1;
+  padding-top: 12px;
+}
+.roblox-products.is-grid .roblox-product-desc {
+  display: none;
+}
+.roblox-products.is-grid .roblox-product-name {
+  font-size: 17px;
+}
+.roblox-products.is-grid .roblox-product-buy {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.roblox-products.is-grid .roblox-price-wrap {
+  flex: 1 0 100%;
+  text-align: left;
+}
+.roblox-products.is-grid .roblox-product-price {
+  font-size: 22px;
+}
+.roblox-products.is-grid .roblox-qty {
+  display: none;
+}
+.roblox-products.is-grid .roblox-btn-cart {
+  flex: 0 0 48px;
+  font-size: 0;
+  justify-content: center;
+  padding: 0;
+  width: 48px;
+}
+.roblox-products.is-grid .roblox-btn-cart svg {
+  flex: none;
+  height: 19px;
+  width: 19px;
+}
+.roblox-products.is-grid .roblox-btn-buy {
+  flex: 1 1 auto;
+  justify-content: center;
+  min-width: 0;
+}
+.roblox-products.hide-out .roblox-product.is-out {
+  display: none;
+}
+.roblox-empty-results {
+  color: #9aa3c2;
+  padding: 34px 0;
+  text-align: center;
+}
+/* Dəstək bölməsi (qarsız) */
+.roblox-support {
+  margin-top: 48px;
+}
+.roblox-support-card {
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  background: rgba(14, 18, 38, .74);
+  border-radius: 28px;
+  box-shadow: 0 26px 60px -32px rgba(0, 0, 0, .9);
+  display: grid;
+  gap: 22px;
+  padding: clamp(20px, 3vw, 32px);
+  position: relative;
+}
+.roblox-support-card::before {
+  background: linear-gradient(100deg, rgba(52, 211, 153, .75), rgba(20, 184, 166, .7) 45%, rgba(139, 92, 246, .75));
+  border-radius: inherit;
+  content: "";
+  inset: 0;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: .7;
+  padding: 1px;
+  pointer-events: none;
+  position: absolute;
+}
+.roblox-support-card.roblox-reveal {
+  filter: blur(6px);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1), filter .9s cubic-bezier(.16, 1, .3, 1);
+  /* vatangame .vg-reveal: pilləli giriş (i * 65ms) */
+  transition-delay: calc(var(--i, 0) * 65ms);
+}
+.roblox-support-card.roblox-reveal.is-in {
+  filter: none;
+  opacity: 1;
+  transform: none;
+}
+/* vatangame .vg-footer__trust.vg-reveal: trust sətri də reveal olur */
+.roblox-trust-row.roblox-reveal {
+  filter: blur(6px);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .9s cubic-bezier(.16, 1, .3, 1), transform .9s cubic-bezier(.16, 1, .3, 1), filter .9s cubic-bezier(.16, 1, .3, 1);
+  transition-delay: calc(var(--i, 0) * 65ms);
+}
+.roblox-trust-row.roblox-reveal.is-in {
+  filter: none;
+  opacity: 1;
+  transform: none;
+}
+.roblox-support-top {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: space-between;
+}
+.roblox-support-pill {
+  align-items: center;
+  background: rgba(46, 211, 138, .09);
+  border: 1px solid rgba(46, 211, 138, .28);
+  border-radius: 999px;
+  color: #2ed38a;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 800;
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px;
+}
+@keyframes robloxLivePulse {
+  70% { box-shadow: 0 0 0 8px rgba(46, 211, 138, 0); }
+  to { box-shadow: 0 0 0 0 rgba(46, 211, 138, 0); }
+}
+.roblox-support-pill i {
+  animation: robloxLivePulse 1.8s infinite;
+  background: #2ed38a;
+  border-radius: 50%;
+  height: 7px;
+  width: 7px;
+}
+.roblox-support-title {
+  background: linear-gradient(90deg, #f4f5ff, rgb(94, 234, 212) 70%, rgb(139, 92, 246));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+  margin: 10px 0 0;
+}
+.roblox-support-desc {
+  color: #9aa3c2;
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin: 8px 0 0;
+  max-width: 420px;
+  text-align: right;
+}
+.roblox-support-tiles {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.roblox-support-tile {
+  align-items: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .016)), #141933;
+  border: 1px solid rgba(170, 180, 240, .12);
+  border-radius: 20px;
+  color: inherit;
+  display: flex;
+  gap: 13px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 16px;
+  position: relative;
+  text-decoration: none;
+  transition: transform .3s ease-out, border-color .3s ease-out, box-shadow .3s ease-out;
+}
+.roblox-support-tile:hover {
+  border-color: rgba(186, 198, 255, .38);
+  box-shadow: 0 24px 38px -12px rgba(20, 184, 166, .75), 0 4px 14px -4px rgba(20, 184, 166, .35);
+  transform: translateY(-3px);
+}
+.roblox-support-icon {
+  align-items: center;
+  border-radius: 14px;
+  color: #fff;
+  display: grid;
+  flex: 0 0 auto;
+  height: 46px;
+  place-items: center;
+  width: 46px;
+}
+.roblox-support-icon svg {
+  height: 21px;
+  width: 21px;
+}
+.roblox-support-icon.is-teal {
+  background: linear-gradient(135deg, rgb(20, 184, 166), rgb(52, 211, 153));
+  box-shadow: 0 10px 22px -10px rgba(20, 184, 166, .9);
+}
+.roblox-support-icon.is-green {
+  background: linear-gradient(135deg, #1fbf6c, #2ed38a);
+  box-shadow: 0 10px 22px -10px rgba(46, 211, 138, .9);
+}
+.roblox-support-icon.is-violet {
+  background: linear-gradient(135deg, rgb(139, 92, 246), rgb(6, 182, 212));
+  box-shadow: 0 10px 22px -10px rgba(139, 92, 246, .9);
+}
+.roblox-support-text {
+  display: block;
+  min-width: 0;
+}
+.roblox-support-text small {
+  color: #9aa3c2;
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.roblox-support-text b {
+  display: block;
+  font-size: 15px;
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.roblox-support-arrow {
+  align-items: center;
+  border: 1px solid rgba(170, 180, 240, .24);
+  border-radius: 50%;
+  color: #9aa3c2;
+  display: grid;
+  flex: 0 0 auto;
+  height: 36px;
+  margin-left: auto;
+  place-items: center;
+  transition: box-shadow .3s ease-out;
+  width: 36px;
+}
+.roblox-support-arrow svg {
+  height: 16px;
+  transition: transform .3s ease-out;
+  width: 16px;
+}
+.roblox-support-tile:hover .roblox-support-arrow {
+  background: linear-gradient(135deg, rgb(20, 184, 166) 0%, rgb(6, 182, 212) 55%, rgb(139, 92, 246) 100%);
+  border-color: transparent;
+  box-shadow: 0 8px 18px -6px rgba(6, 182, 212, .75);
+  color: #fff;
+}
+.roblox-support-tile:hover .roblox-support-arrow svg {
+  transform: rotate(45deg);
+}
+.roblox-trust-row {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 18px;
+}
+.roblox-trust-chip {
+  align-items: center;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(170, 180, 240, .12);
+  border-radius: 18px;
+  display: flex;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.roblox-trust-icon {
+  align-items: center;
+  background: rgba(52, 211, 153, .12);
+  border-radius: 12px;
+  color: rgb(52, 211, 153);
+  display: grid;
+  flex: 0 0 auto;
+  height: 38px;
+  place-items: center;
+  width: 38px;
+}
+.roblox-trust-icon svg {
+  height: 19px;
+  width: 19px;
+}
+.roblox-trust-icon.is-amber {
+  background: rgba(255, 194, 61, .12);
+  color: #ffc23d;
+}
+.roblox-trust-icon.is-green {
+  background: rgba(46, 211, 138, .12);
+  color: #2ed38a;
+}
+@media (max-width: 980px) {
+  .roblox-products.is-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .roblox-products.is-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .roblox-products.is-grid .roblox-product-media {
+    aspect-ratio: 16 / 10;
+  }
+}
+@media (max-width: 768px) {
+  /* Mobil siyahı (vatangame .vg-ccard.is-list): 84px şəkil + məlumat,
+     altında qiymət sətri və miqdar | ikon-səbət (44px) | İndi Al */
+  .roblox-products.is-list .roblox-product {
+    align-items: center;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 84px minmax(0, 1fr);
+    padding: 12px 16px 12px 12px;
+  }
+  .roblox-products.is-list .roblox-product-media {
+    height: 84px;
+    position: relative;
+    width: 84px;
+  }
+  .roblox-products.is-list .roblox-product-name {
+    font-size: 17px;
+  }
+  .roblox-products.is-list .roblox-product-buy {
+    align-items: center;
+    display: grid;
+    gap: 8px;
+    grid-column: 1 / -1;
+    grid-template-columns: auto 44px 1fr;
+    width: 100%;
+  }
+  .roblox-products.is-list .roblox-price-wrap {
+    grid-column: 1 / -1;
+    margin-right: 0;
+    text-align: left;
+  }
+  .roblox-products.is-list .roblox-btn-cart {
+    font-size: 0;
+    justify-content: center;
+    min-width: 44px;
+    padding: 0;
+    width: 44px;
+  }
+  .roblox-products.is-list .roblox-btn-buy {
+    min-width: 0;
+    width: 100%;
+  }
+  .roblox-products.is-list .roblox-qty {
+    height: 46px;
+  }
+  .roblox-product {
+    flex-wrap: wrap;
+  }
+  .roblox-product-buy {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .roblox-price-wrap {
+    margin-right: auto;
+    text-align: left;
+  }
+  .roblox-support-tiles {
+    grid-template-columns: 1fr;
+  }
+  .roblox-trust-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .roblox-support-desc {
+    text-align: left;
+  }
+}
+/* Endirim nişanı (vatangame .vg-ccard__off) */
+.roblox-off {
+  align-items: center;
+  background: linear-gradient(135deg, #ff4e6a, #ff7a59);
+  border-radius: 9px;
+  color: #fff;
+  display: flex;
+  font-size: 12px;
+  font-weight: 800;
+  height: 26px;
+  left: 8px;
+  padding: 0 9px;
+  position: absolute;
+  top: 8px;
+  z-index: 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  .roblox-product {
+    animation: none;
+    transition: none;
+  }
+  .roblox-product-media img,
+  .roblox-product-img,
+  .roblox-product-glow,
+  .roblox-search,
+  .roblox-sort button,
+  .roblox-tool-btn,
+  .roblox-view-toggle button,
+  .roblox-qty button {
+    transition: none;
+  }
+  .roblox-support-card.roblox-reveal,
+  .roblox-trust-row.roblox-reveal {
+    filter: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .roblox-support-tile,
+  .roblox-support-arrow,
+  .roblox-support-arrow svg {
+    transition: none;
+  }
+}
+
+.roblox-note {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 18px;
+}
+@media (max-width: 640px) {
+  .roblox-subcats-tabs {
+    width: 100%;
+  }
+  .roblox-subcats-tab {
+    font-size: 12.5px;
+    height: 42px;
+    padding: 0 12px;
+  }
+  .roblox-subcats {
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+  .roblox-subcat-card {
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-rows: none;
+    min-height: 0;
+  }
+  .roblox-subcat-media {
+    min-height: 150px;
+  }
+  .roblox-subcat-icon {
+    height: 80px;
+    width: 80px;
+  }
+  .roblox-subcat-body {
+    border-left: 1px solid rgba(170, 180, 240, .12);
+    border-top: 0;
+  }
+  .roblox-subcat-link span {
+    display: none;
+  }
+}
+
+/* Free Fire qiymət səhifəsi: mavi almaz ikonu (sətirlər + bölmə başlığı) */
+.uc-panel .ff-icon {
+  width: 24px !important;
+  height: 24px !important;
+  flex-basis: 24px !important;
+  background-image: url("/free-fire-diamond.svg") !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.5)) !important;
+}
+
+html.uc-active .uc-panel .uc-section-title:first-child::before {
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.5)) !important;
+}
+
+/* ===== Free Fire paket sətirləri (2026-12-17) ===== */
+html.uc-active .ff-panel {
+  width: min(100%, 980px) !important;
+}
+
+.ff-list {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ff-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  background:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1px 1px at 32% 70%, rgba(255,255,255,.35), transparent 60%),
+    radial-gradient(1.5px 1.5px at 58% 30%, rgba(255,255,255,.4), transparent 60%),
+    radial-gradient(1px 1px at 78% 65%, rgba(255,255,255,.3), transparent 60%),
+    radial-gradient(1.5px 1.5px at 90% 20%, rgba(255,255,255,.45), transparent 60%),
+    linear-gradient(120deg, #171233 0%, #131a3a 55%, #0d1530 100%);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
+}
+
+.ff-row .ff-icon {
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55)) !important;
+}
+
+.ff-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.ff-eyebrow {
+  color: #2dd4bf;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.ff-name {
+  color: #fff;
+  font: 800 1.08rem/1.3 var(--heading);
+}
+
+.ff-sub {
+  color: #9aa3b8;
+  font-size: .82rem;
+}
+
+.ff-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 7px;
+}
+
+.ff-badge {
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+.ff-badge--ok {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, .55);
+  background: rgba(74, 222, 128, .08);
+}
+
+.ff-badge--bonus {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, .55);
+  background: rgba(251, 191, 36, .08);
+}
+
+.ff-buy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ff-price {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ff-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.ff-qty-btn {
+  width: 30px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+
+.ff-qty-btn:hover {
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+}
+
+.ff-qty-val {
+  min-width: 26px;
+  text-align: center;
+  color: #fff;
+  font-weight: 700;
+}
+
+.ff-cart {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .04);
+  color: #e2e8f0;
+  font: 700 .85rem/1.2 var(--heading);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease, transform .18s ease, background .18s ease;
+}
+
+.ff-cart:hover {
+  border-color: rgba(56, 189, 248, .6);
+  color: #fff;
+  background: rgba(56, 189, 248, .08);
+  transform: translateY(-1px);
+}
+
+.ff-cart--added {
+  border-color: rgba(74, 222, 128, .7) !important;
+  color: #4ade80 !important;
+}
+
+/* shop.js-in avtomatik bonus əlavəsini gizlət (öz badge-imiz var) */
+.ff-row .zs-product-extras {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  .ff-row {
+    flex-wrap: wrap;
+  }
+
+  .ff-buy {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 560px) {
+  .ff-row {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .ff-buy {
+    justify-content: space-between;
+  }
+
+  .ff-price {
+    font-size: 1.05rem;
+  }
+
+  .ff-cart {
+    padding: 8px 10px;
+    font-size: .8rem;
+  }
+
+  .ff-row .ff-icon {
+    flex-basis: 30px !important;
+    width: 30px !important;
+    height: 30px !important;
+  }
+}
+
+/* ===== "İndi Al" düymələri: firuzəyi->bənövşəyi gradient + bolt + shine (2026-12-17) ===== */
+.jeton-order,
+.btn-wa[data-buy],
+.steam-order-button,
+.zs-action[data-buy] {
+  position: relative !important;
+  overflow: hidden !important;
+  border: none !important;
+  border-radius: 10px !important;
+  background: linear-gradient(90deg, #14B8A6 0%, #06B6D4 55%, #7C3AED 100%) !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 15px rgba(6, 182, 212, 0.35) !important;
+  transition: transform .18s ease, box-shadow .18s ease !important;
+}
+
+.jeton-order:hover,
+.btn-wa[data-buy]:hover,
+.steam-order-button:hover,
+.zs-action[data-buy]:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+  box-shadow: 0 6px 22px rgba(6, 182, 212, 0.6) !important;
+}
+
+.jeton-order:active,
+.btn-wa[data-buy]:active,
+.steam-order-button:active,
+.zs-action[data-buy]:active {
+  transform: scale(0.97) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jeton-order::after,
+  .btn-wa[data-buy]::after,
+  .steam-order-button::after,
+  .zs-action[data-buy]::after {
+    animation: none;
+    display: none;
+  }
+
+  .jeton-order:hover,
+  .btn-wa[data-buy]:hover,
+  .steam-order-button:hover,
+  .zs-action[data-buy]:hover,
+  .jeton-order:active,
+  .btn-wa[data-buy]:active,
+  .steam-order-button:active,
+  .zs-action[data-buy]:active {
+    transform: none !important;
+  }
+}
+
+/* Kart ölçüləri hər iki səhifədə TAM eyni + mərkəzləşdirmə:
+   sabit en aralığı (280-320px), kart sayından asılı olmayaraq ölçü dəyişmir. */
+#oyunlar #catalog-cards,
+#catalog-cards-services {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 320px)) !important;
+  justify-content: center !important;
+}
+
+@media (max-width: 768px) {
+  #catalog-cards-services .game {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .cat-group + .cat-group {
+    margin-top: 56px;
+  }
+}
+
+@media (max-width: 480px) {
+  #catalog-cards-services {
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 320px)) !important;
+    justify-content: center !important;
+  }
+
+  #catalog-cards-services .game {
+    min-height: 0;
+    padding: 20px;
+  }
+}
+
+/* Nav: Məhsullar / Xidmətlər klikində bölmə görünsün.
+   Ana səhifədə #oyunlar həmişə görünür; Kateqoriyalar səhifəsində
+   catalog-route qaydası işləyir. Hero gizlədilmir — keçid hamar sürüşmədir. */
+#oyunlar:has(#mehsullar:target),
+#oyunlar:has(#xidmetler:target) {
+  display: block;
+}
+
+#oyunlar.zh-visible {
+  display: block;
+}
+
+/* TikTok Jeton səhifəsi: banner silindi, məzmun yuxarıda (2026-12-17) */
+html.tiktok-active .tiktok-mobile-banner {
+  display: none !important;
+}
+
+html.tiktok-active .details-main {
+  padding-top: 8px !important;
+}
+
+html.tiktok-active .details-hero {
+  padding-top: 10px !important;
+  padding-bottom: 8px !important;
+}
+
+/* ===== Səbət (Cart) — header ikonu, toast, əlavə düymələri (2026-12-17) ===== */
+.zs-cart-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .14);
+  color: #fff;
+  text-decoration: none;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.zs-cart-btn:hover {
+  border-color: rgba(56, 189, 248, .65);
+  background: rgba(56, 189, 248, .1);
+  transform: translateY(-1px);
+}
+
+.zs-cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #14b8a6, #06b6d4);
+  color: #03202a;
+  font-size: .72rem;
+  font-weight: 800;
+  line-height: 20px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(6, 182, 212, .5);
+}
+
+.zs-cart-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10000;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, .5);
+  background: rgba(10, 12, 32, .96);
+  color: #fff;
+  font: 700 .9rem/1.3 var(--heading);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .45), 0 0 18px rgba(6, 182, 212, .25);
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+.zs-cart-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.zs-add-cart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .04);
+  color: #e2e8f0;
+  font: 700 .85rem/1.2 var(--heading);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease, transform .18s ease, background .18s ease;
+}
+
+.zs-add-cart:hover {
+  border-color: rgba(56, 189, 248, .65);
+  color: #fff;
+  background: rgba(56, 189, 248, .08);
+  transform: translateY(-1px);
+}
+
+.zs-add-cart--wide {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* UC/TikTok sətirlərinə səbət düyməsi üçün 4-cü sütun */
+.jeton-row {
+  grid-template-columns: minmax(0, 1fr) auto auto auto !important;
+}
+
+/* shop.js bonus/ürək əlavəsini paket sətirlərində gizlət (səbət düyməsi ilə üst-üstə düşməsin) */
+.jeton-row .zs-product-extras {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .zs-add-cart span {
+    display: none;
+  }
+
+  .zs-add-cart {
+    padding: 8px 10px;
+  }
+
+  .uc-panel .jeton-row .jeton-order {
+    width: auto !important;
+  }
+}
+
+/* ===== Səbətim səhifəsi (2026-12-17) ===== */
+body.zh-page.sebet-page {
+  background:
+    radial-gradient(900px 620px at 0% 0%, rgba(168,85,255,.38), transparent 65%),
+    radial-gradient(760px 560px at 100% 38%, rgba(0,240,255,.2), transparent 65%),
+    radial-gradient(900px 600px at 50% 100%, rgba(168,85,255,.16), transparent 70%),
+    #07070d;
+  background-attachment: fixed;
+}
+
+.sebet-main {
+  padding: 22px 0 72px;
+}
+
+.sebet-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: .86rem;
+  color: #9aa3b8;
+}
+
+.sebet-crumbs a {
+  color: #c4b5fd;
+  text-decoration: none;
+}
+
+.sebet-crumbs a:hover {
+  color: #fff;
+}
+
+.sebet-crumbs b {
+  color: #e9d5ff;
+}
+
+.sebet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.sebet-titlebox {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sebet-titleicon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #14b8a6, #06b6d4 55%, #7c3aed);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(6, 182, 212, .4);
+}
+
+.sebet-titlebox h1 {
+  margin: 0;
+  color: #fff;
+  font: 800 1.7rem/1.15 var(--heading);
+}
+
+.sebet-titlebox p {
+  margin: 3px 0 0;
+  color: #9aa3b8;
+  font-size: .88rem;
+}
+
+.sebet-steps {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sebet-steps li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #8b93ad;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.sebet-steps li span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(255,255,255,.05);
+  font-size: .78rem;
+}
+
+.sebet-steps li + li::before {
+  content: "";
+  width: 34px;
+  height: 1px;
+  margin: 0 10px;
+  background: rgba(255,255,255,.18);
+}
+
+.sebet-steps li.is-active {
+  color: #2dd4bf;
+}
+
+.sebet-steps li.is-active span {
+  background: linear-gradient(135deg, #14b8a6, #06b6d4);
+  border-color: transparent;
+  color: #04202b;
+}
+
+.sebet-empty {
+  max-width: 640px;
+  margin: 30px auto 0;
+  padding: 52px 24px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.03);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.25);
+}
+
+.sebet-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 18px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #14b8a6, #06b6d4 55%, #7c3aed);
+  color: #fff;
+  box-shadow: 0 12px 32px rgba(6,182,212,.4);
+}
+
+.sebet-empty h2 {
+  margin: 0 0 8px;
+  color: #fff;
+  font: 800 1.35rem/1.25 var(--heading);
+}
+
+.sebet-empty p {
+  margin: 0 0 22px;
+  color: #9aa3b8;
+}
+
+.sebet-empty .sebet-btn-games {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 34px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #14B8A6 0%, #06B6D4 55%, #7C3AED 100%);
+  color: #fff;
+  font: 700 1rem/1.2 var(--heading);
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(6,182,212,.35);
+}
+
+.sebet-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, .85fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.sebet-col-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.sebet-col-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  margin-right: auto;
+  color: #fff;
+  font: 800 1.2rem/1.25 var(--heading);
+}
+
+.sebet-count-pill {
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(56,189,248,.5);
+  background: rgba(56,189,248,.1);
+  color: #7dd3fc;
+  font-size: .78rem;
+  font-weight: 800;
+}
+
+.sebet-link-btn {
+  border: 0;
+  background: transparent;
+  color: #c4b5fd;
+  font: 700 .86rem/1.3 var(--heading);
+  text-decoration: none;
+  cursor: pointer;
+  padding: 4px 2px;
+}
+
+.sebet-link-btn:hover {
+  color: #fff;
+}
+
+.sebet-link-btn--danger {
+  color: #fca5a5;
+}
+
+.sebet-link-btn--danger:hover {
+  color: #fecaca;
+}
+
+.sebet-items {
+  display: grid;
+  gap: 14px;
+}
+
+.sebet-item {
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 14px 36px rgba(0,0,0,.22);
+}
+
+.sebet-item-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sebet-item-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.1);
+  background: rgba(255,255,255,.05);
+  font-size: 1.5rem;
+  overflow: hidden;
+}
+
+.sebet-item-icon img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.sebet-item-meta {
+  min-width: 0;
+  margin-right: auto;
+}
+
+.sebet-item-name {
+  display: block;
+  color: #fff;
+  font: 800 1.05rem/1.3 var(--heading);
+}
+
+.sebet-item-unit {
+  display: block;
+  margin-top: 2px;
+  color: #9aa3b8;
+  font-size: .84rem;
+}
+
+.sebet-item-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.sebet-item-total {
+  text-align: right;
+}
+
+.sebet-item-total small {
+  display: block;
+  color: #8b93ad;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.sebet-item-total strong {
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sebet-remove {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(248,113,113,.4);
+  background: rgba(248,113,113,.08);
+  color: #fca5a5;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+
+.sebet-remove:hover {
+  background: rgba(248,113,113,.18);
+  color: #fecaca;
+}
+
+.sebet-id-field {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(255,255,255,.12);
+}
+
+.sebet-id-field label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ddd6fe;
+  font-size: .82rem;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.sebet-id-required {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(248,113,113,.5);
+  background: rgba(248,113,113,.1);
+  color: #fca5a5;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.sebet-id-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(168,85,247,.3);
+  background: rgba(8,6,18,.82);
+  color: #fff;
+  font: inherit;
+  font-size: .94rem;
+  outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.sebet-id-field input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56,189,248,.2);
+}
+
+.sebet-id-field input[aria-invalid="true"] {
+  border-color: #f87171;
+  box-shadow: 0 0 0 3px rgba(248,113,113,.18);
+}
+
+.sebet-summary {
+  position: sticky;
+  top: 92px;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 50px rgba(0,0,0,.28);
+}
+
+.sebet-summary h2 {
+  margin: 0 0 14px;
+  color: #fff;
+  font: 800 1.1rem/1.25 var(--heading);
+}
+
+.sebet-summary-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(255,255,255,.12);
+  color: #9aa3b8;
+  font-size: .9rem;
+}
+
+.sebet-summary-row b {
+  color: #fff;
+  font-weight: 700;
+  text-align: right;
+}
+
+.sebet-summary-row .sebet-delivery {
+  color: #4ade80;
+}
+
+.sebet-grandtotal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(56,189,248,.35);
+  background: linear-gradient(120deg, rgba(20,184,166,.18), rgba(124,58,237,.14));
+}
+
+.sebet-grandtotal span {
+  color: #e4d9ff;
+  font-size: .84rem;
+  font-weight: 700;
+}
+
+.sebet-grandtotal strong {
+  color: #fff;
+  font: 800 1.55rem/1.1 var(--heading);
+  white-space: nowrap;
+}
+
+.sebet-checkout-btn {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #14B8A6 0%, #06B6D4 55%, #7C3AED 100%);
+  color: #fff;
+  font: 800 1rem/1.2 var(--heading);
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(6,182,212,.35);
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+
+.sebet-checkout-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(6,182,212,.6);
+}
+
+.sebet-checkout-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
+}
+
+.sebet-status {
+  margin: 12px 0 0;
+  font-size: .86rem;
+  color: #fca5a5;
+  text-align: center;
+}
+
+.sebet-status:empty {
+  display: none;
+}
+
+.sebet-status.is-ok {
+  color: #4ade80;
+}
+
+@media (max-width: 900px) {
+  .sebet-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sebet-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .sebet-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sebet-item-top {
+    flex-wrap: wrap;
+  }
+
+  .sebet-item-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sebet-steps li + li::before {
+    width: 18px;
+    margin: 0 6px;
+  }
+}
+
+/* Səbətim footer: gradient fonla birləşir (2026-12-17) */
+body.sebet-page .footer {
+  background: transparent !important;
+  border-top: none !important;
+  box-shadow: none !important;
+}
+
+body.sebet-page .footer::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Səbətim: qısa səhifədə footer səhifənin altında qalsın, altında boşluq/zolaq yaranmasın */
+@media (min-width: 769px) {
+  body.zh-page.sebet-page {
+    min-height: calc(100dvh / 0.9);
+  }
+}
+
+body.sebet-page .sebet-main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+body.sebet-page .footer {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* ===== Product detail AAA upgrade (2026-12-19, Preview) ===== */
+@media (min-width: 993px) {
+  #packages-container.single-package:has(.pd-layout) {
+    grid-template-columns: minmax(0, 1120px);
+  }
+}
+.product-detail.pd-layout {
+  display: grid;
+  grid-template-areas: "head head" "main buy";
+  grid-template-columns: minmax(0, 13fr) minmax(0, 7fr);
+  gap: 22px;
+  text-align: left;
+  padding: 30px;
+}
+.pd-head {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.pd-head-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  line-height: 1;
+}
+.pd-head-icon svg { width: 46px; height: 46px; }
+.pd-title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.pd-game { margin: 4px 0 0; color: #9aa3b8; font-size: .95rem; }
+.pd-main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.pd-section, .pd-notes, .pd-buy-card {
+  background: linear-gradient(160deg, rgba(30, 22, 64, .55), rgba(13, 11, 32, .62));
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 18px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 32px rgba(2, 2, 16, .35);
+}
+.pd-section { padding: 20px 22px; }
+.pd-section-title {
+  margin: 0 0 16px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #fff;
+}
+.pd-notes { padding: 18px 22px; color: #aab1c6; font-size: .95rem; line-height: 1.7; }
+.pd-notes p { margin: 0; }
+.pd-notes p + p { margin-top: 10px; }
+.pd-empty { margin: 0; color: #aab1c6; }
+.pd-features-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.pd-feature {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .07);
+  background: rgba(255, 255, 255, .035);
+  font-size: .93rem;
+  line-height: 1.5;
+  color: #e5e9f5;
+  overflow-wrap: anywhere;
+}
+.pd-check {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #14b8a6, #7c3aed);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(45, 212, 191, .45);
+}
+.pd-config-extra { margin-top: 16px; }
+.pd-chances-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.pd-chance {
+  display: grid;
+  grid-template-columns: minmax(110px, 175px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+.pd-chance-name { font-weight: 600; font-size: .93rem; color: #eef0fa; overflow-wrap: anywhere; }
+.pd-chance-track {
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .07);
+  overflow: hidden;
+}
+.pd-chance-fill {
+  display: block;
+  height: 100%;
+  width: var(--pd-w, 0%);
+  border-radius: inherit;
+}
+.pd-chance--high .pd-chance-fill {
+  background: linear-gradient(90deg, #34d399, #2dd4bf);
+  box-shadow: 0 0 12px rgba(52, 211, 153, .55);
+}
+.pd-chance--mid .pd-chance-fill {
+  background: linear-gradient(90deg, #8b5cf6, #38bdf8);
+  box-shadow: 0 0 12px rgba(139, 92, 246, .5);
+}
+.pd-chance--low .pd-chance-fill {
+  background: linear-gradient(90deg, #6366f1, #818cf8);
+  opacity: .75;
+}
+.pd-chance-badge {
+  min-width: 54px;
+  text-align: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--heading);
+  font-weight: 700;
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid rgba(255, 255, 255, .1);
+}
+.pd-chance--high .pd-chance-badge { background: rgba(52, 211, 153, .16); color: #6ee7b7; border-color: rgba(52, 211, 153, .4); }
+.pd-chance--mid .pd-chance-badge { background: rgba(139, 92, 246, .18); color: #c4b5fd; border-color: rgba(139, 92, 246, .42); }
+.pd-chance--low .pd-chance-badge { background: rgba(99, 102, 241, .14); color: #a5b4fc; border-color: rgba(99, 102, 241, .35); }
+.pd-buy-card {
+  grid-area: buy;
+  align-self: start;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: linear-gradient(165deg, rgba(38, 28, 76, .72), rgba(12, 10, 30, .8));
+}
+@media (min-width: 993px) {
+  .pd-buy-card { position: sticky; top: 96px; align-self: start; }
+}
+.pd-campaign {
+  margin: 0;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  background: linear-gradient(135deg, rgba(250, 204, 21, .13), rgba(168, 85, 255, .15));
+  box-shadow: 0 0 18px rgba(250, 204, 21, .12), inset 0 1px 0 rgba(255, 255, 255, .08);
+  color: #fde68a;
+  font-size: .93rem;
+  line-height: 1.45;
+}
+.pd-campaign strong { color: #fff; }
+.pd-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.pd-price-label { color: #9aa3b8; font-size: .9rem; font-weight: 600; }
+.pd-price {
+  font-family: var(--heading);
+  font-size: clamp(30px, 4vw, 38px);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #fff;
+}
+.pd-price .cur { font-size: .55em; color: #9aa3b8; }
+.pd-bonus {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, .38);
+  background: rgba(52, 211, 153, .14);
+  color: #6ee7b7;
+  font-size: .83rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#packages-container .product-detail .pd-buy-btn {
+  width: 100%;
+  height: 48px;
+  min-height: 48px;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+.product-detail .pd-buy-card .pd-buy-btn::after { animation-duration: 4s; }
+.product-detail .pd-buy-card .pd-buy-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 28px rgba(6, 182, 212, .55), 0 4px 15px rgba(124, 58, 237, .45) !important;
+}
+.pd-actions { display: flex; gap: 10px; align-items: stretch; }
+.product-detail .pd-buy-card .zs-add-cart {
+  flex: 1 1 auto;
+  width: auto;
+  margin-top: 0;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.product-detail .pd-buy-card .zs-add-cart span { display: inline; }
+.product-detail .pd-buy-card button.pd-fav.zs-fav {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  flex: 0 0 48px;
+  padding: 0;
+  margin: 0;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #d8dae6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.pd-buy-note { margin: 0; color: #8b93a9; font-size: .82rem; line-height: 1.5; text-align: center; }
+@media (max-width: 992px) {
+  .product-detail.pd-layout {
+    grid-template-areas: "head" "buy" "main";
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 18px;
+  }
+}
+@media (max-width: 640px) {
+  .pd-features-grid { grid-template-columns: minmax(0, 1fr); }
+  .pd-chance { grid-template-columns: minmax(0, 1fr) auto; }
+  .pd-chance-track { grid-column: 1 / -1; order: 3; }
+  .pd-section { padding: 16px; }
+  .pd-buy-card { padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-chance-fill { animation: none; }
+  .product-detail .pd-buy-card .pd-buy-btn::after { animation: none; display: none; }
+}
+
+/* ===== Product detail fixes (2026-12-19): duplicate heading, grid balance, sticky, header ===== */
+/* 1) Detail view: hide the big centered hero heading block (breadcrumb already names the page).
+      The in-card title (h1.pd-title) remains the single main heading. */
+body:has(.pd-layout) .details-hero { display: none !important; }
+body:has(.pd-layout) main.details-main { padding-top: 0; }
+body:has(.pd-layout) #packages-container.single-package { margin-top: 26px; }
+/* 2) Odd feature count: last card spans both columns (no empty slot). */
+@media (min-width: 641px) {
+  .pd-features-grid .pd-feature:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* 3) Sticky: .card overflow:hidden was blocking it — clip keeps clipping without a scroll container. */
+.product-detail.pd-layout { overflow: hidden; overflow: clip; }
+body:has(.pd-layout) { overflow-x: clip; }
+/* 4) Header on product detail pages: darker, opaque, blurred while scrolling. */
+body:has(.pd-buy-card) .header {
+  background: rgba(13, 10, 34, 0.92) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ===== Product detail poster image (2026-12-19, Preview) ===== */
+.pd-media {
+  margin: 0;
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.25);
+  background: #05060f;
+}
+.pd-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pd-stock-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  background: rgba(4, 32, 24, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #6ee7b7;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.pd-stock-badge::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.9);
+}
+.pd-stock-badge.zs-stock-zero {
+  border-color: rgba(244, 63, 94, 0.5);
+  background: rgba(40, 6, 16, 0.75);
+  color: #fda4af;
+}
+.pd-stock-badge.zs-stock-zero::before {
+  background: #f43f5e;
+  box-shadow: 0 0 8px rgba(244, 63, 94, 0.9);
+  animation: none;
+}
+/* Category list card media (only products with an image) */
+.card-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 0 0 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: #05060f;
+}
+.card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-media img, .card-media img { transition: none; }
+  .pd-media:hover img, .card.package-link:hover .card-media img { transform: none; }
+  .pd-stock-badge::before { animation: none; }
+}
+
+/* ===== Fluid Scaling & DPI Normalization (2026-12-22, Preview) =====
+   Windows 125%/150% miqyasında daralan CSS viewport-da interfeysin
+   həddindən artıq böyük görünməsinin qarşısı: root 16px, 1024-1440px
+   bandında (və desktop yüksək DPI-də) 14.5px. Sinif qaydaları
+   (hero/başlıq sinifləri) xüsusi çəkiyə görə olduğu kimi qalır. */
+h1 { font-size: clamp(1.35rem, 2.2vw, 1.95rem); }
+h2 { font-size: clamp(1.15rem, 1.8vw, 1.5rem); }
+h3 { font-size: clamp(0.9rem, 1.2vw, 1.05rem); }
+
+@media (min-width: 1024px) and (max-width: 1440px) {
+  html { font-size: 14.5px; }
+}
+
+@media (min-width: 769px) and (min-resolution: 1.25dppx) {
+  html { font-size: 14.5px; }
+}

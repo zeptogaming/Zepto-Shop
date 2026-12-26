@@ -1,0 +1,602 @@
+/*
+  Zepto Shop — PUBG Mobile UC
+  Desktop və mobil premium dizayn
+  Yalnız game=uc səhifəsinə tətbiq olunur
+*/
+
+html.uc-active body.details-page {
+  background-color: #060615;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(4,4,16,.04) 0%,
+      rgba(3,4,16,.20) 27%,
+      rgba(3,4,16,.52) 39%,
+      rgba(3,4,16,.58) 62%,
+      rgba(3,4,16,.18) 74%,
+      rgba(4,4,16,.04) 100%
+    ),
+    var(--img-zepto-uc-final-desktop);
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+html.tiktok-active body.details-page {
+  background:
+    radial-gradient(900px 620px at 0% 0%,
+      rgba(168,85,255,.30), transparent 65%),
+    radial-gradient(760px 560px at 100% 38%,
+      rgba(0,240,255,.13), transparent 65%),
+    radial-gradient(900px 600px at 50% 100%,
+      rgba(168,85,255,.12), transparent 70%),
+    #07070d;
+  background-attachment: fixed;
+}
+
+@media (min-width: 769px) {
+  html.tiktok-active body.details-page {
+    background-color: #07070d;
+    background-image: var(--img-tiktok-desktop-background);
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+}
+
+html.uc-active .bg-grid {
+  opacity: .10;
+}
+
+html.uc-active .bg-glow {
+  opacity: .10;
+}
+
+/* Header */
+
+html.uc-active .header {
+  background: rgba(5,4,21,.9);
+  border-bottom-color: rgba(176,76,255,.30);
+}
+
+html.uc-active .header-inner {
+  max-width: none;
+  padding-inline: 22px;
+}
+
+/* Səhifə başlığı */
+
+html.uc-active .details-main {
+  max-width: 1180px;
+  padding-bottom: 72px;
+}
+
+html.uc-active .details-hero {
+  padding: 30px 0 16px;
+}
+
+html.uc-active #game-title {
+  max-width: 1020px;
+  margin: 0 auto 14px;
+  font: 800 clamp(1.9rem,2.7vw,2.65rem)/1.22 var(--heading);
+  letter-spacing: -.04em;
+  text-shadow: 0 3px 22px rgba(0,0,0,.75);
+}
+
+html.uc-active .uc-title-accent {
+  color: #d28bff;
+  text-shadow: 0 0 12px rgba(168,85,255,.24);
+}
+
+html.uc-active #game-subtitle {
+  max-width: 660px;
+  margin: 0 auto;
+  color: #dad5ef;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-shadow: 0 2px 10px #02030c;
+}
+
+html.uc-active .details-hero::after {
+  content: "";
+  display: block;
+  width: 115px;
+  height: 3px;
+  margin: 18px auto 0;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    #7420de,
+    #e361ff,
+    #7420de
+  );
+  box-shadow: 0 0 13px rgba(182,42,255,.50);
+}
+
+/* Mobil banner kompüterdə gizlidir */
+
+html.uc-active .uc-mobile-banner {
+  display: none;
+}
+
+/* UC paketləri */
+
+html.uc-active #packages-container {
+  display: block;
+}
+
+html.uc-active .uc-panel {
+  width: min(100%,670px);
+  margin: 0 auto;
+  padding: 0;
+}
+
+html.uc-active .uc-panel .uc-section-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 22px 0 0;
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid rgba(142,61,225,.50);
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(
+    105deg,
+    rgba(54,21,99,.93),
+    rgba(16,10,44,.95)
+  );
+  color: #fff;
+  font: 800 1.02rem/1.35 var(--heading);
+}
+
+html.uc-active
+.uc-panel .uc-section-title:first-child {
+  margin-top: 0;
+}
+
+html.uc-active
+.uc-panel .uc-section-title:first-child::before,
+html.uc-active
+.uc-panel .uc-section-title:nth-of-type(2)::before {
+  content: "";
+  display: block;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  background: var(--img-uc-icon) center / contain no-repeat;
+}
+
+/* Paket cədvəli */
+
+html.uc-active .uc-panel .jeton-list {
+  display: grid;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid rgba(160,69,255,.37);
+  border-radius: 0 12px 12px 12px;
+  background: linear-gradient(
+    110deg,
+    rgba(17,10,53,.93),
+    rgba(7,6,28,.93)
+  );
+  box-shadow:
+    0 12px 34px rgba(0,0,0,.30),
+    0 0 15px rgba(121,51,216,.10);
+}
+
+html.uc-active .uc-panel .uc-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto 126px;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 4px 10px;
+  border: 1px solid rgba(112,56,185,.34);
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    rgba(14,10,44,.98),
+    rgba(23,12,64,.96)
+  );
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+html.uc-active .uc-panel .uc-row:focus-within {
+  border-color: rgba(198,101,255,.74);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.uc-active .uc-panel .uc-row:hover {
+    border-color: rgba(198,101,255,.74);
+  }
+}
+
+html.uc-active .uc-panel .jeton-package {
+  gap: 10px;
+  font-size: .93rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+html.uc-active .uc-panel .uc-icon {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  object-fit: contain;
+}
+
+html.uc-active .uc-panel .jeton-price {
+  color: #19f66d;
+  font: 800 1.14rem/1.2 var(--heading);
+  white-space: nowrap;
+}
+
+/* Sifariş düymələri */
+
+html.uc-active .uc-panel .jeton-order {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 126px;
+  min-height: 36px;
+  padding: 6px 9px;
+  border: 1px solid rgba(185,99,254,.66);
+  border-radius: 8px;
+  background: linear-gradient(
+    180deg,
+    #9938ef,
+    #5d17b8
+  );
+  box-shadow: 0 2px 13px rgba(119,25,206,.22);
+  color: #fff;
+  font: 700 .83rem/1.2 var(--heading);
+  white-space: nowrap;
+  transition:
+    background .3s ease,
+    box-shadow .3s ease,
+    transform .3s ease;
+}
+
+html.uc-active .uc-panel .jeton-order::before {
+  content: "🛒";
+  margin-right: 5px;
+  font-size: .85em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.uc-active .uc-panel .jeton-order:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(
+      180deg,
+      #b64cff,
+      #772ad2
+    );
+    box-shadow: 0 0 18px rgba(155,62,241,.4);
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  html.uc-active .uc-panel .uc-row:active {
+    border-color: rgba(198,101,255,.74);
+  }
+
+  html.uc-active .uc-panel .jeton-order:active {
+    transform: translateY(-1px);
+    background: linear-gradient(180deg, #b64cff, #772ad2);
+    box-shadow: 0 0 18px rgba(155,62,241,.4);
+  }
+}
+
+/* Sifariş qaydası */
+
+html.uc-active .uc-panel .jeton-instructions {
+  margin-top: 25px;
+  border-color: rgba(171,74,255,.48);
+  background: rgba(10,8,37,.94);
+}
+
+html.uc-active
+.uc-panel .jeton-instructions p {
+  color: #d9d3ec;
+}
+
+html.uc-active
+.uc-panel .jeton-instructions h2 {
+  color: #e9bbff;
+}
+
+html.uc-active .footer {
+  background: rgba(6,5,24,.97);
+}
+
+html.tiktok-active .footer {
+  background: rgba(6,5,24,.97);
+}
+
+html:not(.uc-active):not(.tiktok-active) .uc-mobile-banner {
+  display: none;
+}
+
+.tiktok-mobile-banner {
+  display: none;
+}
+
+.uc-burger {
+  display: none !important;
+}
+
+.uc-mobile-nav {
+  display: none !important;
+}
+
+/* ====================================
+   TELEFON GÖRÜNÜŞÜ
+   ==================================== */
+
+@media (max-width: 768px) {
+
+  html.uc-active body.details-page {
+    background: radial-gradient(
+      ellipse 90% 38% at 50% 42%,
+      #091032,
+      #080719 65%,
+      #040410 100%
+    );
+    background-attachment: scroll;
+  }
+
+  html.tiktok-active body.details-page {
+    background: radial-gradient(ellipse 90% 38% at 50% 42%, #091032, #080719 65%, #040410);
+  }
+
+  html.uc-active .header-inner {
+    height: 54px;
+    padding: 0 14px;
+  }
+
+  html.uc-active .header .logo-img {
+    height: 35px;
+  }
+
+  html.uc-active .header .logo-text {
+    font-size: 1.02rem;
+  }
+
+  /* Burger menyu */
+
+  html.uc-active .uc-burger {
+    display: flex !important;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    margin-left: auto;
+  }
+
+  html.uc-active .uc-burger span {
+    width: 24px;
+  }
+
+  html.uc-active
+  .uc-mobile-nav:not([hidden]) {
+    display: grid !important;
+    position: absolute;
+    top: 100%;
+    right: 10px;
+    z-index: 80;
+    width: min(260px,calc(100vw - 20px));
+    gap: 3px;
+    padding: 10px;
+    border: 1px solid rgba(174,76,255,.5);
+    border-radius: 0 0 14px 14px;
+    background: #0e0b29;
+    box-shadow: 0 15px 38px rgba(0,0,0,.55);
+  }
+
+  html.uc-active .uc-mobile-nav a {
+    display: block;
+    padding: 12px 13px;
+    border-radius: 9px;
+    color: var(--muted);
+    text-decoration: none;
+    font: 600 .9rem/1.3 var(--heading);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html.uc-active .uc-mobile-nav a:hover {
+      background: rgba(161,78,241,.18);
+    }
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    html.uc-active .uc-mobile-nav a:active {
+      background: rgba(161,78,241,.18);
+    }
+  }
+
+  /* Mobil banner */
+
+  html.uc-active .details-main {
+    padding: 0 14px 52px;
+  }
+
+  html.tiktok-active .details-main {
+    padding: 0 14px 52px;
+  }
+
+  html.uc-active .details-hero {
+    padding: 0 0 12px;
+  }
+
+  html.tiktok-active .details-hero {
+    padding: 0 0 12px;
+  }
+
+  html.uc-active .uc-mobile-banner {
+    display: block;
+    width: calc(100% + 28px);
+    aspect-ratio: 457 / 179;
+    height: auto;
+    margin: 0 -14px;
+    background:
+      #080820
+      var(--img-zepto-uc-final-mobile)
+      center center / cover no-repeat;
+  }
+
+  html.tiktok-active .tiktok-mobile-banner {
+    display: block;
+    width: calc(100% + 28px);
+    max-width: none;
+    height: auto;
+    margin: 0 -14px;
+  }
+
+  .tiktok-mobile-banner img { display: block; width: 100%; height: auto; }
+
+  /* Mobil başlıq */
+
+  html.uc-active #game-title {
+    max-width: 440px;
+    margin: 9px auto 5px;
+    font-size: clamp(1.2rem,5.1vw,1.56rem);
+    line-height: 1.19;
+    letter-spacing: -.03em;
+  }
+
+  html.uc-active #game-subtitle {
+    max-width: 430px;
+    margin: 0 auto 6px;
+    font-size: clamp(.72rem,3.1vw,.82rem);
+    line-height: 1.39;
+  }
+
+  html.uc-active .details-hero::after {
+    display: none;
+  }
+
+  /* Mobil paket cədvəli */
+
+  html.uc-active .uc-panel {
+    width: 100%;
+    max-width: none;
+  }
+
+  html.uc-active
+  .uc-panel .uc-section-title {
+    min-height: 33px;
+    margin: 17px 0 0;
+    padding: 5px 11px;
+    font-size: .94rem;
+  }
+
+  html.uc-active
+  .uc-panel .uc-section-title:first-child {
+    margin-top: 0;
+  }
+
+  html.uc-active .uc-panel .jeton-list {
+    gap: 0;
+    padding: 4px;
+  }
+
+  html.uc-active .uc-panel .uc-row {
+    grid-template-columns: minmax(0,1fr) auto 98px;
+    gap: 7px;
+    min-height: 42px;
+    padding: 3px 5px;
+    border: 0;
+    border-bottom: 1px solid rgba(154,70,249,.37);
+    border-radius: 3px;
+  }
+
+  html.uc-active
+  .uc-panel .uc-row:last-child {
+    border-bottom: 0;
+  }
+
+  html.uc-active .uc-panel .jeton-package {
+    gap: 6px;
+    font-size: .84rem;
+  }
+
+  html.uc-active .uc-panel .uc-icon {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+  }
+
+  html.uc-active .uc-panel .jeton-price {
+    font-size: 1.03rem;
+  }
+
+  html.uc-active .uc-panel .jeton-order {
+    width: 98px;
+    min-height: 30px;
+    padding: 4px 5px;
+    font-size: .72rem;
+  }
+
+  html.uc-active
+  .uc-panel .jeton-order::before {
+    margin-right: 3px;
+  }
+
+}
+
+/* Kiçik telefonlar */
+
+@media (max-width: 359px) {
+
+  html.uc-active #game-title {
+    font-size: 1.14rem;
+  }
+
+  html.uc-active .uc-panel .uc-row {
+    grid-template-columns: minmax(0,1fr) auto 83px;
+    gap: 4px;
+    padding: 3px;
+  }
+
+  html.uc-active .uc-panel .jeton-package {
+    gap: 3px;
+    font-size: .74rem;
+  }
+
+  html.uc-active .uc-panel .uc-icon {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+  }
+
+  html.uc-active .uc-panel .jeton-price {
+    font-size: .82rem;
+  }
+
+  html.uc-active .uc-panel .jeton-order {
+    width: 83px;
+    padding: 2px 3px;
+    font-size: .65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.uc-active .uc-panel .jeton-order {
+    transition: none;
+  }
+}
+
+html.uc-active .uc-panel .uc-icon {
+  background: var(--img-uc-icon) center / contain no-repeat;
+}
+
+
+/* Steam-stil footer: UC ve TikTok sehifelerinde sert xett yoxdur. */
+html.uc-active .footer,
+html.tiktok-active .footer {
+  border-top: 0 !important;
+  background: linear-gradient(180deg, rgba(6,5,24,.90), #07070d 70%) !important;
+}

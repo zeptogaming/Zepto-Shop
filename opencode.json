@@ -1,0 +1,21 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/muse-ember-1.1-free",
+  "small_model": "opencode/muse-ember-1.1-free",
+  "plugin": ["opencode-runtime-fallback"],
+  "agent": {
+    "build": {
+      "model": "opencode/muse-ember-1.1-free",
+      "fallback_models": [
+        "opencode/big-pickle",
+        "opencode/deepseek-v4.1-flash-free",
+        "opencode/mimo-v2.6-flash-free",
+        "opencode/flint-v1.1-free",
+        "opencode/hy4-flash-free",
+        "opencode/nemotron-3.5-super-vl-free",
+        "opencode/nemotron-3.5-lightning-free",
+        "opencode/iceman-free"
+      ]
+    }
+  }
+}

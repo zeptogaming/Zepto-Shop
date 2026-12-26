@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=5"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=5"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
+  <meta name="robots" content="noindex">
+  <title>Zepto Shop</title>
+  <script>
+    const url = new URL("index.html", location.href);
+    url.search = location.search;
+    url.hash = location.hash;
+    if (!url.searchParams.has("page")) url.searchParams.set("page", "faq");
+    location.replace(url.href);
+  </script>
+</head>
+<body><a href="/">Zepto Shop</a><script defer src="/cart.js?v=cart1"></script>
+</body>
+</html>

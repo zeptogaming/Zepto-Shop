@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=5">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=5">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Zepto Shop səbətiniz: seçdiyiniz paketləri bir yerdən sifariş edin.">
+<title>Səbətim — Zepto Shop</title>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/inter-latin-ext.woff2?v=2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02CE-02D7,U+0308,U+031A,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/inter-latin.woff2?v=2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,02DA,02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500 800;font-display:swap;src:url(/pjs-latin-ext.woff2?v=2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02CE-02D7,U+0308,U+031A,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500 800;font-display:swap;src:url(/pjs-latin.woff2?v=2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,02DA,02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<link rel="stylesheet" href="/style.css?v=fluid-dpi-20261225h">
+<link rel="stylesheet" href="/store.css?v=fluid-dpi-20261225h">
+<link rel="stylesheet" href="/auth.css?v=upanel20261225h">
+<link rel="stylesheet" href="/shop.css?v=adminbalans20261221v27spark">
+<script type="module" src="/shop.js?v=adminbalans20261221v16spark"></script>
+</head>
+<body class="zh-page sebet-page">
+<div class="bg-glow glow-1" aria-hidden="true"></div>
+<div class="bg-glow glow-2" aria-hidden="true"></div>
+<header class="header" id="top">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="Zepto Shop əsas səhifə">
+      <img src="/logo-192.webp?v=logo3" width="270" height="256" alt="Zepto Shop" class="logo-img">
+      <span class="logo-text">ZEPTO<span class="logo-accent">SHOP</span></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Əsas menyu">
+      <a href="/">Ana səhifə</a>
+      <a href="/page/mehsullar">Məhsullar</a>
+        <a href="/page/xidmetler">Xidmətlər</a>
+      <a href="/page/niye-biz/">Niyə biz?</a>
+      <a href="/page/haqqimizda/">Haqqımızda</a>
+      <a href="/page/faq/">FAQ</a>
+      <a href="/page/elaqe/">Əlaqə</a>
+    </nav>
+    <button class="burger" id="burger" type="button" aria-label="Menyunu aç" aria-expanded="false" aria-controls="nav">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+<main class="sebet-main">
+  <div class="container">
+    <nav class="sebet-crumbs" aria-label="Naviqasiya">
+      <a href="/">Ana səhifə</a><span aria-hidden="true">›</span><b>Səbətim</b>
+    </nav>
+    <div class="sebet-head">
+      <div class="sebet-titlebox">
+        <span class="sebet-titleicon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg></span>
+        <div>
+          <h1>Səbətim</h1>
+          <p id="sebet-count-label">0 məhsul səbətdə</p>
+        </div>
+      </div>
+      <ol class="sebet-steps" aria-label="Sifariş addımları">
+        <li class="is-active"><span>1</span> Səbət</li>
+        <li><span>2</span> Təsdiq</li>
+        <li><span>3</span> Çatdırılma</li>
+      </ol>
+    </div>
+    <div id="sebet-body">
+      <div class="zh-loading">Yüklənir…</div>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <a href="/" class="logo" aria-label="Zepto Shop əsas səhifə">
+      <img src="/logo-192.webp?v=logo3" width="270" height="256" alt="Zepto Shop" class="logo-img">
+      <span class="logo-text">ZEPTO<span class="logo-accent">SHOP</span></span>
+    </a>
+    <p class="footer-text">Sürətli təhvil • Sərfəli qiymət • Etibarlı xidmət</p>
+    <p class="footer-copy">© <span id="year"></span> Zepto Shop. Bütün hüquqları qorunur.</p>
+  </div>
+</footer>
+<script type="module">
+import { user, authReady, openAuth } from '/auth.js?v=upanel20261225i';
+window.__zsAuth = { get user() { return user; }, openAuth: openAuth };
+authReady.then(function () {
+  document.dispatchEvent(new CustomEvent('zs:user-ready'));
+});
+</script>
+<script>
+(function () {
+  "use strict";
+  var CART_BIG = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>';
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmt(qepik) {
+    return (Number(qepik || 0) / 100).toFixed(2) + " AZN";
+  }
+  function cartItems() {
+    try {
+      if (window.ZSCart) return window.ZSCart.get();
+      var v = JSON.parse(localStorage.getItem("zs-cart") || '{"items":[]}');
+      return (v && v.items) || [];
+    } catch (e) { return []; }
+  }
+  function iconFor(item) {
+    var key = String(item.key || "");
+    if (key.indexOf("freefire:") === 0) return '<img src="/free-fire-diamond.svg" alt="">';
+    if (key.indexOf("uc:") === 0) return '<img src="/uc-icon.png" alt="">';
+    if (key.indexOf("tiktok:") === 0) return '<img src="/store-icons/tiktok-jeton.svg" alt="">';
+    if (key.indexOf("pubg:") === 0) return "🔫";
+    if (key.indexOf("steam") === 0) return "🎮";
+    if (key.indexOf("config:") === 0) return "⚙️";
+    return "📦";
+  }
+  function loggedIn() {
+    return !!(window.__zsAuth && window.__zsAuth.user);
+  }
+  function updateCTA() {
+    var cta = document.getElementById("sebet-cta");
+    if (!cta || cta.disabled) return;
+    var u = window.__zsAuth && window.__zsAuth.user;
+    cta.textContent = (u && u.uid === "preview-demo") ? "Preview demo rejimi" : (loggedIn() ? "Sifarişi Tamamla" : "Daxil olmalısınız");
+  }
+  function render() {
+    var items = cartItems();
+    var body = document.getElementById("sebet-body");
+    var label = document.getElementById("sebet-count-label");
+    if (!body) return;
+    var totalQty = items.reduce(function (s, i) { return s + (i.qty || 0); }, 0);
+    var total = items.reduce(function (s, i) { return s + (i.price || 0) * (i.qty || 0); }, 0);
+    if (label) label.textContent = totalQty + " məhsul səbətdə";
+
+    if (!items.length) {
+      body.innerHTML =
+        '<div class="sebet-empty">' +
+        '<div class="sebet-empty-icon" aria-hidden="true">' + CART_BIG + "</div>" +
+        "<h2>Səbətiniz boşdur</h2>" +
+        "<p>Sevdiyiniz oyunu seçin, bir neçə saniyəyə yükləyək.</p>" +
+        '<a class="sebet-btn-games" href="/page/mehsullar">Oyunlar</a>' +
+        "</div>";
+      return;
+    }
+
+    var cards = items.map(function (item) {
+      var lineTotal = (item.price || 0) * (item.qty || 0);
+      return '<div class="sebet-item" data-key="' + esc(item.key) + '">' +
+        '<div class="sebet-item-top">' +
+        '<span class="sebet-item-icon" aria-hidden="true">' + iconFor(item) + "</span>" +
+        '<div class="sebet-item-meta">' +
+        '<span class="sebet-item-name">' + esc(item.name) + "</span>" +
+        '<span class="sebet-item-unit">Vahid qiyməti: ' + fmt(item.price) + "</span>" +
+        "</div>" +
+        '<div class="sebet-item-controls">' +
+        '<span class="ff-qty">' +
+        '<button type="button" class="ff-qty-btn" data-act="dec" aria-label="Azalt">−</button>' +
+        '<span class="ff-qty-val">' + (item.qty || 1) + "</span>" +
+        '<button type="button" class="ff-qty-btn" data-act="inc" aria-label="Artır">+</button>' +
+        "</span>" +
+        '<span class="sebet-item-total"><small>CƏMİ</small><strong>' + fmt(lineTotal) + "</strong></span>" +
+        '<button type="button" class="sebet-remove" data-act="remove" aria-label="Səbətdən sil" title="Səbətdən sil">×</button>' +
+        "</div>" +
+        "</div>" +
+        '<div class="sebet-id-field">' +
+        '<label for="sebet-id-' + esc(item.key) + '">Oyunçu İD <span class="sebet-id-required">MƏCBURİ</span></label>' +
+        '<input id="sebet-id-' + esc(item.key) + '" type="text" data-key="' + esc(item.key) +
+        '" value="' + esc(item.target || "") + '" placeholder="Oyunçu ID-nizi yazın" autocomplete="off">' +
+        "</div>" +
+        "</div>";
+    }).join("");
+
+    body.innerHTML =
+      '<div class="sebet-layout">' +
+      "<section aria-label=\"Səbətdəki məhsullar\">" +
+      '<div class="sebet-col-head">' +
+      '<h2>Məhsullar <span class="sebet-count-pill">' + items.length + "</span></h2>" +
+      '<a class="sebet-link-btn" href="/page/mehsullar">‹ Alış-verişə davam et</a>' +
+      '<button type="button" class="sebet-link-btn sebet-link-btn--danger" id="sebet-clear">Səbəti Təmizlə</button>' +
+      "</div>" +
+      '<div class="sebet-items">' + cards + "</div>" +
+      "</section>" +
+      '<aside class="sebet-summary" aria-label="Sifariş xülasəsi">' +
+      "<h2>Sifariş xülasəsi</h2>" +
+      '<div class="sebet-summary-row"><span>Məhsullar (' + items.length + ')</span><b>' + fmt(total) + "</b></div>" +
+      '<div class="sebet-summary-row"><span>Çatdırılma</span><b class="sebet-delivery">⚡ Ani</b></div>' +
+      '<div class="sebet-grandtotal"><span>Cəmi</span><strong>' + fmt(total) + "</strong></div>" +
+      '<button type="button" class="sebet-checkout-btn" id="sebet-cta">Daxil olmalısınız</button>' +
+      '<p class="sebet-status" id="sebet-status" role="status"></p>' +
+      "</aside>" +
+      "</div>";
+    updateCTA();
+  }
+
+  function setStatus(text, ok) {
+    var el = document.getElementById("sebet-status");
+    if (!el) return;
+    el.textContent = text || "";
+    el.classList.toggle("is-ok", !!ok);
+  }
+
+  async function buyOnce(user, item) {
+    await user.reload();
+    if (!user.emailVerified) throw new Error("Əvvəlcə e-poçtunuzu təsdiqləyin, sonra şəxsi kabinetdən davam edin.");
+    var token = await user.getIdToken(true);
+    var requestId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ("req-" + Date.now() + "-" + Math.random().toString(36).slice(2));
+    var r = await fetch("https://zepto-shop-api.zeptoshopaze.workers.dev/shop", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+      body: JSON.stringify({ action: "buy", key: item.key, expected: item.price, requestId: requestId, useBonus: false, target: item.target || "" }),
+      cache: "no-store"
+    });
+    var j = await r.json().catch(function () { return {}; });
+    if (!r.ok) throw new Error(j.error || "Bağlantı xətası.");
+    return j;
+  }
+
+  async function checkout() {
+    var items = cartItems();
+    if (!items.length) return;
+    var demoUser = window.__zsAuth && window.__zsAuth.user;
+    if (demoUser && demoUser.uid === "preview-demo") { setStatus("Bu preview demo rejimidir — sifariş yalnız canlı saytda tamamlanır."); return; }
+    var missing = items.filter(function (i) { return !String(i.target || "").trim(); });
+    if (missing.length) {
+      missing.forEach(function (i) {
+        var inp = document.querySelector('.sebet-id-field input[data-key="' + i.key.replace(/"/g, "") + '"]');
+        if (inp) inp.setAttribute("aria-invalid", "true");
+      });
+      var first = document.querySelector('.sebet-id-field input[aria-invalid="true"]');
+      if (first) { first.focus(); first.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      setStatus("Zəhmət olmasa bütün məhsullar üçün Oyunçu İD yazın.");
+      return;
+    }
+    var user = window.__zsAuth && window.__zsAuth.user;
+    if (!user) return;
+    var cta = document.getElementById("sebet-cta");
+    cta.disabled = true;
+    cta.textContent = "Göndərilir…";
+    setStatus("");
+    try {
+      for (var k = 0; k < items.length; k++) {
+        var item = items[k];
+        for (var n = 0; n < (item.qty || 1); n++) {
+          await buyOnce(user, item);
+        }
+      }
+      if (window.ZSCart) window.ZSCart.clear();
+      setStatus("Sifarişiniz qəbul edildi və təsdiqlənir.", true);
+      cta.textContent = "Sifariş tamamlandı";
+      setTimeout(function () { location.assign("/page/hesab/#orders"); }, 1800);
+    } catch (err) {
+      setStatus((err && err.message) || "Əməliyyat tamamlanmadı. Bağlantını yoxlayın.");
+      cta.disabled = false;
+      updateCTA();
+    }
+  }
+
+  document.addEventListener("click", function (e) {
+    var body = document.getElementById("sebet-body");
+    if (!body || !body.contains(e.target)) return;
+
+    if (e.target.closest("#sebet-clear")) {
+      if (window.ZSCart) window.ZSCart.clear();
+      return;
+    }
+    if (e.target.closest("#sebet-cta")) {
+      if (!loggedIn()) {
+        if (window.__zsAuth && window.__zsAuth.openAuth) window.__zsAuth.openAuth("login");
+        else location.href = "/page/hesab/";
+      } else {
+        checkout();
+      }
+      return;
+    }
+    var qtyBtn = e.target.closest(".ff-qty-btn[data-act]");
+    var remBtn = e.target.closest('[data-act="remove"]');
+    var card = e.target.closest(".sebet-item");
+    if (!card) return;
+    var key = card.dataset.key;
+    var item = cartItems().filter(function (i) { return i.key === key; })[0];
+    if (!item) return;
+    if (qtyBtn && window.ZSCart) {
+      var next = (item.qty || 1) + (qtyBtn.dataset.act === "inc" ? 1 : -1);
+      window.ZSCart.setQty(key, Math.max(1, Math.min(99, next)));
+    } else if (remBtn && window.ZSCart) {
+      window.ZSCart.remove(key);
+    }
+  });
+
+  document.addEventListener("change", function (e) {
+    var inp = e.target.closest && e.target.closest(".sebet-id-field input[data-key]");
+    if (!inp) return;
+    inp.removeAttribute("aria-invalid");
+    if (window.ZSCart) window.ZSCart.setTarget(inp.dataset.key, inp.value.trim());
+  });
+
+  window.addEventListener("zs:cart-changed", render);
+  document.addEventListener("zs:user-ready", updateCTA);
+  document.addEventListener("zepto:auth", function () { setTimeout(updateCTA, 60); });
+
+  document.addEventListener("DOMContentLoaded", render);
+  if (document.readyState !== "loading") render();
+})();
+</script>
+<script defer src="/cart.js?v=cart1"></script>
+<script defer src="/breadcrumbs.js?v=bc11"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+/* Zepto Shop - hero yenilənməsi (yalnız əlavədir, style.css-ə toxunmur) */
+/* Ticker: neon çərçivə, parıltılı CANLI nişanı, ⚡ kvadratı, emojili mətnlər və almaz ayırıcılar */
+.zs-ticker{display:flex;align-items:center;gap:12px;overflow:hidden;max-width:1100px;margin:0 auto 34px;padding:8px;border:1px solid transparent;border-radius:20px;background:linear-gradient(rgb(15,14,34),rgb(15,14,34)) padding-box,linear-gradient(110deg,rgba(0,240,255,.82),rgba(168,85,255,.78) 55%,rgba(0,240,255,.5)) border-box;box-shadow:0 0 24px rgba(0,240,255,.12),inset 0 0 26px rgba(168,85,255,.06)}
+.zs-ticker-live{position:relative;flex:0 0 auto;display:flex;align-items:center;gap:9px;padding:11px 18px 11px 14px;border-radius:16px;background:linear-gradient(120deg,#00cde8,#8b4dff);color:#fff;font-size:.82rem;font-weight:800;letter-spacing:.14em;box-shadow:0 0 18px rgba(0,210,255,.3),0 0 22px rgba(168,85,255,.22),inset 0 1px 0 rgba(255,255,255,.35);animation:zsLiveGlow 2.5s ease-in-out infinite}
+.zs-ticker-live::before{content:"";position:relative;z-index:1;flex:0 0 auto;width:14px;height:14px;box-sizing:border-box;border:2px solid #dffaff;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,transparent 34%);animation:zsDotPulse 2.5s ease-in-out infinite}
+.zs-ticker-live::after{content:"";position:absolute;left:14px;top:50%;z-index:0;width:14px;height:14px;box-sizing:border-box;border:1px solid rgba(220,250,255,.95);border-radius:50%;box-shadow:0 0 6px rgba(0,240,255,.85),0 0 10px rgba(168,85,255,.6);pointer-events:none;transform:translateY(-50%) scale(.55);transform-origin:center;opacity:0;animation:zsLiveRing 2.5s ease-out infinite}
+.zs-ticker-icon{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(168,85,255,.62);border-radius:12px;background:rgba(168,85,255,.1);box-shadow:0 0 12px rgba(0,240,255,.16),0 0 16px rgba(168,85,255,.18)}
+.zs-ticker-icon svg{width:20px;height:20px;fill:none;stroke:#9cefff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(0,240,255,.65)) drop-shadow(0 0 6px rgba(168,85,255,.5))}
+.zs-ticker-view{flex:1 1 auto;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.zs-ticker-track{--zs-gap:56px;display:flex;gap:var(--zs-gap);width:max-content;padding-right:var(--zs-gap);font-size:.95rem;font-weight:700;letter-spacing:-.01em;color:var(--text);animation:zsMarquee 28s linear infinite}
+.zs-ticker-track span{position:relative;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.zs-ticker-track span i{font-style:normal;font-size:1.05em;line-height:1}
+.zs-ticker-track span::after{content:"";position:absolute;top:50%;right:calc(var(--zs-gap) / -2 - 4px);width:8px;height:8px;border-radius:2px;background:linear-gradient(135deg,#00f0ff,#a855ff);box-shadow:0 0 9px rgba(0,240,255,.75),0 0 12px rgba(168,85,255,.55);transform:translateY(-50%) rotate(45deg)}
+.zs-ticker-gift{filter:hue-rotate(190deg) saturate(1.15) drop-shadow(0 0 5px rgba(0,240,255,.55))}
+.zs-ticker-rocket{display:inline-flex;align-items:center;color:#83f1ff}
+.zs-ticker-rocket svg{display:block;width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px rgba(0,240,255,.8)) drop-shadow(0 0 5px rgba(168,85,255,.45))}
+@keyframes zsMarquee{to{transform:translateX(-50%)}}
+@keyframes zsDotPulse{0%,100%{opacity:.88;box-shadow:0 0 5px rgba(0,240,255,.45)}50%{opacity:1;box-shadow:0 0 10px rgba(0,240,255,.8),0 0 14px rgba(168,85,255,.45)}}
+@keyframes zsLiveRing{0%{opacity:0;transform:translateY(-50%) scale(.55)}8%{opacity:.78}70%{opacity:0;transform:translateY(-50%) scale(2.2)}100%{opacity:0;transform:translateY(-50%) scale(2.2)}}
+@keyframes zsLiveGlow{0%,100%{box-shadow:0 0 18px rgba(0,210,255,.3),0 0 22px rgba(168,85,255,.22),inset 0 1px 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 22px rgba(0,210,255,.38),0 0 26px rgba(168,85,255,.3),inset 0 1px 0 rgba(255,255,255,.35)}}
+
+.hero-showcase{width:100%;max-width:1100px;margin:44px auto 0;text-align:left}
+.zs-banner{position:relative;display:block;overflow:hidden;border-radius:22px;border:1px solid rgba(168,85,255,.4);box-shadow:0 0 40px rgba(168,85,255,.22),0 20px 50px rgba(0,0,0,.45)}
+.zs-banner img{display:block;width:100%;height:auto}
+.zs-banner::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-18deg);animation:zsShine 6s ease-in-out infinite}
+@keyframes zsShine{0%,60%{left:-60%}100%{left:130%}}
+
+.zs-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:34px 0 16px;padding:14px 18px;border-left:4px solid var(--neon);border-radius:12px;background:var(--card)}
+.zs-head h2{font-family:var(--heading);font-size:1.15rem;color:var(--text)}
+.zs-head a{color:var(--neon);font-size:.9rem;font-weight:600;text-decoration:none}
+
+.zs-chips{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.zs-chips::-webkit-scrollbar{display:none}
+.zs-chips a{flex:0 0 auto;padding:10px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font-size:.92rem;font-weight:600;text-decoration:none;transition:border-color .25s,box-shadow .25s,transform .25s}
+.zs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.zs-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 14px 16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,rgba(168,85,255,.12),var(--card) 60%);text-align:center;text-decoration:none;color:var(--text);transition:transform .3s,border-color .3s,box-shadow .3s}
+.zs-card-emoji{font-size:2rem}
+.zs-card-name{font-family:var(--heading);font-weight:700;font-size:1rem}
+.zs-card-gift{padding:3px 10px;border-radius:999px;background:rgba(255,179,0,.14);color:#ffc83d;font-size:.74rem;font-weight:600}
+.zs-card-price{font-family:var(--heading);font-size:1.4rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+.zs-card-price small{font-size:1rem;font-weight:600}
+.zs-card-btn{margin-top:4px;padding:8px 16px;border-radius:999px;background:var(--gradient);color:#07070d;font-size:.85rem;font-weight:700}
+.zs-card-hot{position:absolute;top:10px;right:10px;padding:2px 9px;border-radius:999px;background:linear-gradient(120deg,#ff3d6e,#ff7a45);color:#fff;font-size:.65rem;font-weight:700}
+
+@media (hover: hover) and (pointer: fine) {
+  .zs-chips a:hover{border-color:var(--neon);box-shadow:0 0 18px rgba(0,240,255,.25);transform:translateY(-2px)}
+  .zs-card:hover{transform:translateY(-5px);border-color:rgba(0,240,255,.6);box-shadow:0 14px 34px rgba(0,240,255,.16)}
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .zs-chips a:active{border-color:var(--neon);box-shadow:0 0 18px rgba(0,240,255,.25);transform:translateY(-2px)}
+  .zs-card:active{transform:translateY(-5px);border-color:rgba(0,240,255,.6);box-shadow:0 14px 34px rgba(0,240,255,.16)}
+}
+
+@media (max-width:768px){
+  .zs-ticker{margin-bottom:24px;gap:8px;padding:6px;border-radius:16px}
+  .zs-ticker-live{gap:6px;padding:6px 11px 6px 9px;border-radius:999px;font-size:.68rem;letter-spacing:.1em}
+  .zs-ticker-live::before{width:10px;height:10px}
+  .zs-ticker-live::after{left:9px;width:10px;height:10px}
+  .zs-ticker-icon{display:none}
+  .zs-ticker-track{--zs-gap:40px;font-size:.88rem}
+  .hero-showcase{margin-top:30px}
+  .zs-banner{border-radius:16px}
+  .zs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .zs-banner::after{animation:none}
+}
+
+/* ===== İkiqat sürüşdürmə düzəlişi =====
+   hidden əvəzinə clip: body ayrıca sürüşən qutuya çevrilmir,
+   yalnız brauzer səhifəsi sürüşür. Üfüqi daşma yenə bağlıdır. */
+html,
+body {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+
+/* ===== Arxa fon: torsuz, yumşaq glow (rənglər dəyişmir) ===== */
+.bg-grid {
+  display: none !important;
+}
+
+body {
+  background:
+    radial-gradient(900px 620px at 0% 0%, rgba(168, 85, 255, .30), transparent 65%),
+    radial-gradient(760px 560px at 100% 38%, rgba(0, 240, 255, .13), transparent 65%),
+    radial-gradient(900px 600px at 50% 100%, rgba(168, 85, 255, .12), transparent 70%),
+    var(--bg);
+}
+
+.bg-glow {
+  filter: blur(150px);
+}

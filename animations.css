@@ -1,0 +1,56 @@
+/* ===== Zepto Shop — Yumşaq animasiyalar (yalnız əlavə, heç nə silinmir) ===== */
+
+/* ----- Hover keçidləri ----- */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before,
+.btn-wa:not([data-buy])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover::before,
+  .btn-wa:not([data-buy]):hover::before {
+    transform: translateX(120%);
+  }
+}
+
+.hero-actions .btn-primary::before {
+  left: 14px;
+  right: 14px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .feature:hover {
+    border-color: rgba(168, 85, 255, 0.3);
+    box-shadow: 0 14px 40px rgba(168, 85, 255, 0.14);
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .btn-primary:active::before,
+  .btn-wa:not([data-buy]):active::before {
+    transform: translateX(120%);
+  }
+
+  .feature:active {
+    border-color: rgba(168, 85, 255, 0.3);
+    box-shadow: 0 14px 40px rgba(168, 85, 255, 0.14);
+  }
+}

@@ -1,0 +1,134 @@
+/ /index.html 200
+# Canonical slashsiz URL-lər -> qovluq index.html (200 rewrite)
+/page/faq /page/faq/index.html 200
+/page/elaqe /page/elaqe/index.html 200
+/page/haqqimizda /page/haqqimizda/index.html 200
+/page/kateqoriyalar / 301
+/page/niye-biz /page/niye-biz/index.html 200
+/page/hesab /page/hesab/index.html 200
+/page/admin /page/admin/index.html 200
+/category/pubg-config /category/pubg-config/index.html 200
+/category/pubg-config/pakete-bax /category/pubg-config/pakete-bax/index.html 200
+/category/pubg-mobile /category/pubg-mobile/index.html 200
+# PUBG Mobile random paketləri (qısa URL)
+/category/pubg-mobile/sade-random /category/pubg-mobile/index.html 200
+/category/pubg-mobile/premium-random /category/pubg-mobile/index.html 200
+/category/pubg-mobile/destansi-random /category/pubg-mobile/index.html 200
+/category/pubg-mobile/buz-random /category/pubg-mobile/index.html 200
+/category/pubg-mobile/maskara-random /category/pubg-mobile/index.html 200
+/category/pubg-mobile/vip-random /category/pubg-mobile/index.html 200
+/category/pubg-mobile/mumya-random /category/pubg-mobile/index.html 200
+/category/pubg-uc /category/pubg-uc/index.html 200
+/category/steam /category/steam/index.html 200
+/category/tiktok-jeton /category/tiktok-jeton/index.html 200
+
+# Kök səhifələr (uzantısız)
+/details /details.html 200
+/faq /faq.html 200
+/elaqe /elaqe.html 200
+/haqqimizda /haqqimizda.html 200
+/info /info.html 200
+/kateqoriyalar / 301
+/niye-biz /niye-biz.html 200
+
+# Sonda slash -> canonical (301)
+/page/faq/ /page/faq 301
+/page/elaqe/ /page/elaqe 301
+/page/haqqimizda/ /page/haqqimizda 301
+/page/kateqoriyalar/ / 301
+/page/niye-biz/ /page/niye-biz 301
+/page/hesab/ /page/hesab 301
+/page/admin/ /page/admin 301
+/category/pubg-config/ /category/pubg-config 301
+/category/pubg-config/pakete-bax/ /category/pubg-config/pakete-bax 301
+/category/pubg-mobile/ /category/pubg-mobile 301
+/category/pubg-mobile/sade-random/ /category/pubg-mobile/sade-random 301
+/category/pubg-mobile/premium-random/ /category/pubg-mobile/premium-random 301
+/category/pubg-mobile/destansi-random/ /category/pubg-mobile/destansi-random 301
+/category/pubg-mobile/buz-random/ /category/pubg-mobile/buz-random 301
+/category/pubg-mobile/maskara-random/ /category/pubg-mobile/maskara-random 301
+/category/pubg-mobile/vip-random/ /category/pubg-mobile/vip-random 301
+/category/pubg-mobile/mumya-random/ /category/pubg-mobile/mumya-random 301
+/category/pubg-uc/ /category/pubg-uc 301
+/category/steam/ /category/steam 301
+/category/tiktok-jeton/ /category/tiktok-jeton 301
+
+# index.html birbaşa -> canonical (301)
+/page/faq/index.html /page/faq 301
+/page/elaqe/index.html /page/elaqe 301
+/page/haqqimizda/index.html /page/haqqimizda 301
+/page/kateqoriyalar/index.html / 301
+/page/niye-biz/index.html /page/niye-biz 301
+/page/hesab/index.html /page/hesab 301
+/page/admin/index.html /page/admin 301
+/category/pubg-config/index.html /category/pubg-config 301
+/category/pubg-config/pakete-bax/index.html /category/pubg-config/pakete-bax 301
+/category/pubg-mobile/index.html /category/pubg-mobile 301
+/category/pubg-uc/index.html /category/pubg-uc 301
+/category/steam/index.html /category/steam 301
+/category/tiktok-jeton/index.html /category/tiktok-jeton 301
+
+# Store: Xidmətlər və Məhsullar (slashsiz canonical -> index 200)
+# Siyahılar
+/xidmetler /xidmetler/index.html 200
+/mehsullar /mehsullar/index.html 200
+# Xidmət detalları
+/xidmet/telegram-stars /xidmet/telegram-stars/index.html 200
+/xidmet/tiktok-jeton /xidmet/tiktok-jeton/index.html 200
+/xidmet/roblox-robux /xidmet/roblox-robux/index.html 200
+/xidmet/free-fire-almaz /xidmet/free-fire-almaz/index.html 200
+/xidmet/pubg-uc /xidmet/pubg-uc/index.html 200
+/xidmet/mobile-legends-diamond /xidmet/mobile-legends-diamond/index.html 200
+# Məhsul detalları
+/mehsul/pubg-hesablari /mehsul/pubg-hesablari/index.html 200
+/mehsul/steam-hesablari /mehsul/steam-hesablari/index.html 200
+/mehsul/oyun-hesablari /mehsul/oyun-hesablari/index.html 200
+/mehsul/netflix-hesablari /mehsul/netflix-hesablari/index.html 200
+/mehsul/diger-mehsullar /mehsul/diger-mehsullar/index.html 200
+/mehsul/pubg-config /mehsul/pubg-config/index.html 200
+# Store: sonda slash -> canonical (301)
+/xidmetler/ /xidmetler 301
+/mehsullar/ /mehsullar 301
+/xidmet/telegram-stars/ /xidmet/telegram-stars 301
+/xidmet/tiktok-jeton/ /xidmet/tiktok-jeton 301
+/xidmet/roblox-robux/ /xidmet/roblox-robux 301
+/xidmet/free-fire-almaz/ /xidmet/free-fire-almaz 301
+/xidmet/pubg-uc/ /xidmet/pubg-uc 301
+/xidmet/mobile-legends-diamond/ /xidmet/mobile-legends-diamond 301
+/mehsul/pubg-hesablari/ /mehsul/pubg-hesablari 301
+/mehsul/steam-hesablari/ /mehsul/steam-hesablari 301
+/mehsul/oyun-hesablari/ /mehsul/oyun-hesablari 301
+/mehsul/netflix-hesablari/ /mehsul/netflix-hesablari 301
+/mehsul/diger-mehsullar/ /mehsul/diger-mehsullar 301
+/mehsul/pubg-config/ /mehsul/pubg-config 301
+# Store: index.html birbaşa -> canonical (301)
+/xidmetler/index.html /xidmetler 301
+/mehsullar/index.html /mehsullar 301
+/xidmet/telegram-stars/index.html /xidmet/telegram-stars 301
+/xidmet/tiktok-jeton/index.html /xidmet/tiktok-jeton 301
+/xidmet/roblox-robux/index.html /xidmet/roblox-robux 301
+/xidmet/free-fire-almaz/index.html /xidmet/free-fire-almaz 301
+/xidmet/pubg-uc/index.html /xidmet/pubg-uc 301
+/xidmet/mobile-legends-diamond/index.html /xidmet/mobile-legends-diamond 301
+/mehsul/pubg-hesablari/index.html /mehsul/pubg-hesablari 301
+/mehsul/steam-hesablari/index.html /mehsul/steam-hesablari 301
+/mehsul/oyun-hesablari/index.html /mehsul/oyun-hesablari 301
+/mehsul/netflix-hesablari/index.html /mehsul/netflix-hesablari 301
+/mehsul/diger-mehsullar/index.html /mehsul/diger-mehsullar 301
+/mehsul/pubg-config/index.html /mehsul/pubg-config 301
+
+# Header səhifələri: Məhsullar / Xidmətlər (tək bölməli, slashsız canonical)
+/page/mehsullar /page/mehsullar/index.html 200
+/page/xidmetler /page/xidmetler/index.html 200
+/page/mehsullar/ /page/mehsullar 301
+/page/xidmetler/ /page/xidmetler 301
+/page/mehsullar/index.html /page/mehsullar 301
+/page/xidmetler/index.html /page/xidmetler 301
+# Free Fire Almaz qiymət səhifəsi
+/category/free-fire /category/free-fire/index.html 200
+/category/free-fire/ /category/free-fire 301
+/category/free-fire/index.html /category/free-fire 301
+# Səbətim səhifəsi
+/sebetim /sebetim/index.html 200
+/sebetim/ /sebetim 301
+/sebetim/index.html /sebetim 301

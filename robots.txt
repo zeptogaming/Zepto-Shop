@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zeptoshop.site/sitemap.xml

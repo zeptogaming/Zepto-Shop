@@ -1,0 +1,794 @@
+{
+  "pubg:Sadə Random": {
+    "name": "Sadə Random",
+    "price": 100,
+    "kind": "pubg"
+  },
+  "pubg:Premium Random": {
+    "name": "Premium Random",
+    "price": 200,
+    "kind": "pubg"
+  },
+  "pubg:Destansı Random": {
+    "name": "Destansı Random",
+    "price": 300,
+    "kind": "pubg"
+  },
+  "pubg:Buz Random": {
+    "name": "Buz Random",
+    "price": 400,
+    "kind": "pubg"
+  },
+  "pubg:Maskara Random": {
+    "name": "Maskara Random",
+    "price": 500,
+    "kind": "pubg",
+    "gift": "Sadə Random"
+  },
+  "pubg:VIP Random": {
+    "name": "VIP Random",
+    "price": 1000,
+    "kind": "pubg",
+    "gift": "Premium Random"
+  },
+  "pubg:Kertenkele Random": {
+    "name": "Kertenkele Random",
+    "price": 1500,
+    "kind": "pubg"
+  },
+  "pubg:Mumya Random": {
+    "name": "Mumya Random",
+    "price": 2000,
+    "kind": "pubg"
+  },
+  "steam:1 Oyunlu Hesab": {
+    "name": "1 Oyunlu Hesab",
+    "price": 200,
+    "kind": "steam"
+  },
+  "steam:5 Oyunlu Hesab": {
+    "name": "5 Oyunlu Hesab",
+    "price": 800,
+    "kind": "steam"
+  },
+  "steam:10 Oyunlu Hesab": {
+    "name": "10 Oyunlu Hesab",
+    "price": 1600,
+    "kind": "steam"
+  },
+  "config:Premium Config": {
+    "name": "Premium Config",
+    "price": 500,
+    "kind": "config"
+  },
+  "tiktok:100": {
+    "name": "100 Jeton",
+    "price": 250,
+    "kind": "tiktok"
+  },
+  "tiktok:350": {
+    "name": "350 Jeton",
+    "price": 900,
+    "kind": "tiktok"
+  },
+  "tiktok:500": {
+    "name": "500 Jeton",
+    "price": 1250,
+    "kind": "tiktok"
+  },
+  "tiktok:700": {
+    "name": "700 Jeton",
+    "price": 1650,
+    "kind": "tiktok"
+  },
+  "tiktok:1000": {
+    "name": "1000 Jeton",
+    "price": 2300,
+    "kind": "tiktok"
+  },
+  "tiktok:1400": {
+    "name": "1400 Jeton",
+    "price": 3200,
+    "kind": "tiktok"
+  },
+  "tiktok:3500": {
+    "name": "3500 Jeton",
+    "price": 7800,
+    "kind": "tiktok"
+  },
+  "tiktok:5000": {
+    "name": "5000 Jeton",
+    "price": 11300,
+    "kind": "tiktok"
+  },
+  "tiktok:7000": {
+    "name": "7000 Jeton",
+    "price": 15300,
+    "kind": "tiktok"
+  },
+  "tiktok:10000": {
+    "name": "10000 Jeton",
+    "price": 21500,
+    "kind": "tiktok"
+  },
+  "tiktok:17500": {
+    "name": "17500 Jeton",
+    "price": 36000,
+    "kind": "tiktok"
+  },
+  "uc:10 UC": {
+    "name": "10 UC",
+    "price": 54,
+    "kind": "uc"
+  },
+  "uc:60 UC": {
+    "name": "60 UC",
+    "price": 200,
+    "kind": "uc"
+  },
+  "uc:170 UC": {
+    "name": "170 UC",
+    "price": 400,
+    "kind": "uc"
+  },
+  "uc:325 UC": {
+    "name": "325 UC",
+    "price": 900,
+    "kind": "uc"
+  },
+  "uc:660 UC": {
+    "name": "660 UC",
+    "price": 1800,
+    "kind": "uc"
+  },
+  "uc:1800 UC": {
+    "name": "1800 UC",
+    "price": 4700,
+    "kind": "uc"
+  },
+  "uc:3850 UC": {
+    "name": "3850 UC",
+    "price": 8600,
+    "kind": "uc"
+  },
+  "uc:8100 UC": {
+    "name": "8100 UC",
+    "price": 16500,
+    "kind": "uc"
+  },
+  "uc:1 Aylıq Prime": {
+    "name": "1 Aylıq Prime",
+    "price": 300,
+    "kind": "uc"
+  },
+  "uc:3 Aylıq Prime": {
+    "name": "3 Aylıq Prime",
+    "price": 700,
+    "kind": "uc"
+  },
+  "uc:6 Aylıq Prime": {
+    "name": "6 Aylıq Prime",
+    "price": 1300,
+    "kind": "uc"
+  },
+  "uc:12 Aylıq Prime": {
+    "name": "12 Aylıq Prime",
+    "price": 2300,
+    "kind": "uc"
+  },
+  "uc:1 Aylıq Prime Plus": {
+    "name": "1 Aylıq Prime Plus",
+    "price": 2000,
+    "kind": "uc"
+  },
+  "uc:3 Aylıq Prime Plus": {
+    "name": "3 Aylıq Prime Plus",
+    "price": 5400,
+    "kind": "uc"
+  },
+  "uc:6 Aylıq Prime Plus": {
+    "name": "6 Aylıq Prime Plus",
+    "price": 11000,
+    "kind": "uc"
+  },
+  "uc:12 Aylıq Prime Plus": {
+    "name": "12 Aylıq Prime Plus",
+    "price": 21500,
+    "kind": "uc"
+  },
+  "freefire:110 Almaz": {
+    "name": "110 Almaz",
+    "price": 250,
+    "kind": "freefire"
+  },
+  "freefire:220 Almaz": {
+    "name": "220 Almaz",
+    "price": 480,
+    "kind": "freefire"
+  },
+  "freefire:341 Almaz": {
+    "name": "341 Almaz",
+    "price": 600,
+    "kind": "freefire"
+  },
+  "freefire:572 Almaz": {
+    "name": "572 Almaz",
+    "price": 950,
+    "kind": "freefire"
+  },
+  "freefire:1166 Almaz": {
+    "name": "1166 Almaz",
+    "price": 1700,
+    "kind": "freefire"
+  },
+  "freefire:2398 Almaz": {
+    "name": "2398 Almaz",
+    "price": 3300,
+    "kind": "freefire"
+  },
+  "freefire:6160 Almaz": {
+    "name": "6160 Almaz",
+    "price": 7900,
+    "kind": "freefire"
+  },
+  "freefire:8558 Almaz": {
+    "name": "8558 Almaz",
+    "price": 11000,
+    "kind": "freefire"
+  },
+  "freefire:12320 Almaz": {
+    "name": "12320 Almaz",
+    "price": 15500,
+    "kind": "freefire"
+  },
+  "freefire:Level 6 (120 Almaz)": {
+    "name": "Level 6 (120 Almaz)",
+    "price": 250,
+    "kind": "freefire"
+  },
+  "freefire:Level 10 (200 Almaz)": {
+    "name": "Level 10 (200 Almaz)",
+    "price": 250,
+    "kind": "freefire"
+  },
+  "freefire:Level 15 (200 Almaz)": {
+    "name": "Level 15 (200 Almaz)",
+    "price": 250,
+    "kind": "freefire"
+  },
+  "freefire:Level 20 (200 Almaz)": {
+    "name": "Level 20 (200 Almaz)",
+    "price": 250,
+    "kind": "freefire"
+  },
+  "freefire:Level 25 (200 Almaz)": {
+    "name": "Level 25 (200 Almaz)",
+    "price": 250,
+    "kind": "freefire"
+  },
+  "freefire:Level 30 (350 Almaz)": {
+    "name": "Level 30 (350 Almaz)",
+    "price": 370,
+    "kind": "freefire"
+  },
+  "freefire:Mini Həftəlik": {
+    "name": "Mini Həftəlik",
+    "price": 150,
+    "kind": "freefire"
+  },
+  "freefire:Tam Həftəlik": {
+    "name": "Tam Həftəlik",
+    "price": 380,
+    "kind": "freefire"
+  },
+  "freefire:Aylıq Paket": {
+    "name": "Aylıq Paket",
+    "price": 1250,
+    "kind": "freefire"
+  },
+  "freefire:Booyah Pass": {
+    "name": "Booyah Pass",
+    "price": 1550,
+    "kind": "freefire"
+  },
+  "steam-count:1": {
+    "name": "1 oyunlu Steam hesabı",
+    "price": 200,
+    "kind": "steam"
+  },
+  "steam-count:2": {
+    "name": "2 oyunlu Steam hesabı",
+    "price": 380,
+    "kind": "steam"
+  },
+  "steam-count:3": {
+    "name": "3 oyunlu Steam hesabı",
+    "price": 540,
+    "kind": "steam"
+  },
+  "steam-count:4": {
+    "name": "4 oyunlu Steam hesabı",
+    "price": 680,
+    "kind": "steam"
+  },
+  "steam-count:5": {
+    "name": "5 oyunlu Steam hesabı",
+    "price": 800,
+    "kind": "steam"
+  },
+  "steam-count:6": {
+    "name": "6 oyunlu Steam hesabı",
+    "price": 960,
+    "kind": "steam"
+  },
+  "steam-count:7": {
+    "name": "7 oyunlu Steam hesabı",
+    "price": 1120,
+    "kind": "steam"
+  },
+  "steam-count:8": {
+    "name": "8 oyunlu Steam hesabı",
+    "price": 1280,
+    "kind": "steam"
+  },
+  "steam-count:9": {
+    "name": "9 oyunlu Steam hesabı",
+    "price": 1440,
+    "kind": "steam"
+  },
+  "steam-count:10": {
+    "name": "10 oyunlu Steam hesabı",
+    "price": 1600,
+    "kind": "steam"
+  },
+  "steam-count:11": {
+    "name": "11 oyunlu Steam hesabı",
+    "price": 1720,
+    "kind": "steam"
+  },
+  "steam-count:12": {
+    "name": "12 oyunlu Steam hesabı",
+    "price": 1840,
+    "kind": "steam"
+  },
+  "steam-count:13": {
+    "name": "13 oyunlu Steam hesabı",
+    "price": 1960,
+    "kind": "steam"
+  },
+  "steam-count:14": {
+    "name": "14 oyunlu Steam hesabı",
+    "price": 2080,
+    "kind": "steam"
+  },
+  "steam-count:15": {
+    "name": "15 oyunlu Steam hesabı",
+    "price": 2200,
+    "kind": "steam"
+  },
+  "steam-count:16": {
+    "name": "16 oyunlu Steam hesabı",
+    "price": 2320,
+    "kind": "steam"
+  },
+  "steam-count:17": {
+    "name": "17 oyunlu Steam hesabı",
+    "price": 2440,
+    "kind": "steam"
+  },
+  "steam-count:18": {
+    "name": "18 oyunlu Steam hesabı",
+    "price": 2560,
+    "kind": "steam"
+  },
+  "steam-count:19": {
+    "name": "19 oyunlu Steam hesabı",
+    "price": 2680,
+    "kind": "steam"
+  },
+  "steam-count:20": {
+    "name": "20 oyunlu Steam hesabı",
+    "price": 2800,
+    "kind": "steam"
+  },
+  "steam-count:21": {
+    "name": "21 oyunlu Steam hesabı",
+    "price": 2920,
+    "kind": "steam"
+  },
+  "steam-count:22": {
+    "name": "22 oyunlu Steam hesabı",
+    "price": 3040,
+    "kind": "steam"
+  },
+  "steam-count:23": {
+    "name": "23 oyunlu Steam hesabı",
+    "price": 3160,
+    "kind": "steam"
+  },
+  "steam-count:24": {
+    "name": "24 oyunlu Steam hesabı",
+    "price": 3280,
+    "kind": "steam"
+  },
+  "steam-count:25": {
+    "name": "25 oyunlu Steam hesabı",
+    "price": 3400,
+    "kind": "steam"
+  },
+  "steam-count:26": {
+    "name": "26 oyunlu Steam hesabı",
+    "price": 3520,
+    "kind": "steam"
+  },
+  "steam-count:27": {
+    "name": "27 oyunlu Steam hesabı",
+    "price": 3640,
+    "kind": "steam"
+  },
+  "steam-count:28": {
+    "name": "28 oyunlu Steam hesabı",
+    "price": 3760,
+    "kind": "steam"
+  },
+  "steam-count:29": {
+    "name": "29 oyunlu Steam hesabı",
+    "price": 3880,
+    "kind": "steam"
+  },
+  "steam-count:30": {
+    "name": "30 oyunlu Steam hesabı",
+    "price": 4000,
+    "kind": "steam"
+  },
+  "steam-count:31": {
+    "name": "31 oyunlu Steam hesabı",
+    "price": 4120,
+    "kind": "steam"
+  },
+  "steam-count:32": {
+    "name": "32 oyunlu Steam hesabı",
+    "price": 4240,
+    "kind": "steam"
+  },
+  "steam-count:33": {
+    "name": "33 oyunlu Steam hesabı",
+    "price": 4360,
+    "kind": "steam"
+  },
+  "steam-count:34": {
+    "name": "34 oyunlu Steam hesabı",
+    "price": 4480,
+    "kind": "steam"
+  },
+  "steam-count:35": {
+    "name": "35 oyunlu Steam hesabı",
+    "price": 4600,
+    "kind": "steam"
+  },
+  "steam-count:36": {
+    "name": "36 oyunlu Steam hesabı",
+    "price": 4720,
+    "kind": "steam"
+  },
+  "steam-count:37": {
+    "name": "37 oyunlu Steam hesabı",
+    "price": 4840,
+    "kind": "steam"
+  },
+  "steam-count:38": {
+    "name": "38 oyunlu Steam hesabı",
+    "price": 4960,
+    "kind": "steam"
+  },
+  "steam-count:39": {
+    "name": "39 oyunlu Steam hesabı",
+    "price": 5080,
+    "kind": "steam"
+  },
+  "steam-count:40": {
+    "name": "40 oyunlu Steam hesabı",
+    "price": 5200,
+    "kind": "steam"
+  },
+  "steam-count:41": {
+    "name": "41 oyunlu Steam hesabı",
+    "price": 5320,
+    "kind": "steam"
+  },
+  "steam-count:42": {
+    "name": "42 oyunlu Steam hesabı",
+    "price": 5440,
+    "kind": "steam"
+  },
+  "steam-count:43": {
+    "name": "43 oyunlu Steam hesabı",
+    "price": 5560,
+    "kind": "steam"
+  },
+  "steam-count:44": {
+    "name": "44 oyunlu Steam hesabı",
+    "price": 5680,
+    "kind": "steam"
+  },
+  "steam-count:45": {
+    "name": "45 oyunlu Steam hesabı",
+    "price": 5800,
+    "kind": "steam"
+  },
+  "steam-count:46": {
+    "name": "46 oyunlu Steam hesabı",
+    "price": 5920,
+    "kind": "steam"
+  },
+  "steam-count:47": {
+    "name": "47 oyunlu Steam hesabı",
+    "price": 6040,
+    "kind": "steam"
+  },
+  "steam-count:48": {
+    "name": "48 oyunlu Steam hesabı",
+    "price": 6160,
+    "kind": "steam"
+  },
+  "steam-count:49": {
+    "name": "49 oyunlu Steam hesabı",
+    "price": 6280,
+    "kind": "steam"
+  },
+  "steam-count:50": {
+    "name": "50 oyunlu Steam hesabı",
+    "price": 6400,
+    "kind": "steam"
+  },
+  "steam-count:51": {
+    "name": "51 oyunlu Steam hesabı",
+    "price": 6480,
+    "kind": "steam"
+  },
+  "steam-count:52": {
+    "name": "52 oyunlu Steam hesabı",
+    "price": 6560,
+    "kind": "steam"
+  },
+  "steam-count:53": {
+    "name": "53 oyunlu Steam hesabı",
+    "price": 6640,
+    "kind": "steam"
+  },
+  "steam-count:54": {
+    "name": "54 oyunlu Steam hesabı",
+    "price": 6720,
+    "kind": "steam"
+  },
+  "steam-count:55": {
+    "name": "55 oyunlu Steam hesabı",
+    "price": 6800,
+    "kind": "steam"
+  },
+  "steam-count:56": {
+    "name": "56 oyunlu Steam hesabı",
+    "price": 6880,
+    "kind": "steam"
+  },
+  "steam-count:57": {
+    "name": "57 oyunlu Steam hesabı",
+    "price": 6960,
+    "kind": "steam"
+  },
+  "steam-count:58": {
+    "name": "58 oyunlu Steam hesabı",
+    "price": 7040,
+    "kind": "steam"
+  },
+  "steam-count:59": {
+    "name": "59 oyunlu Steam hesabı",
+    "price": 7120,
+    "kind": "steam"
+  },
+  "steam-count:60": {
+    "name": "60 oyunlu Steam hesabı",
+    "price": 7200,
+    "kind": "steam"
+  },
+  "steam-count:61": {
+    "name": "61 oyunlu Steam hesabı",
+    "price": 7280,
+    "kind": "steam"
+  },
+  "steam-count:62": {
+    "name": "62 oyunlu Steam hesabı",
+    "price": 7360,
+    "kind": "steam"
+  },
+  "steam-count:63": {
+    "name": "63 oyunlu Steam hesabı",
+    "price": 7440,
+    "kind": "steam"
+  },
+  "steam-count:64": {
+    "name": "64 oyunlu Steam hesabı",
+    "price": 7520,
+    "kind": "steam"
+  },
+  "steam-count:65": {
+    "name": "65 oyunlu Steam hesabı",
+    "price": 7600,
+    "kind": "steam"
+  },
+  "steam-count:66": {
+    "name": "66 oyunlu Steam hesabı",
+    "price": 7680,
+    "kind": "steam"
+  },
+  "steam-count:67": {
+    "name": "67 oyunlu Steam hesabı",
+    "price": 7760,
+    "kind": "steam"
+  },
+  "steam-count:68": {
+    "name": "68 oyunlu Steam hesabı",
+    "price": 7840,
+    "kind": "steam"
+  },
+  "steam-count:69": {
+    "name": "69 oyunlu Steam hesabı",
+    "price": 7920,
+    "kind": "steam"
+  },
+  "steam-count:70": {
+    "name": "70 oyunlu Steam hesabı",
+    "price": 8000,
+    "kind": "steam"
+  },
+  "steam-count:71": {
+    "name": "71 oyunlu Steam hesabı",
+    "price": 8080,
+    "kind": "steam"
+  },
+  "steam-count:72": {
+    "name": "72 oyunlu Steam hesabı",
+    "price": 8160,
+    "kind": "steam"
+  },
+  "steam-count:73": {
+    "name": "73 oyunlu Steam hesabı",
+    "price": 8240,
+    "kind": "steam"
+  },
+  "steam-count:74": {
+    "name": "74 oyunlu Steam hesabı",
+    "price": 8320,
+    "kind": "steam"
+  },
+  "steam-count:75": {
+    "name": "75 oyunlu Steam hesabı",
+    "price": 8400,
+    "kind": "steam"
+  },
+  "steam-count:76": {
+    "name": "76 oyunlu Steam hesabı",
+    "price": 8480,
+    "kind": "steam"
+  },
+  "steam-count:77": {
+    "name": "77 oyunlu Steam hesabı",
+    "price": 8560,
+    "kind": "steam"
+  },
+  "steam-count:78": {
+    "name": "78 oyunlu Steam hesabı",
+    "price": 8640,
+    "kind": "steam"
+  },
+  "steam-count:79": {
+    "name": "79 oyunlu Steam hesabı",
+    "price": 8720,
+    "kind": "steam"
+  },
+  "steam-count:80": {
+    "name": "80 oyunlu Steam hesabı",
+    "price": 8800,
+    "kind": "steam"
+  },
+  "steam-count:81": {
+    "name": "81 oyunlu Steam hesabı",
+    "price": 8880,
+    "kind": "steam"
+  },
+  "steam-count:82": {
+    "name": "82 oyunlu Steam hesabı",
+    "price": 8960,
+    "kind": "steam"
+  },
+  "steam-count:83": {
+    "name": "83 oyunlu Steam hesabı",
+    "price": 9040,
+    "kind": "steam"
+  },
+  "steam-count:84": {
+    "name": "84 oyunlu Steam hesabı",
+    "price": 9120,
+    "kind": "steam"
+  },
+  "steam-count:85": {
+    "name": "85 oyunlu Steam hesabı",
+    "price": 9200,
+    "kind": "steam"
+  },
+  "steam-count:86": {
+    "name": "86 oyunlu Steam hesabı",
+    "price": 9280,
+    "kind": "steam"
+  },
+  "steam-count:87": {
+    "name": "87 oyunlu Steam hesabı",
+    "price": 9360,
+    "kind": "steam"
+  },
+  "steam-count:88": {
+    "name": "88 oyunlu Steam hesabı",
+    "price": 9440,
+    "kind": "steam"
+  },
+  "steam-count:89": {
+    "name": "89 oyunlu Steam hesabı",
+    "price": 9520,
+    "kind": "steam"
+  },
+  "steam-count:90": {
+    "name": "90 oyunlu Steam hesabı",
+    "price": 9600,
+    "kind": "steam"
+  },
+  "steam-count:91": {
+    "name": "91 oyunlu Steam hesabı",
+    "price": 9680,
+    "kind": "steam"
+  },
+  "steam-count:92": {
+    "name": "92 oyunlu Steam hesabı",
+    "price": 9760,
+    "kind": "steam"
+  },
+  "steam-count:93": {
+    "name": "93 oyunlu Steam hesabı",
+    "price": 9840,
+    "kind": "steam"
+  },
+  "steam-count:94": {
+    "name": "94 oyunlu Steam hesabı",
+    "price": 9920,
+    "kind": "steam"
+  },
+  "steam-count:95": {
+    "name": "95 oyunlu Steam hesabı",
+    "price": 10000,
+    "kind": "steam"
+  },
+  "steam-count:96": {
+    "name": "96 oyunlu Steam hesabı",
+    "price": 10080,
+    "kind": "steam"
+  },
+  "steam-count:97": {
+    "name": "97 oyunlu Steam hesabı",
+    "price": 10160,
+    "kind": "steam"
+  },
+  "steam-count:98": {
+    "name": "98 oyunlu Steam hesabı",
+    "price": 10240,
+    "kind": "steam"
+  },
+  "steam-count:99": {
+    "name": "99 oyunlu Steam hesabı",
+    "price": 10320,
+    "kind": "steam"
+  },
+  "steam-count:100": {
+    "name": "100 oyunlu Steam hesabı",
+    "price": 10400,
+    "kind": "steam"
+  }
+}

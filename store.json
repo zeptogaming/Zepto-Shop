@@ -1,0 +1,241 @@
+{
+  "whatsapp": "994558254354",
+  "sections": {
+    "xidmetler": {
+      "eyebrow": "Zepto Shop · Xidmətlər",
+      "title": "XİDMƏTLƏR",
+      "heading": "Xidmətlər",
+      "subtitle": "Rəqəmsal balans və oyun valyutaları bir ünvanda!",
+      "lead": "Telegram Stars, TikTok Jeton, Roblox Robux, Free Fire Almaz, PUBG UC, Mobile Legends Diamond — istədiyiniz rəqəmsal balansı və oyun valyutasını sürətli və etibarlı şəkildə əldə edin.",
+      "base": "xidmet",
+      "list": "/xidmetler",
+      "items": [
+        "telegram-stars",
+        "tiktok-jeton",
+        "roblox-robux",
+        "free-fire-almaz",
+        "pubg-uc",
+        "mobile-legends-diamond"
+      ]
+    },
+    "mehsullar": {
+      "eyebrow": "Zepto Shop · Məhsullar",
+      "title": "MƏHSULLAR",
+      "heading": "Məhsullar",
+      "subtitle": "Keyfiyyətli məhsullar, sərfəli qiymətlər!",
+      "lead": "Hazır PUBG Mobile hesabları, Steam hesabları, oyun hesabları, Netflix hesabları, PUBG Config və digər rəqəmsal məhsullar — hamısı bir yerdə.",
+      "base": "mehsul",
+      "list": "/mehsullar",
+      "items": [
+        "pubg-hesablari",
+        "steam-hesablari",
+        "oyun-hesablari",
+        "netflix-hesablari",
+        "diger-mehsullar",
+        "pubg-config"
+      ]
+    }
+  },
+  "categories": {
+    "telegram-stars": {
+      "section": "xidmetler",
+      "name": "Telegram Stars",
+      "tagline": "Telegram ulduzları və hədiyyələr",
+      "icon": "/store-icons/telegram-stars.svg",
+      "desc": "Telegram Stars — Telegram daxilində hədiyyə göndərmək, kanal və botlarda kontent almaq üçün istifadə olunan rəqəmsal valyutadır. Sifarişdən sonra ulduzlar göstərdiyiniz hesaba yüklənir.",
+      "form": "topup",
+      "idLabel": "Telegram istifadəçi adı (@username)",
+      "idPlaceholder": "@username",
+      "packages": [
+        { "name": "50 Stars" },
+        { "name": "100 Stars" },
+        { "name": "250 Stars" },
+        { "name": "500 Stars" },
+        { "name": "1000 Stars" },
+        { "name": "2500 Stars" }
+      ]
+    },
+    "tiktok-jeton": {
+      "section": "xidmetler",
+      "name": "TikTok Jeton",
+      "tagline": "Hesabınıza sürətli jeton yükləmə",
+      "icon": "/store-icons/tiktok-jeton.svg",
+      "desc": "TikTok Jeton — canlı yayımlarda dəstək, hədiyyə göndərmək və reklam üçün istifadə olunur. Paketi seçin, jetonlar saniyələr içində hesabınıza yüklənsin.",
+      "form": "topup",
+      "idLabel": "TikTok istifadəçi adı / ID",
+      "idPlaceholder": "@username və ya profil linki",
+      "packages": [
+        { "name": "100 Jeton", "price": 250, "key": "tiktok:100" },
+        { "name": "350 Jeton", "price": 900, "key": "tiktok:350", "badge": "Ən çox satılan" },
+        { "name": "500 Jeton", "price": 1250, "key": "tiktok:500" },
+        { "name": "700 Jeton", "price": 1650, "key": "tiktok:700" },
+        { "name": "1000 Jeton", "price": 2300, "key": "tiktok:1000" },
+        { "name": "1400 Jeton", "price": 3200, "key": "tiktok:1400", "badge": "Ən çox satılan" },
+        { "name": "3500 Jeton", "price": 7800, "key": "tiktok:3500" },
+        { "name": "5000 Jeton", "price": 11300, "key": "tiktok:5000" },
+        { "name": "7000 Jeton", "price": 15300, "key": "tiktok:7000" },
+        { "name": "10000 Jeton", "price": 21500, "key": "tiktok:10000" },
+        { "name": "17500 Jeton", "price": 36000, "key": "tiktok:17500" }
+      ]
+    },
+    "roblox-robux": {
+      "section": "xidmetler",
+      "name": "Roblox Robux",
+      "tagline": "Roblox oyun valyutası",
+      "icon": "/store-icons/roblox-robux.svg",
+      "desc": "Robux — Roblox platformasında avatar geyimləri, game pass və digər alışlar üçün istifadə olunan oyun valyutasıdır. Sifariş üçün Roblox istifadəçi adınızı qeyd edin.",
+      "form": "topup",
+      "idLabel": "Roblox istifadəçi adı",
+      "idPlaceholder": "Roblox username",
+      "packages": [
+        { "name": "80 Robux" },
+        { "name": "400 Robux" },
+        { "name": "800 Robux" },
+        { "name": "1700 Robux" },
+        { "name": "4500 Robux" },
+        { "name": "10000 Robux" }
+      ]
+    },
+    "free-fire-almaz": {
+      "section": "xidmetler",
+      "name": "Free Fire Almaz",
+      "tagline": "Free Fire oyun valyutası",
+      "icon": "/store-icons/free-fire-almaz.svg",
+      "desc": "Free Fire Almaz — silah, geyim və premium keçid almaq üçün oyun daxilində istifadə olunur. Sifariş üçün Free Fire oyunçu ID-nizi qeyd edin.",
+      "form": "topup",
+      "idLabel": "Free Fire oyunçu ID-si",
+      "idPlaceholder": "Oyunçu ID",
+      "packages": [
+        { "name": "100 Almaz" },
+        { "name": "310 Almaz" },
+        { "name": "520 Almaz" },
+        { "name": "1080 Almaz" },
+        { "name": "2200 Almaz" },
+        { "name": "5600 Almaz" }
+      ]
+    },
+    "pubg-uc": {
+      "section": "xidmetler",
+      "name": "PUBG UC",
+      "tagline": "ID ilə UC və Prime yükləmə",
+      "icon": "/store-icons/pubg-uc.svg",
+      "desc": "PUBG UC və Prime — Royale Pass, sandıq və digər oyun içi alışlar üçün. Sifariş üçün PUBG ID-nizi yazın.",
+      "form": "topup",
+      "idLabel": "PUBG ID",
+      "idPlaceholder": "PUBG Mobile ID",
+      "packages": [
+        { "name": "10 UC", "price": 54, "key": "uc:10 UC", "group": "UC" },
+        { "name": "60 UC", "price": 200, "key": "uc:60 UC", "group": "UC" },
+        { "name": "170 UC", "price": 400, "key": "uc:170 UC", "group": "UC" },
+        { "name": "325 UC", "price": 900, "key": "uc:325 UC", "group": "UC" },
+        { "name": "660 UC", "price": 1800, "key": "uc:660 UC", "group": "UC" },
+        { "name": "1800 UC", "price": 4700, "key": "uc:1800 UC", "group": "UC" },
+        { "name": "3850 UC", "price": 8600, "key": "uc:3850 UC", "group": "UC" },
+        { "name": "8100 UC", "price": 16500, "key": "uc:8100 UC", "group": "UC" },
+        { "name": "1 Aylıq Prime", "price": 300, "key": "uc:1 Ayliq Prime", "group": "Prime" },
+        { "name": "3 Aylıq Prime", "price": 700, "key": "uc:3 Ayliq Prime", "group": "Prime" },
+        { "name": "6 Aylıq Prime", "price": 1300, "key": "uc:6 Ayliq Prime", "group": "Prime" },
+        { "name": "12 Aylıq Prime", "price": 2300, "key": "uc:12 Ayliq Prime", "group": "Prime" },
+        { "name": "1 Aylıq Prime Plus", "price": 2000, "key": "uc:1 Ayliq Prime Plus", "group": "Prime" },
+        { "name": "3 Aylıq Prime Plus", "price": 5400, "key": "uc:3 Ayliq Prime Plus", "group": "Prime" },
+        { "name": "6 Aylıq Prime Plus", "price": 11000, "key": "uc:6 Ayliq Prime Plus", "group": "Prime" },
+        { "name": "12 Aylıq Prime Plus", "price": 21500, "key": "uc:12 Ayliq Prime Plus", "group": "Prime" }
+      ]
+    },
+    "mobile-legends-diamond": {
+      "section": "xidmetler",
+      "name": "Mobile Legends Diamond",
+      "tagline": "MLBB Diamond — ID ilə yükləmə",
+      "icon": "/store-icons/mobile-legends-diamond.svg",
+      "desc": "Mobile Legends: Bang Bang Diamond — skin, hero və battle pass üçün oyun valyutası. Sifariş üçün MLBB ID və server ID-nizi qeyd edin.",
+      "form": "topup",
+      "idLabel": "MLBB ID (Server ID ilə)",
+      "idPlaceholder": "Məsələn: 123456789 (1234)",
+      "packages": [
+        { "name": "50 Diamonds" },
+        { "name": "86 Diamonds" },
+        { "name": "172 Diamonds" },
+        { "name": "257 Diamonds" },
+        { "name": "344 Diamonds" },
+        { "name": "514 Diamonds" },
+        { "name": "706 Diamonds" },
+        { "name": "1412 Diamonds" }
+      ]
+    },
+    "pubg-hesablari": {
+      "section": "mehsullar",
+      "name": "PUBG Hesabları",
+      "tagline": "Random və premium PUBG Mobile hesabları",
+      "icon": "/store-icons/pubg-hesablari.svg",
+      "desc": "Hazır PUBG Mobile hesabları — Sadə Random-dan VIP Random-a qədər. Kampaniya çərçivəsində VIP Random alana Premium Random, Maskara Random alana isə Sadə Random hədiyyə!",
+      "form": "account",
+      "packages": [
+        { "name": "Sadə Random", "price": 100, "key": "pubg:Sadə Random", "desc": "PUBG Mobile random hesab" },
+        { "name": "Premium Random", "price": 200, "key": "pubg:Premium Random", "desc": "PUBG Mobile random hesab" },
+        { "name": "Destansı Random", "price": 300, "key": "pubg:Destansı Random", "desc": "PUBG Mobile random hesab", "badge": "Populyar" },
+        { "name": "Buz Random", "price": 400, "key": "pubg:Buz Random", "desc": "PUBG Mobile random hesab" },
+        { "name": "Maskara Random", "price": 500, "key": "pubg:Maskara Random", "desc": "PUBG Mobile random hesab", "badge": "Kampaniya", "gift": "Hədiyyə: Sadə Random" },
+        { "name": "VIP Random", "price": 1000, "key": "pubg:VIP Random", "desc": "PUBG Mobile random hesab", "badge": "Kampaniya", "gift": "Hədiyyə: Premium Random" },
+        { "name": "Mumya Random", "price": 2000, "key": "pubg:Mumya Random", "desc": "PUBG Mobile random hesab" }
+      ]
+    },
+    "steam-hesablari": {
+      "section": "mehsullar",
+      "name": "Steam Hesabları",
+      "tagline": "1, 5 və 10 oyunlu Steam hesabları",
+      "icon": "/store-icons/steam-hesablari.svg",
+      "desc": "Hazır Steam hesabları — seçilmiş oyun sayı ilə. 1-dən 100-ə qədər oyunlu hesablar üçün tam siyahıya da baxa bilərsiniz.",
+      "form": "account",
+      "packages": [
+        { "name": "1 Oyunlu Hesab", "price": 200, "key": "steam:1 Oyunlu Hesab", "desc": "Seçilmiş 1 oyunlu Steam hesabı" },
+        { "name": "5 Oyunlu Hesab", "price": 800, "key": "steam:5 Oyunlu Hesab", "desc": "Seçilmiş 5 oyunlu Steam hesabı" },
+        { "name": "10 Oyunlu Hesab", "price": 1600, "key": "steam:10 Oyunlu Hesab", "desc": "Seçilmiş 10 oyunlu Steam hesabı" }
+      ],
+      "more": { "text": "1–100 oyunlu bütün Steam hesabları", "href": "/category/steam" }
+    },
+    "oyun-hesablari": {
+      "section": "mehsullar",
+      "name": "Oyun Hesabları",
+      "tagline": "İstənilən oyun üzrə hesab sifarişi",
+      "icon": "/store-icons/oyun-hesablari.svg",
+      "desc": "Valorant, GTA, CS2 və digər oyunlar üzrə hesablar sifarişlə təmin olunur. Hansı oyunu istədiyinizi qeyd edin — qiymət və mövcudluq WhatsApp ilə bildirilir.",
+      "form": "account",
+      "packages": [
+        { "name": "Fərdi sifariş", "desc": "İstədiyiniz oyun üzrə hesab" }
+      ]
+    },
+    "netflix-hesablari": {
+      "section": "mehsullar",
+      "name": "Netflix Hesabları",
+      "tagline": "Netflix hesabları və abunəliklər",
+      "icon": "/store-icons/netflix-hesablari.svg",
+      "desc": "Netflix hesabları və abunəliklər — mövcudluq və qiymət barədə WhatsApp ilə məlumat alın, sifarişinizi sürətlə tamamlayaq.",
+      "form": "account",
+      "packages": [
+        { "name": "Fərdi sifariş", "desc": "Netflix hesabı / abunəlik" }
+      ]
+    },
+    "diger-mehsullar": {
+      "section": "mehsullar",
+      "name": "Digər rəqəmsal məhsullar",
+      "tagline": "YouTube, Spotify, Discord və s.",
+      "icon": "/store-icons/diger-mehsullar.svg",
+      "desc": "YouTube Premium, Spotify Premium, Discord Nitro, Canva Pro və digər rəqəmsal məhsullar — istədiyiniz məhsulu qeyd edin, qiymət və mövcudluq WhatsApp ilə təsdiqlənir.",
+      "form": "account",
+      "packages": [
+        { "name": "Fərdi sifariş", "desc": "İstədiyiniz rəqəmsal məhsul" }
+      ]
+    },
+    "pubg-config": {
+      "section": "mehsullar",
+      "name": "PUBG Config",
+      "tagline": "Bansız full skin & emoji paketi",
+      "icon": "/store-icons/pubg-config.svg",
+      "desc": "PUBG Premium Config — bansız full skin və emoji paketi. Sifarişdən sonra quraşdırma təlimatı verilir.",
+      "form": "account",
+      "packages": [
+        { "name": "Premium Config", "price": 500, "key": "config:Premium Config", "desc": "Bansız full skin və emoji paketi" }
+      ]
+    }
+  }
+}
