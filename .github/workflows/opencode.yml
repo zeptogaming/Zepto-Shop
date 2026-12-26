@@ -11,8 +11,9 @@ on:
 jobs:
   # Issue/PR şərhində /opencode və ya /oc yazıldıqda işə düşür.
   # OpenCode tapşırığı icra edir, dəyişiklikləri yeni branch + PR kimi göndərir.
-  # Yalnız pulsuz opencode modelləri işlədilir — heç bir API açarı (secret) lazım deyil.
-  # Limit (429/quota) xətası olarsa opencode.json-dakı fallback zənciri növbəti pulsuz modeli işə salır.
+  # Yalnız pulsuz opencode modelləri işlədilir — heç bir ödənişli API açarı lazım deyil.
+  # VERSION 1.19.6 ilə pinlənir: yeni v2 CLI-də `opencode github run` əmri yoxdur
+  # (v2.6.7 xətasında təsdiqləndi: Unexpected positional argument: "run").
   opencode:
     if: |
       contains(github.event.comment.body, '/opencode') ||
@@ -20,18 +21,28 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       id-token: write
-      contents: read
+      contents: write
+      issues: write
+      pull-requests: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
           fetch-depth: 1
-          persist-credentials: false
+
+      - name: Configure Git user
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Run OpenCode
         uses: anomalyco/opencode/github@latest
+        env:
+          VERSION: "1.19.6"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           model: opencode/muse-ember-1.1-free
+          use_github_token: true
 
   # Yeni issue açıldıqda avtomatik işə düşür (issues hadisəsi üçün prompt məcburidir).
   opencode-issue:
@@ -39,18 +50,28 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       id-token: write
-      contents: read
+      contents: write
+      issues: write
+      pull-requests: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
         with:
           fetch-depth: 1
-          persist-credentials: false
+
+      - name: Configure Git user
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Run OpenCode on issue
         uses: anomalyco/opencode/github@latest
+        env:
+          VERSION: "1.19.6"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           model: opencode/muse-ember-1.1-free
+          use_github_token: true
           prompt: |
             Review this newly opened issue.
             If there is a clear, safe fix or implementation, make the changes
