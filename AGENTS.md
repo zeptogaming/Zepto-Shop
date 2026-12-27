@@ -69,3 +69,4 @@ işə başlamazdan əvvəl bu qaydaları, varsa `PLAN.md` faylını oxumalıdır
 - WhatsApp (`.fab-wa`) mobil `bottom` 90px → **120px** (`auth.css` !important qaydası + `style.css` uyğunlaşdırıldı): ölçüdə nav üstü 108px, boşluq 12px, kesişmə yoxdur.
 - Alt nav son simvolu VatanGame `MobileTabBar` ilə birəbir edildi: `home → gamepad → wallet → cart → user/login`; girişdə user ikonu + "Hesab", qonaqda login ikonu + "Daxil ol".
 - Yoxlama (390px CDP + screenshot): header ticker 0, hero ticker 1, fab bottom 120px, gap 12px, etiketlər: Ana səhifə/Oyunlar/Balans/Səbət/Hesab, JS exception yoxdur, `auth.js` sintaksis OK. Versiyalar `plan20261227b`-yə artırıldı.
+- Əlavə (2026-12-27): istifadəçi istəyinə görə header altındakı `menurow` oyun çipləri də silindi (`auth.js` yaratma bloku + `auth.css` qaydaları qaldırıldı, versiyalar `plan20261227c`). Yoxlama (390px CDP + screenshot): menurow 0, header ticker 0, hero ticker 1, fab bottom 120px, JS exception yoxdur.

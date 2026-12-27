@@ -252,12 +252,7 @@ html body .zs-icon-button.zs-search-btn{width:40px !important;height:40px !impor
 .zs-search-esc kbd{font:700 .72rem/1 Inter,system-ui,sans-serif;padding:5px 7px;border:1px solid var(--zs-border);border-bottom-width:2px;border-radius:7px;background:var(--zs-panel);color:var(--zs-muted)}
 .zs-search-results{max-height:min(52vh,420px);overflow:auto}
 @media(min-width:1200px){.zs-search-panel:not([hidden]){display:block !important;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(720px,calc(100vw - 32px));max-height:calc(100dvh - 120px);overflow:auto;background:var(--zs-surface);border:1px solid var(--zs-border);border-radius:20px;box-shadow:var(--zs-shadow);padding:16px;z-index:60}}
-/* Faza 3: sürətli keçidlər (menurow) — ticker hero-dakı mövcud zolaqdır, header-də təkrar yaradılmır */
-.zs-menurow{display:flex;gap:10px;overflow-x:auto;padding:10px 14px 12px;background:var(--zs-surface);border-bottom:1px solid var(--zs-border);scrollbar-width:none;cursor:grab}
-.zs-menurow::-webkit-scrollbar{display:none}
-.zs-menurow:active{cursor:grabbing}
-.zs-menurow a{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;min-height:44px;padding:5px 12px 5px 6px;border:1px solid var(--zs-border);border-radius:999px;background:var(--zs-panel);color:var(--zs-ink);font-size:.82rem;font-weight:700;text-decoration:none;white-space:nowrap}
-.zs-menurow img{width:34px;height:34px;flex:0 0 34px;border-radius:50%;object-fit:cover}
+/* Qeyd: menurow və header ticker-i silindi — hero-dakı mövcud CANLI zolağı qalır */
 /* Faza 4: sol drawer — bərkidilmiş üst/alt, yalnız orta hissə sürüşür */
 .zs-drawer-backdrop{position:fixed;inset:0;z-index:999;background:rgba(7,7,13,.75);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .zs-drawer-backdrop[hidden]{display:none !important}
