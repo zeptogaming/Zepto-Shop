@@ -1,5 +1,5 @@
 // Zepto payment polling fix 20261126-v2
-import {auth,sdk,user,authResolved,authReady,openAuth,ready} from '/auth.js?v=plan20261227d';
+import {auth,sdk,user,authResolved,authReady,openAuth,ready} from '/auth.js?v=plan20261227f';
 import {firebaseConfig} from '/firebase-config.js';
 // Preview-only demo cabinet (localhost): auth.js signs in a fake demo user, so show an empty cabinet instead of calling the live API.
 const isPreviewDemo=()=>user?.uid==='preview-demo';

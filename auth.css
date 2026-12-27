@@ -303,3 +303,9 @@ html body .zs-mobile-nav a.zs-menu-tile{padding:10px 4px 8px;font-size:.72rem}
 .zs-contact-call{background:linear-gradient(135deg,#7c3aed,#8b5cf6)}
 .zs-stat-gold small{color:#c084fc}
 @media(max-width:768px){.zs-bottom-balance-inner{background:linear-gradient(135deg,#7c3aed,#8b5cf6) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.25),0 6px 16px rgba(124,58,237,.35)}.zs-bottom-item.is-active svg{color:#8b5cf6 !important}.zs-bottom-balance-wrap.is-active>span:last-child{color:#4ade80 !important}}
+/* Balans düyməsi VatanGame .vg-tabbar__fabic kimi: 62px, qalın ağ ikon, həmişə yaşıl etiket */
+@media(max-width:768px){.zs-bottom-balance-wrap .zs-bottom-balance-icon{width:62px;height:62px;margin-top:-30px;border-radius:20px}.zs-bottom-balance-inner{border-radius:15px}.zs-bottom-balance-wrap>span:last-child{color:#4ade80 !important}}
+/* Panel/drawer açıq olanda: arxa fon sürüşmür, fab gizlənir, yalnız açıq sahə (panel) sürüşür */
+html.zs-lock .fab-wa{opacity:0 !important;visibility:hidden !important;pointer-events:none !important}
+.zs-upanel,.zs-mobile-nav{overscroll-behavior:contain}
+.zs-upanel-menu,.zs-drawer-scroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
