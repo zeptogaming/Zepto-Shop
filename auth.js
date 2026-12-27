@@ -17,44 +17,95 @@ const errors = {
 };
 function message(err){ return errors[String(err?.code||'').replace(/^auth\//,'')] || (err?.code==='setup'?'Giriş sistemi hələ aktivləşdirilməyib.':'Əməliyyat tamamlanmadı. Yenidən cəhd edin.'); }
 const searchIndex=[
- {name:'PUBG Mobile',href:'/category/pubg-mobile',type:'Oyun',keywords:'pubg mobile bgmi'},
- {name:'PUBG UC',href:'/category/pubg-uc',type:'Oyun',keywords:'pubg uc unknown cash'},
- {name:'Free Fire Almaz',href:'/category/free-fire',type:'Oyun',keywords:'free fire ff almaz diamond'},
- {name:'Steam',href:'/category/steam',type:'Oyun',keywords:'steam hesab'},
- {name:'TikTok Jeton',href:'/category/tiktok-jeton',type:'Xidmət',keywords:'tiktok jeton coin'},
- {name:'PUBG Config',href:'/category/pubg-config',type:'Oyun',keywords:'pubg config'},
- {name:'Bütün Oyunlar',href:'/',type:'Kateqoriya',keywords:'butun oyunlar kateqoriyalar'},
- {name:'Məhsullar',href:'/page/mehsullar',type:'Səhifə',keywords:'mehsullar'},
- {name:'Xidmətlər',href:'/page/xidmetler',type:'Səhifə',keywords:'xidmetler'},
+ {name:'PUBG Mobile',href:'/category/pubg-mobile',type:'Oyun',keywords:'pubg mobile bgmi',img:'/pubg-mobile-cover.webp'},
+ {name:'PUBG UC',href:'/category/pubg-uc',type:'Oyun',keywords:'pubg uc unknown cash',img:'/pubg-uc-cover.png'},
+ {name:'Free Fire Almaz',href:'/category/free-fire',type:'Oyun',keywords:'free fire ff almaz diamond',img:'/free-fire-cover.webp'},
+ {name:'Steam',href:'/category/steam',type:'Oyun',keywords:'steam hesab',img:'/steam-cover.png'},
+ {name:'TikTok Jeton',href:'/category/tiktok-jeton',type:'Xidmət',keywords:'tiktok jeton coin',img:'/tiktok-jeton-cover.png'},
+ {name:'PUBG Config',href:'/category/pubg-config',type:'Oyun',keywords:'pubg config',img:'/pubg-config-cover.webp'},
+ {name:'Roblox Robux',href:'/category/roblox-robux',type:'Oyun',keywords:'roblox robux',img:'/roblox-robux-cover.webp'},
+ {name:'Bütün Oyunlar',href:'/',type:'Kateqoriya',keywords:'butun oyunlar kateqoriyalar',img:'/store-icons/pubg-hesablari.svg'},
+ {name:'Məhsullar',href:'/page/mehsullar',type:'Səhifə',keywords:'mehsullar',img:'/store-icons/diger-mehsullar.svg'},
+ {name:'Xidmətlər',href:'/page/xidmetler',type:'Səhifə',keywords:'xidmetler',img:'/store-icons/telegram-stars.svg'},
  {name:'Səbət',href:'/sebetim/',type:'Səhifə',keywords:'sebet cart alisveris'},
- {name:'Şəxsi kabinet',href:'/page/hesab/',type:'Hesab',keywords:'hesab balans kabinet wallet'},
- {name:'Əlaqə',href:'/page/elaqe/',type:'Səhifə',keywords:'elaqe contact telefon whatsapp'},
+ {name:'İstifadəçi Paneli',href:'/page/hesab/',type:'Hesab',keywords:'hesab balans kabinet wallet shexsi istifadeci paneli'},
+ {name:'Əlaqə',href:'/page/elaqe/',type:'Səhifə',keywords:'elaqe contact telefon whatsapp',img:'/store-icons/diger-mehsullar.svg'},
  {name:'FAQ',href:'/page/faq/',type:'Səhifə',keywords:'faq suallar qaydalar odenis'},
  {name:'Haqqımızda',href:'/page/haqqimizda/',type:'Səhifə',keywords:'haqqimizda'},
  {name:'Niyə biz?',href:'/page/niye-biz/',type:'Səhifə',keywords:'niye biz'}
 ];
+// Faza 2: axtarış indeksi catalog.json (bütün məhsullar) + store.json (sections/categories) ilə genişlənir
+const searchKindMap={
+ uc:{type:'PUBG UC',href:'/category/pubg-uc',img:'/pubg-uc-cover.png'},
+ freefire:{type:'Free Fire',href:'/category/free-fire',img:'/free-fire-cover.webp'},
+ tiktok:{type:'TikTok Jeton',href:'/category/tiktok-jeton',img:'/tiktok-jeton-cover.png'},
+ pubg:{type:'PUBG Mobile',href:'/category/pubg-mobile',img:'/pubg-mobile-cover.webp'},
+ steam:{type:'Steam',href:'/category/steam',img:'/steam-cover.png'},
+ 'steam-count':{type:'Steam',href:'/category/steam',img:'/steam-cover.png'},
+ config:{type:'PUBG Config',href:'/category/pubg-config',img:'/pubg-config-cover.webp'}
+};
+let searchAll=searchIndex.slice();
+function buildSearchAll(catalog,store){
+ const merged=[],seen=new Set();
+ const add=item=>{const key=item.href+'|'+item.name.toLocaleLowerCase('az');if(seen.has(key))return;seen.add(key);merged.push(item);};
+ searchIndex.forEach(add);
+ if(store&&store.categories)for(const [slug,cat] of Object.entries(store.categories)){
+  const section=store.sections&&store.sections[cat.section];
+  const base=(section&&section.base)||(cat.section==='xidmetler'?'xidmet':'mehsul');
+  add({name:cat.name,href:'/'+base+'/'+slug,type:section?section.heading:'Kateqoriya',keywords:slug+' '+(cat.tagline||''),img:cat.icon||''});
+ }
+ if(catalog)for(const [key,prod] of Object.entries(catalog)){
+  const kind=key.split(':')[0],meta=searchKindMap[kind]||{type:kind,href:'/',img:''};
+  const price=Number(prod.price||0)/100;
+  add({name:prod.name,href:meta.href,type:meta.type,meta:meta.type+' · '+price.toFixed(2)+' AZN',keywords:key+' '+prod.name+' '+meta.type,img:meta.img});
+ }
+ searchAll=merged;
+}
+Promise.all([
+ fetch('/catalog.json').then(r=>r.ok?r.json():null).catch(()=>null),
+ fetch('/store.json').then(r=>r.ok?r.json():null).catch(()=>null)
+]).then(([catalog,store])=>{if(catalog||store)buildSearchAll(catalog,store);}).catch(()=>{});
 const searchIconSvg='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
 function mountHeader(){
  const h=$('body > header.header'), inner=h&&$('.header-inner',h); if(!inner) return;
  const oldNav=$('nav',inner); const links=oldNav?Array.from(oldNav.querySelectorAll('a'),a=>a.cloneNode(true)):[];
  if(!links.length) return;
  // Existing route-specific menu handlers remain harmless on detached nodes; one shared menu owns all breakpoints.
- h.querySelectorAll('nav, .burger, .zs-header-tools, .zs-mobile-nav').forEach(e=>e.remove()); h.classList.add('zs-enhanced-header');
+ h.querySelectorAll('nav, .burger, .zs-header-tools, .zs-mobile-nav, .zs-search-panel, .zs-ticker').forEach(e=>e.remove()); document.querySelectorAll('.zs-menurow,.zs-drawer-backdrop').forEach(e=>e.remove()); h.classList.add('zs-enhanced-header');
  const nav=make('nav','zs-main-nav'); nav.setAttribute('aria-label','Əsas menyu'); links.forEach(a=>nav.append(a));
  const tools=make('div','zs-header-tools');
  desktop=make('div','zs-desktop-auth'); const searchBtn=button('zs-search-btn zs-icon-button',''); searchBtn.innerHTML=searchIconSvg; searchBtn.setAttribute('aria-label','Axtar'); searchBtn.setAttribute('aria-controls','zs-search-panel'); searchBtn.setAttribute('aria-expanded','false'); const burger=button('zs-burger zs-icon-button',''); burger.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'; burger.setAttribute('aria-controls','zs-mobile-nav');
  tools.append(desktop,searchBtn,burger); inner.append(nav,tools);
- const mobileNav=make('nav','zs-mobile-nav'); mobileNav.id='zs-mobile-nav'; mobileNav.setAttribute('aria-label','Mobil menyu'); links.forEach(a=>mobileNav.append(a.cloneNode(true))); mobile=make('div','zs-mobile-auth'); welcome=make('section','zs-welcome-card'); welcome.hidden=true; welcome.append(make('h2','zs-welcome-title','ZeptoShop-a xoş gəlmisiniz'),make('p','zs-welcome-sub','Daxil olun: balans, sifarişlər və xallar bir yerdə.'),mobile); mobileNav.prepend(welcome); h.append(mobileNav);
+ const mobileNav=make('nav','zs-mobile-nav'); mobileNav.id='zs-mobile-nav'; mobileNav.setAttribute('aria-label','Mobil menyu'); mobile=make('div','zs-mobile-auth'); welcome=make('section','zs-welcome-card'); welcome.hidden=true; welcome.append(make('h2','zs-welcome-title','Xoş gəldin'),make('p','zs-welcome-sub','Daxil olun: balans, sifarişlər və xallar bir yerdə.'),mobile); mobileNav.prepend(welcome); h.append(mobileNav);
  // Mobile menu extras: close row, shortcut tiles, game links, official contact footer
-const menuTop=make('div','zs-menu-top'); menuTop.append(make('span','zs-menu-label','Menyu'));
+const menuTop=make('div','zs-menu-top'); const drawerLogo=make('span','zs-drawer-logo'); drawerLogo.innerHTML='ZEPTO <span>SHOP</span>'; menuTop.append(drawerLogo);
 const menuCloseBtn=button('zs-menu-close zs-icon-button','×'); menuCloseBtn.setAttribute('aria-label','Menyunu bağla'); menuTop.append(menuCloseBtn); mobileNav.prepend(menuTop); const mobileProfile=make('div','zs-mobile-profile'); menuTop.after(mobileProfile);
 const tileIcon=inner=>'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+inner+'</svg>';
-const tile=(icon,label,href)=>{const a=make('a','zs-menu-tile');a.href=href;a.innerHTML=icon+'<span>'+label+'</span>';return a;};
+const tile=(icon,label,href,extra='')=>{const a=make('a','zs-menu-tile');a.href=href;a.dataset.loginGate='1';a.innerHTML=icon+'<span>'+label+'</span>'+extra;return a;};
 const tiles=make('div','zs-menu-tiles');
-tiles.append(tile(tileIcon('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>'),'Bütün Kateqoriyalar','/'),tile(tileIcon('<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>'),'Səbət','/sebetim/'),tile(tileIcon('<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>'),'Əlaqə','/page/elaqe/'));
+const cartTile=tile(tileIcon('<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>'),'Səbət','/sebetim/','<em class="zs-tile-count" hidden>0</em>');
+tiles.append(tile(tileIcon('<path d="M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h4"/>'),'Sifarişlərim','/page/hesab/#orders'),cartTile,tile(tileIcon('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'),'Xallar','/page/hesab/#bonus'),tile(tileIcon('<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/><path d="M21 14h-3a2 2 0 0 1-2 2v3a2 2 0 0 1 2 2h3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z"/><path d="M3 14v-2a9 9 0 0 1 18 0v2"/>'),'Dəstək','/page/hesab/#support'));
+tiles.addEventListener('click',e=>{const t=e.target.closest('a[data-login-gate]');if(!t)return;if(!(user||cachedUser()||previewDemoUser())){e.preventDefault();closeMenu();open('login',t);}});
 welcome.after(tiles);
-const gamesLabel=make('div','zs-menu-label zs-menu-section-label','Oyunlar'); mobileNav.append(gamesLabel);
-for(const [gName,gHref] of [['Bütün Oyunlar','/'],['PUBG Mobile','/category/pubg-mobile'],['PUBG UC','/category/pubg-uc'],['Free Fire Almaz','/category/free-fire'],['Steam','/category/steam'],['TikTok Jeton','/category/tiktok-jeton'],['PUBG Config','/category/pubg-config']]){const ga=make('a','',gName);ga.href=gHref;mobileNav.append(ga);}
+const gamesLabel=make('div','zs-menu-label zs-menu-section-label','MENYU'); mobileNav.append(gamesLabel);
+const drawerMenu=make('div','zs-drawer-menu');
+for(const [gName,gHref,gImg,gSub] of [
+ ['Bütün Oyunlar','/','/store-icons/pubg-hesablari.svg','Bütün kateqoriyalar'],
+ ['PUBG Mobile','/category/pubg-mobile','/pubg-mobile-cover.webp','Oyun'],
+ ['PUBG UC','/category/pubg-uc','/pubg-uc-cover.png','Unknown Cash'],
+ ['Free Fire','/category/free-fire','/free-fire-cover.webp','Almaz'],
+ ['Steam','/category/steam','/steam-cover.png','Hesablar'],
+ ['TikTok Jeton','/category/tiktok-jeton','/tiktok-jeton-cover.png','Xidmət'],
+ ['PUBG Config','/category/pubg-config','/pubg-config-cover.webp','Oyun'],
+ ['Roblox Robux','/category/roblox-robux','/roblox-robux-cover.webp','Oyun'],
+ ['Məhsullar','/page/mehsullar','/store-icons/diger-mehsullar.svg','Kataloq'],
+ ['Xidmətlər','/page/xidmetler','/store-icons/telegram-stars.svg','Xidmətlər'],
+ ['Niyə biz?','/page/niye-biz','','Haqqımızda'],
+ ['FAQ','/page/faq','','Suallar'],
+ ['Haqqımızda','/page/haqqimizda','','Haqqımızda'],
+ ['Əlaqə','/page/elaqe/','','Əlaqə']
+]){const ga=make('a','zs-drawer-link');ga.href=gHref;const thumb=gImg?'<img src="'+gImg+'" width="44" height="44" alt="" loading="lazy">':'<span class="zs-search-item-fallback">'+tileIcon('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>')+'</span>';ga.innerHTML=thumb+'<span class="zs-drawer-link-text"><b>'+gName+'</b><small>'+gSub+'</small></span><span class="zs-drawer-link-arrow" aria-hidden="true">›</span>';drawerMenu.append(ga);}
+gamesLabel.after(drawerMenu);
 const contact=make('div','zs-menu-contact');
 const phoneRow=make('div','zs-menu-contact-row'); phoneRow.innerHTML=tileIcon('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>'); const phoneLink=make('a','','+994 55 825 43 54'); phoneLink.href='tel:+994558254354'; phoneRow.append(phoneLink); contact.append(phoneRow);
 const hoursRow=make('div','zs-menu-contact-row'); hoursRow.innerHTML=tileIcon('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>')+'<span>24/7 xidmət</span>'; contact.append(hoursRow);
@@ -62,12 +113,25 @@ const contactBtns=make('div','zs-menu-contact-btns');
 const waBtn=make('a','zs-contact-btn zs-contact-wa'); waBtn.href='https://wa.me/994558254354'; waBtn.target='_blank'; waBtn.rel='noopener'; waBtn.innerHTML=tileIcon('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>')+'<span>WhatsApp</span>';
 const callBtn=make('a','zs-contact-btn zs-contact-call'); callBtn.href='tel:+994558254354'; callBtn.innerHTML=tileIcon('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>')+'<span>Zəng</span>';
 contactBtns.append(waBtn,callBtn); contact.append(contactBtns); mobileNav.append(contact);
+// Faza 4: orta hissəni scroll konteynerinə sal (üst/alt bloklar bərkidilir)
+const drawerScroll=make('div','zs-drawer-scroll'); [...mobileNav.children].forEach(el=>{if(el!==menuTop&&el!==contact)drawerScroll.append(el);}); mobileNav.insertBefore(drawerScroll,contact);
+const drawerBackdrop=make('div','zs-drawer-backdrop'); drawerBackdrop.hidden=true; document.body.append(drawerBackdrop); drawerBackdrop.addEventListener('click',()=>closeMenu());
+// Faza 3: canlı zolaq (ticker) — şəxsi məlumatsız, 40s marquee
+const tickerItems=['PUBG UC — sürətli çatdırılma','Steam hesabları mövcuddur','TikTok Jeton yükləmə','Free Fire Almaz','Roblox Robux','PUBG Config','7/24 dəstək: +994 55 825 43 54'];
+const tickerGroup='<span class="zs-ticker-group">'+tickerItems.map(t=>'<span>'+t+'</span>').join('')+'</span>';
+const ticker=make('div','zs-ticker'); ticker.setAttribute('aria-label','Canlı məlumatlar'); ticker.innerHTML='<span class="zs-ticker-badge"><i></i>CANLI</span><div class="zs-ticker-track"><div class="zs-ticker-inner">'+tickerGroup+tickerGroup+'</div></div>';
+h.append(ticker);
+// Faza 3: sürətli keçidlər zolağı (menurow) — şəkilli, sürüklənə bilən
+const menurow=make('div','zs-menurow'); menurow.setAttribute('aria-label','Sürətli keçidlər');
+for(const [mrName,mrHref,mrImg] of [['PUBG Mobile','/category/pubg-mobile','/pubg-mobile-cover.webp'],['PUBG UC','/category/pubg-uc','/pubg-uc-cover.png'],['Free Fire','/category/free-fire','/free-fire-cover.webp'],['Steam','/category/steam','/steam-cover.png'],['TikTok Jeton','/category/tiktok-jeton','/tiktok-jeton-cover.png'],['PUBG Config','/category/pubg-config','/pubg-config-cover.webp'],['Roblox Robux','/category/roblox-robux','/roblox-robux-cover.webp'],['Məhsullar','/page/mehsullar','/store-icons/diger-mehsullar.svg'],['Xidmətlər','/page/xidmetler','/store-icons/telegram-stars.svg']]){const ma=make('a','');ma.href=mrHref;ma.innerHTML='<img src="'+mrImg+'" width="34" height="34" alt="" loading="lazy"><span>'+mrName+'</span>';menurow.append(ma);}
+h.after(menurow);
+let menurowDrag=null; menurow.addEventListener('pointerdown',e=>{menurowDrag={x:e.clientX,left:menurow.scrollLeft,moved:false};}); window.addEventListener('pointermove',e=>{if(!menurowDrag)return;const dx=e.clientX-menurowDrag.x;if(Math.abs(dx)>6)menurowDrag.moved=true;menurow.scrollLeft=menurowDrag.left-dx;}); window.addEventListener('pointerup',()=>{if(menurowDrag&&menurowDrag.moved){const suppress=ev=>{ev.preventDefault();ev.stopPropagation();menurow.removeEventListener('click',suppress,true);};menurow.addEventListener('click',suppress,true);}menurowDrag=null;});
 // Header search panel: popular suggestions first, live filtering while typing
 searchPanel=make('section','zs-search-panel'); searchPanel.id='zs-search-panel'; searchPanel.hidden=true; searchPanel.setAttribute('aria-label','Axtarış');
-searchPanel.innerHTML='<div class="zs-search-row"><label class="zs-search-field">'+searchIconSvg+'<input type="search" placeholder="Kateqoriya və ya oyun axtar..." aria-label="Axtarış"></label><button type="button" class="zs-search-close zs-icon-button" aria-label="Axtarışı bağla">×</button></div><div class="zs-search-label">Populyar</div><div class="zs-search-results"></div><p class="zs-search-empty" hidden>Nəticə tapılmadı</p>';
+searchPanel.innerHTML='<div class="zs-search-row"><label class="zs-search-field">'+searchIconSvg+'<input type="search" placeholder="Kateqoriya, oyun və ya məhsul axtar..." aria-label="Axtarış"></label><button type="button" class="zs-search-close zs-search-esc zs-icon-button" aria-label="Axtarışı bağla (Esc)"><kbd>Esc</kbd></button></div><div class="zs-search-label">POPULYAR KATEQORİYALAR</div><div class="zs-search-results"></div><p class="zs-search-empty" hidden>Nəticə tapılmadı</p>';
 h.append(searchPanel);
 const searchInput=$('input',searchPanel), searchResults=$('.zs-search-results',searchPanel), searchEmpty=$('.zs-search-empty',searchPanel), searchLabel=$('.zs-search-label',searchPanel);
-const renderSearch=q=>{const query=(q||'').trim().toLocaleLowerCase('az');const items=query?searchIndex.filter(i=>(i.name+' '+i.keywords+' '+i.type).toLocaleLowerCase('az').includes(query)):searchIndex.slice(0,6);searchLabel.textContent=query?'Nəticələr':'Populyar';searchEmpty.hidden=items.length>0;searchResults.replaceChildren(...items.map(i=>{const a=make('a','zs-search-item');a.href=i.href;a.innerHTML=searchIconSvg.replace('width="20" height="20"','width="18" height="18"')+'<span class="zs-search-item-text">'+i.name+'<small>'+i.type+'</small></span><span class="zs-search-arrow" aria-hidden="true">›</span>';return a;}));};
+const renderSearch=q=>{const query=(q||'').trim().toLocaleLowerCase('az');const items=(query?searchAll.filter(i=>(i.name+' '+i.keywords+' '+i.type+' '+(i.meta||'')).toLocaleLowerCase('az').includes(query)):searchIndex.slice(0,6)).slice(0,12);searchLabel.textContent=query?'Nəticələr':'POPULYAR KATEQORİYALAR';searchEmpty.hidden=items.length>0;searchResults.replaceChildren(...items.map(i=>{const a=make('a','zs-search-item');a.href=i.href;const sub=i.meta||i.type;const thumb=i.img?'<img class="zs-search-item-thumb" src="'+i.img+'" width="48" height="48" alt="" loading="lazy">':'<span class="zs-search-item-fallback">'+searchIconSvg+'</span>';a.innerHTML=thumb+'<span class="zs-search-item-text">'+i.name+'<small>'+sub+'</small></span><span class="zs-search-arrow" aria-hidden="true">›</span>';return a;}));};
 function closeSearch(){if(searchPanel&&!searchPanel.hidden){searchPanel.hidden=true;searchBtn.setAttribute('aria-expanded','false');}}
 function openSearch(){closeMenu();searchPanel.hidden=false;searchBtn.setAttribute('aria-expanded','true');renderSearch(searchInput.value);searchInput.focus();}
 searchBtn.addEventListener('click',()=>{if(searchPanel.hidden)openSearch();else{closeSearch();searchBtn.focus();}});
@@ -76,7 +140,8 @@ searchInput.addEventListener('input',()=>renderSearch(searchInput.value));
 searchPanel.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();searchBtn.focus();}});
 searchPanel.addEventListener('click',e=>{if(e.target.closest('a'))closeSearch();});
 document.addEventListener('click',e=>{if(!h.contains(e.target))closeSearch();});
-const setMenu=open=>{if(open)closeSearch();mobileNav.hidden=!open;burger.setAttribute('aria-expanded',String(open));burger.setAttribute('aria-label',open?'Menyunu bağla':'Menyunu aç');};
+let drawerCloseTimer=null;
+const setMenu=open=>{if(open)closeSearch();burger.setAttribute('aria-expanded',String(open));burger.setAttribute('aria-label',open?'Menyunu bağla':'Menyunu aç');if(open){clearTimeout(drawerCloseTimer);mobileNav.hidden=false;drawerBackdrop.hidden=false;document.documentElement.classList.add('zs-lock');mobileNav.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>mobileNav.classList.add('is-open')));}else{mobileNav.classList.remove('is-open');drawerBackdrop.hidden=true;document.documentElement.classList.remove('zs-lock');const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:360;drawerCloseTimer=setTimeout(()=>{if(!mobileNav.classList.contains('is-open'))mobileNav.hidden=true;},delay);}};
  closeMenu=()=>setMenu(false); setMenu(false); menuCloseBtn.addEventListener('click',()=>closeMenu()); burger.addEventListener('click',()=>{const willOpen=mobileNav.hidden;if(willOpen)document.querySelectorAll('.zs-profile-menu[open]').forEach(d=>{d.open=false;});setMenu(willOpen);});
  mobileNav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
  document.addEventListener('click',e=>{if(!h.contains(e.target))closeMenu();});
@@ -98,7 +163,7 @@ bottomNav.append(bottomItem('/',homeIcon,'Ana səhifə',path==='/'),bottomItem('
  const loginItem=button('zs-bottom-item zs-bottom-login',''); loginItem.innerHTML=loginIcon+'<span>Daxil ol</span>'; loginItem.addEventListener('click',()=>{if(user||cachedUser())location.href='/page/hesab/';else open('login',loginItem);}); bottomNav.append(loginItem);
  document.body.append(bottomNav);
 }
-renderUser(); document.dispatchEvent(new Event('zepto:header-ready'));
+renderUser(); updateCartBadge(); document.dispatchEvent(new Event('zepto:header-ready'));
 }
 const menuIcons={profile:'M20 21v-2a7 7 0 0 0-14 0v2 M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8',orders:'M6 3h12v18H6z M9 8h6 M9 12h6 M9 16h4',wallet:'M2 7.5C2 6.12 3.12 5 4.5 5h15c1.38 0 2.5 1.12 2.5 2.5v9c0 1.38-1.12 2.5-2.5 2.5h-15A2.5 2.5 0 0 1 2 16.5z M2 10.5h20 M6.5 15.5h3',favorites:'M12 21 4 13C-2 6 7 1 12 8c5-7 14-2 8 5z',settings:'M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2 M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8',logout:'M10 17l5-5-5-5 M15 12H3 M14 4h6v16h-6'};
 const menuIcon=k=>k==='wallet'?`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M16 12h5"/></svg>`:`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${menuIcons[k]}"/></svg>`;
@@ -107,7 +172,7 @@ function updateWallet(){document.querySelectorAll('[data-zs-wallet]').forEach(el
 document.addEventListener('zepto:wallet',e=>{const changed=menuWallet?.avatar!==e.detail?.avatar;menuWallet=e.detail;if(changed&&desktop?.querySelector('.zs-upanel'))renderUser();else updateWallet();});
 document.addEventListener('zepto:profile',renderUser);
 function closeUserMenu(){const w=document.querySelector('.zs-user.is-open');if(!w)return;w.classList.remove('is-open');const p=document.querySelector('.zs-upanel');if(p)p.classList.remove('is-open');const b=w.querySelector('.zs-user-btn');if(b)b.setAttribute('aria-expanded','false');const bd=w.querySelector('.zs-sheet-backdrop')||document.querySelector('.zs-sheet-backdrop');if(bd)bd.hidden=true;document.documentElement.classList.remove('zs-lock');if(p&&p.parentElement===document.body)w.append(p,bd);}
-function updateCartBadge(){const el=document.querySelector('.zs-dotcount');if(!el)return;let n=0;try{const c=JSON.parse(localStorage.getItem('zs-cart')||'{"items":[]}');n=(c.items||[]).reduce((s,i)=>s+(i.qty||0),0);}catch{}el.hidden=!n;el.textContent=String(n);}
+function updateCartBadge(){let n=0;try{const c=JSON.parse(localStorage.getItem('zs-cart')||'{"items":[]}');n=(c.items||[]).reduce((s,i)=>s+(i.qty||0),0);}catch{}document.querySelectorAll('.zs-dotcount,.zs-tile-count,.zs-cart-badge').forEach(el=>{el.hidden=!n;el.textContent=String(n);});}
 document.addEventListener('zs:cart-changed',updateCartBadge);
 document.addEventListener('pointerdown',e=>{const w=document.querySelector('.zs-user.is-open');if(w&&!w.contains(e.target))closeUserMenu();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const w=document.querySelector('.zs-user.is-open');if(w){closeUserMenu();w.querySelector('.zs-user-btn')?.focus();}}});
@@ -187,7 +252,7 @@ function renderUser(){
     foot.append(help,logout);panel.append(foot);
     const backdrop=make('div','zs-sheet-backdrop');backdrop.hidden=true;
     const mq=window.matchMedia('(max-width: 760px)');
-    const applyMode=()=>{const sheet=mq.matches;panel.classList.toggle('is-sheet',sheet);if(!sheet&&panel.parentElement===document.body)wrap.append(panel,backdrop);const open=wrap.classList.contains('is-open');backdrop.hidden=!(open&&sheet);document.documentElement.classList.toggle('zs-lock',open&&sheet);};
+    const applyMode=()=>{const sheet=mq.matches;panel.classList.toggle('is-sheet',sheet);if(!sheet&&panel.parentElement===document.body)wrap.append(panel,backdrop);const open=wrap.classList.contains('is-open');backdrop.hidden=!open;document.documentElement.classList.toggle('zs-lock',open);};
     const closeUp=()=>{wrap.classList.remove('is-open');panel.classList.remove('is-open');btn.setAttribute('aria-expanded','false');backdrop.hidden=true;document.documentElement.classList.remove('zs-lock');if(panel.parentElement===document.body)wrap.append(panel,backdrop);};
     const openUp=()=>{wrap.classList.add('is-open');panel.classList.add('is-open');btn.setAttribute('aria-expanded','true');closeMenu();if(mq.matches){const ftr=document.querySelector('footer.footer');if(ftr)ftr.before(panel,backdrop);else document.body.append(panel,backdrop);}applyMode();updateCartBadge();};
     btn.addEventListener('click',()=>{wrap.classList.contains('is-open')?closeUp():openUp();});
@@ -197,7 +262,7 @@ function renderUser(){
     wrap.append(btn,panel,backdrop);host.append(wrap);
     applyMode();
    } else if(host===mobile){
-    const wrap=document.querySelector('.zs-mobile-profile'); if(wrap){const head=make('div','zs-mobile-profile-head'); const personText=make('div','zs-menu-person-text'); personText.append(make('strong','',name),make('span','zs-mobile-profile-email',cu.email||'')); head.append(avatar,personText); const mLinks=make('div','zs-mobile-profile-links'); for(const [k,label] of [['wallet','Balansı artır'],['profile','Şəxsi kabinet'],['orders','Sifarişlərim'],['favorites','Seçilmişlər'],['settings','Parametrlər']]){const link=make('a','zs-menu-item');link.href='/page/hesab/#'+k;link.innerHTML=menuIcon(k);link.append(make('span','',label),make('span','zs-menu-arrow','›'));mLinks.append(link);} logout.className='zs-menu-item zs-mobile-logout'; logout.replaceChildren(); logout.innerHTML=menuIcon('logout'); logout.append(make('span','','Hesabdan çıxış')); wrap.append(head,mLinks,logout);}
+    const wrap=document.querySelector('.zs-mobile-profile'); if(wrap){const head=make('div','zs-mobile-profile-head'); const personText=make('div','zs-menu-person-text'); personText.append(make('strong','','Xoş gəldin, '+name),make('span','zs-mobile-profile-email',cu.email||'')); const balLine=make('div','zs-drawer-balance-line'); balLine.innerHTML='<small>ƏSAS BALANS</small>'; const balVal=make('b',''); balVal.dataset.zsWallet='balance'; balVal.textContent='0.00 AZN'; balLine.append(balVal); personText.append(balLine); head.append(avatar,personText); const addBtn=make('a','zs-drawer-add','+ Artır'); addBtn.href='/page/hesab/#wallet'; head.append(addBtn); const tagRow=make('div','zs-drawer-tags'); const uidD=String(cu.uid||'').replace(/\D/g,''); const shortCode=!cu.uid?null:(uidD.length>=6?'#'+uidD.slice(0,6):(()=>{let hh=7;for(const ch of String(cu.uid))hh=(hh*31+ch.charCodeAt(0))>>>0;return '#'+String(100000+(hh%900000));})()); if(shortCode)tagRow.append(make('span','','UID '+shortCode)); if(cu.emailVerified)tagRow.append(make('span','is-ok','Təsdiqlənmiş')); if(tagRow.children.length)personText.append(tagRow); const mLinks=make('div','zs-mobile-profile-links'); for(const [k,label] of [['wallet','Balansı artır'],['profile','Şəxsi kabinet'],['orders','Sifarişlərim'],['favorites','Seçilmişlər'],['settings','Parametrlər']]){const link=make('a','zs-menu-item');link.href='/page/hesab/#'+k;link.innerHTML=menuIcon(k);link.append(make('span','',label),make('span','zs-menu-arrow','›'));mLinks.append(link);} logout.className='zs-menu-item zs-mobile-logout'; logout.replaceChildren(); logout.innerHTML=menuIcon('logout'); logout.append(make('span','','Hesabdan çıxış')); wrap.append(head,mLinks,logout);}
    }
 
   }

@@ -36,8 +36,8 @@
     "/page/faq": [["FAQ", "/page/faq"]],
     "/page/elaqe": [["Əlaqə", "/page/elaqe"]],
     "/page/niye-biz": [["Niyə biz?", "/page/niye-biz"]],
-    "/page/hesab": [["Şəxsi kabinet", "/page/hesab"]],
-    "/page/admin": [["Şəxsi kabinet", "/page/hesab"], ["İdarəetmə paneli", "/page/admin"]],
+    "/page/hesab": [["İstifadəçi Paneli", "/page/hesab"]],
+    "/page/admin": [["İstifadəçi Paneli", "/page/hesab"], ["İdarəetmə paneli", "/page/admin"]],
     "/sebetim": [["Səbətim", "/sebetim/"]]
   };
 
@@ -45,7 +45,7 @@
     mehsullar: "Məhsullar", mehsul: "Məhsullar", xidmetler: "Xidmətlər", xidmet: "Xidmətlər",
     kateqoriyalar: "Kateqoriyalar", category: "Kateqoriyalar",
     "pubg-uc": "PUBG UC", "pubg-mobile": "PUBG Mobile", "pubg-config": "PUBG Config",
-    tiktok: "TikTok", jeton: "Jeton", steam: "Steam", hesab: "Şəxsi kabinet",
+    tiktok: "TikTok", jeton: "Jeton", steam: "Steam", hesab: "İstifadəçi Paneli",
     haqqimizda: "Haqqımızda", elaqe: "Əlaqə", faq: "FAQ", admin: "İdarəetmə paneli",
     sebetim: "Səbətim", "free-fire": "Free Fire",
     "roblox-robux": "Roblox Robux", "epin-kod": "Roblox Epin Kod",
@@ -132,6 +132,13 @@
     var chain = chainFor(path);
     if (!chain.length) return;
 
+    /* Faza 7: hesab səhifəsində hash-tab üçüncü seqment olur (məs. #wallet → Balans Yüklə) */
+    var TAB_LABELS = { wallet: "Balans Yüklə", orders: "Sifarişlərim", bonus: "Xallar", support: "Dəstək", settings: "Parametrlər", profile: "Profilim", history: "Balans Tarixçəsi", favorites: "Seçilmişlər", notifications: "Bildirişlər" };
+    if (path === "/page/hesab" && location.hash) {
+      var tabLabel = TAB_LABELS[location.hash.slice(1)];
+      if (tabLabel) chain.push([tabLabel, "/page/hesab" + location.hash]);
+    }
+
     injectStyle();
 
     var nav = document.createElement("nav");
@@ -198,6 +205,16 @@
         if (document.querySelector("main,header")) mount();
       });
       window.__zsBreadcrumbsObserver.observe(document.body, { childList: true, subtree: true });
+    }
+    if (!window.__zsBreadcrumbsHash && document.body) {
+      window.__zsBreadcrumbsHash = true;
+      window.addEventListener("hashchange", function () {
+        var old = document.querySelector(".zs-breadcrumbs");
+        if (old && old.parentNode) old.parentNode.removeChild(old);
+        var ld = document.querySelector('script[data-zs-breadcrumb-ld="1"]');
+        if (ld && ld.parentNode) ld.parentNode.removeChild(ld);
+        mount();
+      });
     }
 
     try {

@@ -32,3 +32,34 @@ işə başlamazdan əvvəl bu qaydaları, varsa `PLAN.md` faylını oxumalıdır
 - Hər dəyişiklikdən sonra fayl/konfiq validasiyasını yoxla, nəticəni hesabatda göstər.
 
 - **QEYDA (bulud agenti / GitHub Actions):** icra zamanı **qətiyyən `.github/workflows/` qovluğundakı heç bir faylı dəyişdirməsin, yaratmasın və toxunmasın** (məs. `opencode.yml`). `GITHUB_TOKEN`-in `workflows` icazəsi yoxdur və belə dəyişikliklər push zamanı rədd olunur. Yalnız sayt faylları və `AGENTS.md`-də tərtibat olunur.
+
+## PLAN v6 icra hesabatı — 2026-12-27 (lokal, Preview)
+
+İcra: istifadəçinin "Başla" əmri ilə, yalnız `C:\Zepto Shop\Preview\sayt`-də aparıldı; canlı `pages_deploy`-a toxunulmadı, `.github/workflows/` dəyişdirilmədi.
+
+### Görülən işlər (faza üzrə)
+- **Faza 1:** `.header` fonu rgba(7,7,13,.94) + `blur(18px) saturate(1.5)`; profil avatarı və axtarış düyməsi 40px (≤480px 32px istisnası ləğv, böyük 56px avatar istisna); axtarış düyməsi desktopda da görünür; yaşıl status nöqtəsi ağ halqa ilə.
+- **Faza 2:** axtarış indeksi üç mənbədən: əsas siyahı + `store.json` categories + `catalog.json`-dakı bütün 158 məhsul (ad + kateqoriya + qiymət AZN, kateqoriya şəkli fallback). Nəticə kartı: 48px thumbnail (lazy), ad, meta sətri, `>` oxu; lupa silindi. Boş sorğuda "POPULYAR KATEQORİYALAR" (ilk 6). Sağda görünən `Esc` kbd düyməsi (× əvəzinə), limit 12. Panel: mobil tam-enli sheet, desktop mərkəzi pəncərə.
+- **Faza 3:** ticker (40s linear marquee, hover pauza, reduced-motion söndürür, yaşıl "CANLI" nişanı, şəxsi məlumatsız mətnlər) + sürüklənə bilən şəkilli menurow zolağı.
+- **Faza 4:** sol drawer tam yenidən quruldu: bərkidilmiş üst (loqo + X) və alt (əlaqə + WhatsApp/Zəng), yalnız orta hissə sürüşür; backdrop blur+qaraltma, X/Esc/backdrop ilə bağlanma, soldan sürüşmə animasiyası; kompakt balans kartı ("Xoş gəldin, [Ad]", ƏSAS BALANS dinamik `data-zs-wallet`, "+ Artır" → `/page/hesab/#wallet`, UID + Təsdiqlənmiş); qonaq kartı "Xoş gəldin" + Daxil ol/Qeydiyyat; 4-lü grid (Sifarişlərim, Səbət badge ilə, Xallar, Dəstək — qonaqda login dialoqu); şəkilli MENYU siyahısı (44px thumbnail, ad + kiçik sətir, `>`), köhnə cloned-nav dublikatı silindi, heç bir keçid itmədi (dublikatların əvəzinə Məhsullar/Niyə biz/Əlaqə də siyahıya daxil edildi).
+- **Faza 5:** profil paneli: hər iki rejimdə (sheet + desktop dropdown) blur(16px) modal örtük; z-index pilləkəni tətbiq edildi (bottom-nav 990 < WhatsApp 995 < drawer backdrop 999* < drawer 1010 < profil backdrop 1040 < panel 1050) (*drawer backdrop header stacking-context (1000) altında olması üçün 999 qoyuldu — vizual nəticə eynidir); radius 24px; açılış opacity/translate/scale, easing `cubic-bezier(.22,1,.36,1)`; hover palitrası bənövşəyi, turkuaz `is-fill` bənövşəyi/yaşıl xəritəyə çevrildi; Balans yaşı (#4ade80), Xallar bənövşəyi.
+- **Faza 6:** profil hero-da böyük tam-enli "+ Balans Yüklə" bənövşəyi gradient düyməsi (mövcud wallet axınına, `data-tab="wallet"`); aktiv tab vurğusu bənövşəyi; mobil tab horizontal scroll saxlanıldı.
+- **Faza 7:** breadcrumb "Şəxsi kabinet" → "İstifadəçi Paneli" (hesab + admin zənciri + fallback etiketi); hash-tab üçüncü seqment (Balans Yüklə/Sifarişlərim/Xallar/Dəstək/Parametrlər və s.) hashchange ilə yenidən qurulur.
+- **Faza 8:** bottom-nav mərkəzi balans gradienti turkuaz → `#7c3aed → #8b5cf6`, aktiv ikon bənövşəyi, aktiv balans etiketi yaşıl; z-index 990 saxlanıldı.
+- **Faza 9:** mobil `.fab-wa`: `bottom: calc(96px + safe-area)` (planda təsdiqlənən 88–104px tənzimləmə aralığından ölçü ilə seçildi; ölçüdə 90px hesablanıb, z-index 995 ilə düymə nav-ın üzərində tam görünür), sağ safe-area qaydası; 56px desktop ölçüsü dəyişmədi.
+- **Faza 10:** statik "Sifariş qəbul olunur" (4× xidmətlər) və "Stokda var" (1× məhsullar) → vahid yaşıl pill "Mövcuddur" (999px radius, yanan nöqtə). PUBG Random dinamik stoku (`script.js` `.pd-stock-badge[data-stock]`, `shop.js stocks()`, `/stock`) dəyişdirilmədi (script.js diff-i boşdur); admin mətn cümləsi də saxlanıldı.
+- **Faza 11:** 42 real səhifə auditi aparıldı (inline style blokları 360 — təkrarlı böyük səhifələrdə 13–16 blok; şəkillərin yalnız 22/282-si lazy). Tətbiq: ortaq CSS qaydaları (düymə press `scale(.97)`, kart hover bənövşəyi parıltı, görünən fokus); səhifəyə xas inline stillər riskə görə yenidən yazılmadı (dizayn qorunur). Qeyd: mehsul/xidmet siyahı səhifələri `auth.js` yükləmir (store.js əsaslıdır) — Faza 1–5 orada tətbiq olunmur, mövcud arxitektura saxlanıldı.
+- **Faza 12:** toxunulan komponentlərdə firuzəyi/göy vurğular palitraya (`#7c3aed/#8b5cf6/#4ade80`) salındı; dəyişən CSS/JS `?v=` parametrləri 42 real səhifədə artırıldı (`plan20261227a`, breadcrumbs `bc12`). `shop.js`-in daxili `auth.js` import versiyası da eyni dəyərə gətirildi (əks halda fərqli URL iki modul nüsxəsi/dublikat header yaradırdı — yoxlama zamanı tapılıb düzəldildi, `mountHeader` təmizlik qaydası da gücləndirildi).
+
+### Yoxlamalar (2026-12-27, Preview http://127.0.0.1:8789/)
+- Sintaksis: `auth.js`, `breadcrumbs.js`, `shop.js`, `cart.js`, `script.js` — node --check OK.
+- HTTP 200: `/`, `/page/hesab/`, `/sebetim/`, `/page/mehsullar/`, `/page/xidmetler/`.
+- Chrome headless CDP (1440/768/390/320): header blur `blur(18px) saturate(1.5)`, fon .94; axtarış/avatar 40px (desktop `html{zoom:.9}` səbəbindən vizual 36px, layout 40px); ticker+menurow mövcud; axtarış: boş→6 populyar, "pubg"→12 nəticə (hamısı şəkilli), Esc bağlayır; drawer: açılır (transform none, backdrop görünür), menyu 14 link (10 şəkilli), 4 tile, balans kartı; profil paneli: açıq, z-index 1050, backdrop blur(16px) gizli deyil, radius 24px; WhatsApp mobilde z-index 995.
+- Breadcrumb: `/page/hesab/#wallet` → "Ana səhifə › İstifadəçi Paneli › Balans Yüklə"; profil tabında "+ Balans Yüklə" düyməsi var.
+- Console: JS exception yoxdur. Yeganə xəta POST `/cdn-cgi/rum` 501-dir (python preview serveri POST dəstəkləmir — köhnə Cloudflare RUM beacon, bu dəyişikliklə bağlı deyil).
+- Canlı `pages_deploy` qovluğuna toxunulmayıb; dəyişiklik yalnız Preview-dədir.
+
+### Kompromislər / açıq qalanlar
+- Faza 11-in inline-stil konsolidasiyası və footer yenidən qurulması qismən tətbiq olundu (riskə görə); audit sayları yuxarıda qeyd edildi.
+- WhatsApp mobil `bottom` hesablanmış dəyəri ölçüdə 90px çıxdı (qayda 96px + safe-area) — düymə nav üzərində tam görünür, funksional problem yoxdur.
+- VatanGame ilə yan-yana vizual müqayisə şəkilləri çəkilmədi (vaxt məhdudiyyəti); struktur/animasiya plandakı ölçülərlə CDP-də yoxlanıldı.

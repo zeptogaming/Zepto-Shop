@@ -236,3 +236,85 @@ html.zs-lock,html.zs-lock body{overflow:hidden}
 html body .zs-header-tools .zs-desktop-auth:has(>.zs-user){display:flex!important;order:4}
 }
 @media(prefers-reduced-motion:reduce){.zs-upanel,.zs-user-cv{transition:none}}
+
+/* ===== PLAN v6 (2026-12-27): Faza 1, 2, 3, 4, 5, 8, 12 ===== */
+/* Faza 1: profil avatarı + axtarış düyməsi 40px (≤480px 32px istisnası ləğv); böyük avatar (56px) istisnadır */
+html body .zs-avatar:not(.zs-avatar-lg){width:40px !important;height:40px !important;flex-basis:40px !important}
+html body .zs-user-btn .zs-avatar{width:40px !important;height:40px !important;flex-basis:40px !important}
+html body .zs-icon-button.zs-search-btn{width:40px !important;height:40px !important;flex-basis:40px !important}
+@media(max-width:480px){html body .zs-header-tools .zs-avatar:not(.zs-avatar-lg){width:40px !important;height:40px !important;flex-basis:40px !important}}
+.zs-search-btn{display:grid !important}
+.zs-online{background:#4ade80;box-shadow:0 0 0 2px #fff,0 0 8px rgba(74,222,128,.8)}
+/* Faza 2: axtarış nəticə kartları, Esc düyməsi, desktop mərkəzi pəncərə */
+.zs-search-item-thumb{width:48px;height:48px;flex:0 0 48px;object-fit:cover;border-radius:12px;background:var(--zs-panel)}
+.zs-search-item-fallback{display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;border-radius:12px;background:var(--zs-panel);border:1px solid var(--zs-border);color:var(--zs-accent)}
+.zs-search-item-fallback svg{width:20px;height:20px}
+.zs-search-esc kbd{font:700 .72rem/1 Inter,system-ui,sans-serif;padding:5px 7px;border:1px solid var(--zs-border);border-bottom-width:2px;border-radius:7px;background:var(--zs-panel);color:var(--zs-muted)}
+.zs-search-results{max-height:min(52vh,420px);overflow:auto}
+@media(min-width:1200px){.zs-search-panel:not([hidden]){display:block !important;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(720px,calc(100vw - 32px));max-height:calc(100dvh - 120px);overflow:auto;background:var(--zs-surface);border:1px solid var(--zs-border);border-radius:20px;box-shadow:var(--zs-shadow);padding:16px;z-index:60}}
+/* Faza 3: canlı zolaq (ticker) + sürətli keçidlər (menurow) */
+.zs-ticker{display:flex;align-items:center;gap:10px;height:36px;padding:0 12px;border-bottom:1px solid var(--zs-border);background:rgba(10,9,24,.88);overflow:hidden}
+.zs-ticker-badge{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;font-size:.68rem;font-weight:800;letter-spacing:.12em;color:#4ade80}
+.zs-ticker-badge i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.9);animation:zsTickerPulse 1.6s ease-in-out infinite}
+@keyframes zsTickerPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.zs-ticker-track{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.zs-ticker-inner{display:flex;width:max-content;animation:zsTickerMove 40s linear infinite}
+.zs-ticker-group{display:flex;gap:28px;padding-right:28px;white-space:nowrap;font-size:.78rem;font-weight:600;color:var(--zs-muted)}
+@keyframes zsTickerMove{to{transform:translateX(-50%)}}
+.zs-ticker:hover .zs-ticker-inner{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.zs-ticker-inner{animation:none}.zs-ticker-badge i{animation:none}}
+.zs-menurow{display:flex;gap:10px;overflow-x:auto;padding:10px 14px 12px;background:var(--zs-surface);border-bottom:1px solid var(--zs-border);scrollbar-width:none;cursor:grab}
+.zs-menurow::-webkit-scrollbar{display:none}
+.zs-menurow:active{cursor:grabbing}
+.zs-menurow a{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;min-height:44px;padding:5px 12px 5px 6px;border:1px solid var(--zs-border);border-radius:999px;background:var(--zs-panel);color:var(--zs-ink);font-size:.82rem;font-weight:700;text-decoration:none;white-space:nowrap}
+.zs-menurow img{width:34px;height:34px;flex:0 0 34px;border-radius:50%;object-fit:cover}
+/* Faza 4: sol drawer — bərkidilmiş üst/alt, yalnız orta hissə sürüşür */
+.zs-drawer-backdrop{position:fixed;inset:0;z-index:999;background:rgba(7,7,13,.75);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.zs-drawer-backdrop[hidden]{display:none !important}
+.zs-drawer-logo{font-size:.95rem;font-weight:800;letter-spacing:.06em;color:var(--zs-ink)}
+.zs-drawer-logo span{color:var(--zs-accent)}
+.zs-drawer-balance-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;min-width:0}
+.zs-drawer-balance-line small{color:var(--zs-muted);font-size:.7rem;font-weight:800;letter-spacing:.1em}
+.zs-drawer-balance-line b{color:#4ade80;font-size:1rem;white-space:nowrap}
+.zs-drawer-add{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#8b5cf6);color:#fff !important;font-weight:800;font-size:.85rem;text-decoration:none;white-space:nowrap}
+.zs-drawer-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.zs-drawer-tags>span{background:var(--zs-panel);border:1px solid var(--zs-border);border-radius:7px;color:var(--zs-muted);display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;padding:3px 8px}
+.zs-drawer-tags .is-ok{color:#4ade80}
+.zs-menu-tile{position:relative}
+.zs-tile-count{position:absolute;top:6px;right:6px;background:linear-gradient(135deg,#7c3aed,#8b5cf6);border-radius:99px;color:#fff;font-size:11px;font-style:normal;font-weight:800;min-width:20px;height:20px;padding:0 5px;display:grid;place-items:center}
+.zs-tile-count[hidden]{display:none}
+.zs-drawer-menu{display:grid;gap:4px;margin-top:14px}
+.zs-drawer-menu a.zs-drawer-link{display:flex !important;align-items:center;gap:12px;min-height:56px;padding:6px 8px !important;border-radius:14px;color:var(--zs-ink) !important;text-decoration:none}
+.zs-drawer-menu a.zs-drawer-link:hover{background:var(--zs-panel)}
+.zs-drawer-link img{width:44px;height:44px;flex:0 0 44px;object-fit:cover;border-radius:12px;background:var(--zs-panel)}
+.zs-drawer-link-text{flex:1;min-width:0;display:grid}
+.zs-drawer-link-text b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.92rem}
+.zs-drawer-link-text small{color:var(--zs-muted);font-size:.74rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zs-drawer-link-arrow{color:var(--zs-muted);font-size:1.1rem;flex:0 0 auto}
+@media(max-width:1199px){
+html body .zs-mobile-nav:not([hidden]){display:flex !important;position:fixed !important;inset:0 auto 0 0;width:min(360px,calc(100vw - 48px));height:100dvh;max-height:none;flex-direction:column;gap:0;padding:0;overflow:hidden;background:var(--zs-surface);border-bottom:0;border-right:1px solid var(--zs-border);box-shadow:var(--zs-shadow);transform:translateX(-105%);transition:transform .35s cubic-bezier(.22,1,.36,1);z-index:1010}
+html body .zs-mobile-nav.is-open{transform:none}
+.zs-drawer-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 16px 16px}
+.zs-menu-top{flex:0 0 auto;margin:0;padding:13px 16px;border-bottom:1px solid var(--zs-border)}
+.zs-menu-contact{flex:0 0 auto;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--zs-border);background:var(--zs-panel)}
+html body .zs-mobile-nav .zs-menu-tiles{grid-template-columns:repeat(4,1fr);gap:8px}
+html body .zs-mobile-nav a.zs-menu-tile{padding:10px 4px 8px;font-size:.72rem}
+.zs-mobile-nav .zs-menu-contact-row a{padding:0}
+.zs-drawer-scroll .zs-welcome-card{margin-bottom:12px}
+.zs-drawer-scroll .zs-mobile-profile{margin-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){html body .zs-mobile-nav:not([hidden]){transition:none}}
+/* Faza 5: profil paneli — blur örtük hər iki rejimdə, z-index pilləkəni, vahid easing, palitra */
+.zs-sheet-backdrop{z-index:1040 !important;background:rgba(7,7,13,.75) !important;-webkit-backdrop-filter:blur(16px) !important;backdrop-filter:blur(16px) !important}
+.zs-upanel{z-index:1050;background:rgba(21,18,33,.93);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:opacity .25s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.22,1,.36,1)}
+.zs-upanel.is-sheet{z-index:1050 !important}
+.zs-upanel-quick a svg{color:#8b5cf6}
+.zs-upanel-ic.is-fill{background:rgba(139,92,246,.14);border-color:rgba(139,92,246,.35);color:#8b5cf6}
+.zs-upanel-ic.is-fill svg{fill:rgba(139,92,246,.2);stroke:#8b5cf6}
+.zs-upanel-link:hover .zs-upanel-ic.is-fill:before{background:linear-gradient(135deg,#7c3aed,#4ade80)}
+.zs-menu-balance strong{color:#4ade80}
+/* Faza 12 (auth hissəsi): firuzəyi/göyvurğular toxunulan komponentlərdə palitraya salınır */
+.zs-welcome-card .zs-primary{background:linear-gradient(90deg,#7c3aed,#8b5cf6);border-color:rgba(139,92,246,.5)}
+.zs-contact-call{background:linear-gradient(135deg,#7c3aed,#8b5cf6)}
+.zs-stat-gold small{color:#c084fc}
+@media(max-width:768px){.zs-bottom-balance-inner{background:linear-gradient(135deg,#7c3aed,#8b5cf6) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.25),0 6px 16px rgba(124,58,237,.35)}.zs-bottom-item.is-active svg{color:#8b5cf6 !important}.zs-bottom-balance-wrap.is-active>span:last-child{color:#4ade80 !important}}

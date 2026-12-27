@@ -2190,3 +2190,15 @@ dialog.zod-premium {
 @media(max-width:640px){.zs-shop .zs-rcpt{padding:18px}.zs-shop .zs-rcpt__rows{grid-template-columns:1fr}.zs-shop .zs-rcpt__rows>div:nth-child(odd){margin-right:0}.zs-shop .zs-rcpt__amt{font-size:32px}.zs-shop .zs-hcard__toggle{grid-column:1/-1}.zs-shop .zs-hcard__details>div:last-of-type{grid-column:span 2}}
 @media (prefers-reduced-motion: reduce){.zs-shop .zs-rcpt,.zs-shop .zs-rcpt.is-flash,.zs-shop .zs-rcpt__live i{animation:none}}
 @media (prefers-reduced-motion: reduce){.zs-shop .zs-payment .zs-upload>svg,.zs-shop .zs-pay-submit:not(.is-loading)::after,.zs-shop .zs-m10-card>button::after{animation:none}}
+
+/* ===== PLAN v6 (2026-12-27): Faza 6 balans düyməsi + kart/tab palitrası ===== */
+.zs-shop .zs-balance-load-btn{width:100%;min-height:56px;margin-top:14px;border:0 !important;border-radius:16px;background:linear-gradient(135deg,#7c3aed,#8b5cf6) !important;font-size:1.05rem;font-weight:800}
+.zs-shop .zs-balance-load-btn:hover{background:linear-gradient(135deg,#8b5cf6,#7c3aed) !important}
+.zs-stat-wallet>strong{color:#4ade80 !important}
+.zs-stat-bonus>strong{color:#c084fc !important}
+.zs-balance-card:not(.zs-rewards-card)>strong{color:#4ade80}
+.zs-shop .zs-tabs button[aria-selected=true]{background:linear-gradient(90deg,rgba(124,58,237,.28),rgba(139,92,246,.12)) !important;border-color:#8b5cf6 !important;color:#fff}
+.zs-shop .zs-tabs button[aria-selected=true]::before{background:linear-gradient(90deg,rgba(124,58,237,.35),rgba(139,92,246,.14)) !important;opacity:1}
+.zs-shop .zs-tabs button[aria-selected=true] .zs-nav-icon{background:linear-gradient(135deg,#7c3aed,#8b5cf6) !important;border-color:#8b5cf6 !important}
+.zs-shop .zs-tabs button[aria-selected=true] .zs-nav-icon::before{background:linear-gradient(135deg,#7c3aed,#8b5cf6) !important;opacity:1}
+.zs-shop .zs-tabs button[aria-selected=true] .zs-nav-icon svg{color:#fff !important}
