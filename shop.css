@@ -2202,3 +2202,5 @@ dialog.zod-premium {
 .zs-shop .zs-tabs button[aria-selected=true] .zs-nav-icon{background:linear-gradient(135deg,#7c3aed,#8b5cf6) !important;border-color:#8b5cf6 !important}
 .zs-shop .zs-tabs button[aria-selected=true] .zs-nav-icon::before{background:linear-gradient(135deg,#7c3aed,#8b5cf6) !important;opacity:1}
 .zs-shop .zs-tabs button[aria-selected=true] .zs-nav-icon svg{color:#fff !important}
+/* Mobil: üfüqi tab zolağı gizlədilir — naviqasiya alt nav + profil panelindədir (desktop sidebar qalır) */
+@media(max-width:768px){.zs-account-page .zs-sidebar{display:none !important}.zs-shop .zs-tabs{display:none !important}}

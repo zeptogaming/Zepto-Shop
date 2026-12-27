@@ -152,7 +152,7 @@ if(!document.querySelector('.zs-bottom-nav')){
  const loginIcon=svgIcon('<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/>');
  const balanceItem=make('a','zs-bottom-item zs-bottom-balance-wrap'+(path.startsWith('/page/hesab')?' is-active':'')); balanceItem.href='/page/hesab/#wallet'; balanceItem.innerHTML='<span class="zs-bottom-balance-icon"><span class="zs-bottom-balance-inner">'+walletIcon+'</span></span><span>Balans</span>';
 bottomNav.append(bottomItem('/',homeIcon,'Ana səhifə',path==='/'),bottomItem('/page/mehsullar',gameIcon,'Oyunlar',path.startsWith('/category/')||path.startsWith('/page/mehsullar')||path.startsWith('/page/xidmetler')),balanceItem,(()=>{const a=bottomItem('/sebetim/',cartBottomIcon,'Səbət',path.startsWith('/sebetim'));a.style.position='relative';a.insertAdjacentHTML('beforeend','<span class="zs-cart-badge" hidden>0</span>');return a;})());
- const loginItem=button('zs-bottom-item zs-bottom-login',''); loginItem.innerHTML=loginIcon+'<span>Daxil ol</span>'; loginItem.addEventListener('click',()=>{if(user||cachedUser())location.href='/page/hesab/';else open('login',loginItem);}); bottomNav.append(loginItem);
+ const loginItem=button('zs-bottom-item zs-bottom-login',''); loginItem.innerHTML=loginIcon+'<span>Daxil ol</span>'; loginItem.addEventListener('click',()=>{if(user||cachedUser()||previewDemoUser()){const ub=document.querySelector('.zs-user-btn');if(ub)ub.click();else location.href='/page/hesab/';}else open('login',loginItem);}); bottomNav.append(loginItem);
  document.body.append(bottomNav);
 }
 renderUser(); updateCartBadge(); document.dispatchEvent(new Event('zepto:header-ready'));
@@ -195,6 +195,8 @@ function renderUser(){
       plus:'<path d="M12 5v14M5 12h14"/>',
       arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
       check:'<path d="M20 6 9 17l-5-5"/>',
+      heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+      bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
       chevD:'<path d="m6 9 6 6 6-6"/>',
       chevR:'<path d="m9 18 6-6-6-6"/>',
       logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
@@ -234,9 +236,9 @@ function renderUser(){
     const upLink=(ic,label,href)=>{const a=make('a','zs-upanel-link');a.href=href;a.innerHTML=`<span class="zs-upanel-ic">${upIcon(ic,16)}</span><span>${label}</span><span class="zs-upanel-go">${upIcon('chevR',15)}</span>`;return a;};
     const menu=make('div','zs-upanel-menu');
     menu.append(make('div','zs-upanel-lh','Şəxsi Kabinet'));
-    for(const [ic,label,href] of [['grid','İdarə Paneli','/page/hesab/'],['user','Profil və təhlükəsizlik','/page/hesab/#settings'],['chat','Mesajlar','/page/hesab/#support'],['star','Xallar','/page/hesab/#bonus']])menu.append(upLink(ic,label,href));
+    for(const [ic,label,href] of [['grid','İdarə Paneli','/page/hesab/'],['user','Profil və təhlükəsizlik','/page/hesab/#settings'],['chat','Mesajlar','/page/hesab/#support'],['star','Xallar','/page/hesab/#bonus'],['heart','Seçilmişlər','/page/hesab/#favorites'],['bell','Bildirişlər','/page/hesab/#notifications']])menu.append(upLink(ic,label,href));
     menu.append(make('div','zs-upanel-lh','Sifarişlər və ödənişlər'));
-    for(const [ic,label,href] of [['list','Sifarişlərim','/page/hesab/#orders'],['card','Balans Yüklə','/page/hesab/#wallet'],['history','Balans tarixçəsi','/page/hesab/#history']])menu.append(upLink(ic,label,href));
+    for(const [ic,label,href] of [['list','Sifarişlərim','/page/hesab/#orders'],['card','Balans Yüklə','/page/hesab/#wallet'],['history','Balans tarixçəsi','/page/hesab/#history'],['settings','Parametrlər','/page/hesab/#settings']])menu.append(upLink(ic,label,href));
     panel.append(menu);
     const foot=make('div','zs-upanel-foot');
     const help=make('a','zs-btn zs-btn-sm');help.href='/page/hesab/#support';help.innerHTML=upIcon('headset',17)+'Kömək və dəstək';
