@@ -329,3 +329,5 @@ html.zs-lock .fab-wa{opacity:0 !important;visibility:hidden !important;pointer-e
 .zs-auth-divider{margin:16px 0;font-size:12.5px;font-weight:700}
 .zs-google{min-height:52px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));color:var(--zs-ink);border-color:var(--zs-border);font-weight:700}
 .zs-google:hover{background:rgba(255,255,255,.1)}
+/* Desktop: panel backdrop-u header-i örtməsin (header bulanıq görünməsin) */
+@media(min-width:761px){.zs-sheet-backdrop{top:67px}}

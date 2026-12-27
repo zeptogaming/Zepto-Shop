@@ -1,25 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-hidden="true">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#160b26"/>
-      <stop offset=".6" stop-color="#0d0a24"/>
+      <stop offset="0" stop-color="#180b2b"/>
+      <stop offset=".6" stop-color="#100a26"/>
       <stop offset="1" stop-color="#0b0d1d"/>
     </linearGradient>
-    <linearGradient id="yt" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff2e2e"/>
-      <stop offset="1" stop-color="#c40000"/>
-    </linearGradient>
-    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#ff2e2e" stop-opacity=".45"/>
-      <stop offset="1" stop-color="#ff2e2e" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="yt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3636"/><stop offset="1" stop-color="#b80000"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff2e2e" stop-opacity=".48"/><stop offset="1" stop-color="#ff2e2e" stop-opacity="0"/></radialGradient>
   </defs>
   <rect width="1200" height="675" fill="url(#bg)"/>
-  <circle cx="600" cy="335" r="360" fill="url(#glow)"/>
-  <g fill="none" stroke="#fff" stroke-width="5" opacity=".16">
-    <circle cx="180" cy="120" r="6"/><circle cx="1010" cy="110" r="6"/><circle cx="920" cy="520" r="6"/><circle cx="240" cy="540" r="6"/><circle cx="1090" cy="330" r="6"/><circle cx="110" cy="330" r="6"/>
+  <circle cx="560" cy="330" r="380" fill="url(#glow)"/>
+  <g fill="#fff" opacity=".5"><circle cx="140" cy="100" r="4"/><circle cx="1070" cy="120" r="4"/><circle cx="960" cy="580" r="4"/><circle cx="170" cy="570" r="3"/></g>
+  <!-- player card -->
+  <g>
+    <rect x="105" y="120" width="620" height="360" rx="30" fill="#11131f"/>
+    <rect x="105" y="120" width="620" height="360" rx="30" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="4"/>
+    <rect x="105" y="120" width="620" height="300" rx="30" fill="#3d1454"/>
+    <path d="M105 420l170-180 110 110 80-84 260 154z" fill="#241040"/>
+    <circle cx="415" cy="268" r="52" fill="url(#yt)"/>
+    <path d="M400 243v50l44-25z" fill="#fff"/>
+    <rect x="135" y="438" width="560" height="9" rx="4.5" fill="#fff" opacity=".3"/>
+    <rect x="135" y="438" width="364" height="9" rx="4.5" fill="#ff2e2e"/>
+    <text x="135" y="470" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="600" fill="#fff">12:45 / 19:20</text>
   </g>
-  <rect x="315" y="195" width="570" height="300" rx="72" fill="url(#yt)"/>
-  <rect x="315" y="195" width="570" height="300" rx="72" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5"/>
-  <path d="M548 268v154l136-77z" fill="#fff"/>
+  <!-- big play badge right -->
+  <g>
+    <rect x="770" y="150" width="360" height="225" rx="62" fill="url(#yt)"/>
+    <rect x="770" y="150" width="360" height="225" rx="62" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="5"/>
+    <path d="M925 220v85l76-42z" fill="#fff"/>
+  </g>
+  <!-- floating pills -->
+  <g font-family="Inter, Arial, sans-serif" font-weight="700">
+    <rect x="800" y="440" width="250" height="58" rx="29" fill="#ff2e2e"/>
+    <path d="M838 466c0-8 6-14 14-15v-6c0-3 2-5 5-5s5 2 5 5v1c6 1 10 6 10 12v9l5 8H833l5-8z" fill="#fff" transform="translate(-4,2)"/>
+    <text x="880" y="478" font-size="25" fill="#fff">Abunə ol</text>
+    <rect x="105" y="520" width="270" height="56" rx="28" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.4)"/>
+    <path d="M140 548c0-11 9-20 20-20s20 9 20 20c0 7-4 11-9 14v6H149v-6c-5-3-9-7-9-14z" fill="none" stroke="#fff" stroke-width="4"/>
+    <circle cx="159" cy="552" r="4" fill="#fff"/>
+    <text x="192" y="557" font-size="24" fill="#fff">100K baxış</text>
+    <g>
+      <circle cx="520" cy="548" r="24" fill="#7c3aed"/><circle cx="565" cy="548" r="24" fill="#2563eb"/><circle cx="610" cy="548" r="24" fill="#059669"/>
+      <text x="650" y="557" font-size="24" fill="#fff">+99</text>
+    </g>
+  </g>
 </svg>
