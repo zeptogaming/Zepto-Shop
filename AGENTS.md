@@ -63,3 +63,9 @@ işə başlamazdan əvvəl bu qaydaları, varsa `PLAN.md` faylını oxumalıdır
 - Faza 11-in inline-stil konsolidasiyası və footer yenidən qurulması qismən tətbiq olundu (riskə görə); audit sayları yuxarıda qeyd edildi.
 - WhatsApp mobil `bottom` hesablanmış dəyəri ölçüdə 90px çıxdı (qayda 96px + safe-area) — düymə nav üzərində tam görünür, funksional problem yoxdur.
 - VatanGame ilə yan-yana vizual müqayisə şəkilləri çəkilmədi (vaxt məhdudiyyəti); struktur/animasiya plandakı ölçülərlə CDP-də yoxlanıldı.
+
+### Əlavə düzəliş — 2026-12-27 (ticker təkrarı + WhatsApp kesişməsi)
+- Header-dəki əlavə `.zs-ticker` silindi (`auth.js` yaratma bloku və `auth.css` ticker qaydaları qaldırıldı); hero-dakı mövcud `CANLI` zolağı (`zs-ticker-live`) qalır. VatanGame kodunda (`app.css`) bir `.vg-ticker` (42px, axında) var, üzən WhatsApp düyməsi yoxdur.
+- WhatsApp (`.fab-wa`) mobil `bottom` 90px → **120px** (`auth.css` !important qaydası + `style.css` uyğunlaşdırıldı): ölçüdə nav üstü 108px, boşluq 12px, kesişmə yoxdur.
+- Alt nav son simvolu VatanGame `MobileTabBar` ilə birəbir edildi: `home → gamepad → wallet → cart → user/login`; girişdə user ikonu + "Hesab", qonaqda login ikonu + "Daxil ol".
+- Yoxlama (390px CDP + screenshot): header ticker 0, hero ticker 1, fab bottom 120px, gap 12px, etiketlər: Ana səhifə/Oyunlar/Balans/Səbət/Hesab, JS exception yoxdur, `auth.js` sintaksis OK. Versiyalar `plan20261227b`-yə artırıldı.

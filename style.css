@@ -5596,10 +5596,10 @@ h3 { font-size: clamp(0.9rem, 1.2vw, 1.05rem); }
   -webkit-backdrop-filter: blur(18px) saturate(1.5) !important;
   backdrop-filter: blur(18px) saturate(1.5) !important;
 }
-/* Faza 9: mobilde üzən WhatsApp bottom-nav-ın üstündə tam görünür (bottom 96px — planda təsdiqlənən tənzimləmə aralığındadır) */
+/* Faza 9: mobilde üzən WhatsApp bottom-nav-ın üstündə tam görünür (bottom 120px = nav üstü 108px + 12px boşluq, 390px ölçüsü ilə) */
 @media (max-width: 768px) {
   .fab-wa {
-    bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(120px + env(safe-area-inset-bottom, 0px)) !important;
     right: max(16px, env(safe-area-inset-right, 0px)) !important;
     z-index: 995 !important;
   }

@@ -116,11 +116,7 @@ contactBtns.append(waBtn,callBtn); contact.append(contactBtns); mobileNav.append
 // Faza 4: orta hissəni scroll konteynerinə sal (üst/alt bloklar bərkidilir)
 const drawerScroll=make('div','zs-drawer-scroll'); [...mobileNav.children].forEach(el=>{if(el!==menuTop&&el!==contact)drawerScroll.append(el);}); mobileNav.insertBefore(drawerScroll,contact);
 const drawerBackdrop=make('div','zs-drawer-backdrop'); drawerBackdrop.hidden=true; document.body.append(drawerBackdrop); drawerBackdrop.addEventListener('click',()=>closeMenu());
-// Faza 3: canlı zolaq (ticker) — şəxsi məlumatsız, 40s marquee
-const tickerItems=['PUBG UC — sürətli çatdırılma','Steam hesabları mövcuddur','TikTok Jeton yükləmə','Free Fire Almaz','Roblox Robux','PUBG Config','7/24 dəstək: +994 55 825 43 54'];
-const tickerGroup='<span class="zs-ticker-group">'+tickerItems.map(t=>'<span>'+t+'</span>').join('')+'</span>';
-const ticker=make('div','zs-ticker'); ticker.setAttribute('aria-label','Canlı məlumatlar'); ticker.innerHTML='<span class="zs-ticker-badge"><i></i>CANLI</span><div class="zs-ticker-track"><div class="zs-ticker-inner">'+tickerGroup+tickerGroup+'</div></div>';
-h.append(ticker);
+// Qeyd: header-də əlavə ticker yoxdur — hero-dakı mövcud CANLI zolağı (zs-ticker-live) qalır, təkrar yaranmır
 // Faza 3: sürətli keçidlər zolağı (menurow) — şəkilli, sürüklənə bilən
 const menurow=make('div','zs-menurow'); menurow.setAttribute('aria-label','Sürətli keçidlər');
 for(const [mrName,mrHref,mrImg] of [['PUBG Mobile','/category/pubg-mobile','/pubg-mobile-cover.webp'],['PUBG UC','/category/pubg-uc','/pubg-uc-cover.png'],['Free Fire','/category/free-fire','/free-fire-cover.webp'],['Steam','/category/steam','/steam-cover.png'],['TikTok Jeton','/category/tiktok-jeton','/tiktok-jeton-cover.png'],['PUBG Config','/category/pubg-config','/pubg-config-cover.webp'],['Roblox Robux','/category/roblox-robux','/roblox-robux-cover.webp'],['Məhsullar','/page/mehsullar','/store-icons/diger-mehsullar.svg'],['Xidmətlər','/page/xidmetler','/store-icons/telegram-stars.svg']]){const ma=make('a','');ma.href=mrHref;ma.innerHTML='<img src="'+mrImg+'" width="34" height="34" alt="" loading="lazy"><span>'+mrName+'</span>';menurow.append(ma);}
@@ -266,7 +262,7 @@ function renderUser(){
    }
 
   }
-  const currentUser=user||(!authResolved?cachedUser():null)||previewDemoUser(); if(welcome)welcome.hidden=!authResolved||!!currentUser; const bottomLoginLabel=document.querySelector('.zs-bottom-login span'); if(bottomLoginLabel)bottomLoginLabel.textContent=currentUser?'Hesab':'Daxil ol';
+  const currentUser=user||(!authResolved?cachedUser():null)||previewDemoUser(); if(welcome)welcome.hidden=!authResolved||!!currentUser; const bottomLoginEl=document.querySelector('.zs-bottom-login'); if(bottomLoginEl){const bottomLoginLabel=bottomLoginEl.querySelector('span'); if(bottomLoginLabel)bottomLoginLabel.textContent=currentUser?'Hesab':'Daxil ol'; const bottomSvg=bottomLoginEl.querySelector('svg'); if(bottomSvg)bottomSvg.outerHTML=currentUser?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a7 7 0 0 0-14 0v2"/><circle cx="12" cy="7" r="4"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>';}
   updateWallet();
 }
 function mountDialog(){
