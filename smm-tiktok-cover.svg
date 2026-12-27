@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101426"/>
+      <stop offset=".55" stop-color="#191233"/>
+      <stop offset="1" stop-color="#0b0d1d"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#25f4ee" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#25f4ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fe2c55" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#fe2c55" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="500" cy="330" r="330" fill="url(#glow1)"/>
+  <circle cx="720" cy="320" r="310" fill="url(#glow2)"/>
+  <g fill="none" stroke="#fff" stroke-width="5" opacity=".16">
+    <circle cx="180" cy="120" r="6"/><circle cx="1010" cy="110" r="6"/><circle cx="920" cy="520" r="6"/><circle cx="240" cy="540" r="6"/><circle cx="1090" cy="330" r="6"/><circle cx="110" cy="330" r="6"/>
+  </g>
+  <g transform="translate(470,105) scale(6.4)">
+    <g fill="#25f4ee" opacity=".75" transform="translate(-3.2,3.2)">
+      <rect x="34" y="0" width="8" height="56" rx="3"/>
+      <path d="M42 2c2 11 9 17 18 19v11c-7-1.4-13.5-6-18-12.5z"/>
+      <circle cx="24" cy="58" r="11"/>
+      <circle cx="44" cy="58" r="11"/>
+    </g>
+    <g fill="#fe2c55" opacity=".75" transform="translate(3.2,-3.2)">
+      <rect x="34" y="0" width="8" height="56" rx="3"/>
+      <path d="M42 2c2 11 9 17 18 19v11c-7-1.4-13.5-6-18-12.5z"/>
+      <circle cx="24" cy="58" r="11"/>
+      <circle cx="44" cy="58" r="11"/>
+    </g>
+    <g fill="#ffffff">
+      <rect x="34" y="0" width="8" height="56" rx="3"/>
+      <path d="M42 2c2 11 9 17 18 19v11c-7-1.4-13.5-6-18-12.5z"/>
+      <circle cx="24" cy="58" r="11"/>
+      <circle cx="44" cy="58" r="11"/>
+    </g>
+  </g>
+</svg>

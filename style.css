@@ -5657,3 +5657,26 @@ textarea:focus-visible {
     transition: none;
   }
 }
+/* Xidmətlər səhifəsi: SMM kartları (2026-12-27) */
+.game-smm-tiktok .game-bg,
+.game-smm-instagram .game-bg,
+.game-smm-youtube .game-bg {
+  background-size: 100% 100%, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+}
+.game-smm-tiktok .game-bg {
+  background-image:
+    linear-gradient(to top, rgba(10, 12, 24, 0.92) 0%, rgba(10, 12, 24, 0.55) 55%, rgba(10, 12, 24, 0.15) 100%),
+    url("/smm-tiktok-cover.svg");
+}
+.game-smm-instagram .game-bg {
+  background-image:
+    linear-gradient(to top, rgba(10, 12, 24, 0.92) 0%, rgba(10, 12, 24, 0.55) 55%, rgba(10, 12, 24, 0.15) 100%),
+    url("/smm-instagram-cover.svg");
+}
+.game-smm-youtube .game-bg {
+  background-image:
+    linear-gradient(to top, rgba(10, 12, 24, 0.92) 0%, rgba(10, 12, 24, 0.55) 55%, rgba(10, 12, 24, 0.15) 100%),
+    url("/smm-youtube-cover.svg");
+}
