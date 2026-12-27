@@ -17,7 +17,7 @@
 </style>
 <link rel="stylesheet" href="/style.css?v=plan20261227b">
 <link rel="stylesheet" href="/store.css?v=fluid-dpi-20261225h">
-<link rel="stylesheet" href="/auth.css?v=plan20261227g">
+<link rel="stylesheet" href="/auth.css?v=plan20261227h">
 <link rel="stylesheet" href="/shop.css?v=plan20261227d">
 <script type="module" src="/shop.js?v=plan20261227a"></script>
 </head>
@@ -79,7 +79,7 @@
   </div>
 </footer>
 <script type="module">
-import { user, authReady, openAuth } from '/auth.js?v=plan20261227f';
+import { user, authReady, openAuth } from '/auth.js?v=plan20261227h';
 window.__zsAuth = { get user() { return user; }, openAuth: openAuth };
 authReady.then(function () {
   document.dispatchEvent(new CustomEvent('zs:user-ready'));
