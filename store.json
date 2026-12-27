@@ -15,7 +15,10 @@
         "roblox-robux",
         "free-fire-almaz",
         "pubg-uc",
-        "mobile-legends-diamond"
+        "mobile-legends-diamond",
+        "tiktok-xidmetleri",
+        "instagram-xidmetleri",
+        "youtube-xidmetleri"
       ]
     },
     "mehsullar": {
@@ -47,12 +50,30 @@
       "idLabel": "Telegram istifadəçi adı (@username)",
       "idPlaceholder": "@username",
       "packages": [
-        { "name": "50 Stars" },
-        { "name": "100 Stars" },
-        { "name": "250 Stars" },
-        { "name": "500 Stars" },
-        { "name": "1000 Stars" },
-        { "name": "2500 Stars" }
+        {
+          "name": "50 Stars",
+          "slug": "50-stars"
+        },
+        {
+          "name": "100 Stars",
+          "slug": "100-stars"
+        },
+        {
+          "name": "250 Stars",
+          "slug": "250-stars"
+        },
+        {
+          "name": "500 Stars",
+          "slug": "500-stars"
+        },
+        {
+          "name": "1000 Stars",
+          "slug": "1000-stars"
+        },
+        {
+          "name": "2500 Stars",
+          "slug": "2500-stars"
+        }
       ]
     },
     "tiktok-jeton": {
@@ -65,17 +86,74 @@
       "idLabel": "TikTok istifadəçi adı / ID",
       "idPlaceholder": "@username və ya profil linki",
       "packages": [
-        { "name": "100 Jeton", "price": 250, "key": "tiktok:100" },
-        { "name": "350 Jeton", "price": 900, "key": "tiktok:350", "badge": "Ən çox satılan" },
-        { "name": "500 Jeton", "price": 1250, "key": "tiktok:500" },
-        { "name": "700 Jeton", "price": 1650, "key": "tiktok:700" },
-        { "name": "1000 Jeton", "price": 2300, "key": "tiktok:1000" },
-        { "name": "1400 Jeton", "price": 3200, "key": "tiktok:1400", "badge": "Ən çox satılan" },
-        { "name": "3500 Jeton", "price": 7800, "key": "tiktok:3500" },
-        { "name": "5000 Jeton", "price": 11300, "key": "tiktok:5000" },
-        { "name": "7000 Jeton", "price": 15300, "key": "tiktok:7000" },
-        { "name": "10000 Jeton", "price": 21500, "key": "tiktok:10000" },
-        { "name": "17500 Jeton", "price": 36000, "key": "tiktok:17500" }
+        {
+          "name": "100 Jeton",
+          "price": 250,
+          "key": "tiktok:100",
+          "slug": "100-jeton"
+        },
+        {
+          "name": "350 Jeton",
+          "price": 900,
+          "key": "tiktok:350",
+          "badge": "Ən çox satılan",
+          "slug": "350-jeton"
+        },
+        {
+          "name": "500 Jeton",
+          "price": 1250,
+          "key": "tiktok:500",
+          "slug": "500-jeton"
+        },
+        {
+          "name": "700 Jeton",
+          "price": 1650,
+          "key": "tiktok:700",
+          "slug": "700-jeton"
+        },
+        {
+          "name": "1000 Jeton",
+          "price": 2300,
+          "key": "tiktok:1000",
+          "slug": "1000-jeton"
+        },
+        {
+          "name": "1400 Jeton",
+          "price": 3200,
+          "key": "tiktok:1400",
+          "badge": "Ən çox satılan",
+          "slug": "1400-jeton"
+        },
+        {
+          "name": "3500 Jeton",
+          "price": 7800,
+          "key": "tiktok:3500",
+          "slug": "3500-jeton"
+        },
+        {
+          "name": "5000 Jeton",
+          "price": 11300,
+          "key": "tiktok:5000",
+          "slug": "5000-jeton"
+        },
+        {
+          "name": "7000 Jeton",
+          "price": 15300,
+          "key": "tiktok:7000",
+          "slug": "7000-jeton"
+        },
+        {
+          "name": "10000 Jeton",
+          "price": 21500,
+          "key": "tiktok:10000",
+          "slug": "10000-jeton"
+        },
+        {
+          "name": "17500 Jeton",
+          "price": 36000,
+          "key": "tiktok:17500",
+          "slug": "17500-jeton"
+        }
       ]
     },
     "roblox-robux": {
@@ -88,12 +166,30 @@
       "idLabel": "Roblox istifadəçi adı",
       "idPlaceholder": "Roblox username",
       "packages": [
-        { "name": "80 Robux" },
-        { "name": "400 Robux" },
-        { "name": "800 Robux" },
-        { "name": "1700 Robux" },
-        { "name": "4500 Robux" },
-        { "name": "10000 Robux" }
+        {
+          "name": "80 Robux",
+          "slug": "80-robux"
+        },
+        {
+          "name": "400 Robux",
+          "slug": "400-robux"
+        },
+        {
+          "name": "800 Robux",
+          "slug": "800-robux"
+        },
+        {
+          "name": "1700 Robux",
+          "slug": "1700-robux"
+        },
+        {
+          "name": "4500 Robux",
+          "slug": "4500-robux"
+        },
+        {
+          "name": "10000 Robux",
+          "slug": "10000-robux"
+        }
       ]
     },
     "free-fire-almaz": {
@@ -106,12 +202,30 @@
       "idLabel": "Free Fire oyunçu ID-si",
       "idPlaceholder": "Oyunçu ID",
       "packages": [
-        { "name": "100 Almaz" },
-        { "name": "310 Almaz" },
-        { "name": "520 Almaz" },
-        { "name": "1080 Almaz" },
-        { "name": "2200 Almaz" },
-        { "name": "5600 Almaz" }
+        {
+          "name": "100 Almaz",
+          "slug": "100-almaz"
+        },
+        {
+          "name": "310 Almaz",
+          "slug": "310-almaz"
+        },
+        {
+          "name": "520 Almaz",
+          "slug": "520-almaz"
+        },
+        {
+          "name": "1080 Almaz",
+          "slug": "1080-almaz"
+        },
+        {
+          "name": "2200 Almaz",
+          "slug": "2200-almaz"
+        },
+        {
+          "name": "5600 Almaz",
+          "slug": "5600-almaz"
+        }
       ]
     },
     "pubg-uc": {
@@ -124,22 +238,118 @@
       "idLabel": "PUBG ID",
       "idPlaceholder": "PUBG Mobile ID",
       "packages": [
-        { "name": "10 UC", "price": 54, "key": "uc:10 UC", "group": "UC" },
-        { "name": "60 UC", "price": 200, "key": "uc:60 UC", "group": "UC" },
-        { "name": "170 UC", "price": 400, "key": "uc:170 UC", "group": "UC" },
-        { "name": "325 UC", "price": 900, "key": "uc:325 UC", "group": "UC" },
-        { "name": "660 UC", "price": 1800, "key": "uc:660 UC", "group": "UC" },
-        { "name": "1800 UC", "price": 4700, "key": "uc:1800 UC", "group": "UC" },
-        { "name": "3850 UC", "price": 8600, "key": "uc:3850 UC", "group": "UC" },
-        { "name": "8100 UC", "price": 16500, "key": "uc:8100 UC", "group": "UC" },
-        { "name": "1 Aylıq Prime", "price": 300, "key": "uc:1 Ayliq Prime", "group": "Prime" },
-        { "name": "3 Aylıq Prime", "price": 700, "key": "uc:3 Ayliq Prime", "group": "Prime" },
-        { "name": "6 Aylıq Prime", "price": 1300, "key": "uc:6 Ayliq Prime", "group": "Prime" },
-        { "name": "12 Aylıq Prime", "price": 2300, "key": "uc:12 Ayliq Prime", "group": "Prime" },
-        { "name": "1 Aylıq Prime Plus", "price": 2000, "key": "uc:1 Ayliq Prime Plus", "group": "Prime" },
-        { "name": "3 Aylıq Prime Plus", "price": 5400, "key": "uc:3 Ayliq Prime Plus", "group": "Prime" },
-        { "name": "6 Aylıq Prime Plus", "price": 11000, "key": "uc:6 Ayliq Prime Plus", "group": "Prime" },
-        { "name": "12 Aylıq Prime Plus", "price": 21500, "key": "uc:12 Ayliq Prime Plus", "group": "Prime" }
+        {
+          "name": "10 UC",
+          "price": 54,
+          "key": "uc:10 UC",
+          "group": "UC",
+          "slug": "10-uc"
+        },
+        {
+          "name": "60 UC",
+          "price": 200,
+          "key": "uc:60 UC",
+          "group": "UC",
+          "slug": "60-uc"
+        },
+        {
+          "name": "170 UC",
+          "price": 400,
+          "key": "uc:170 UC",
+          "group": "UC",
+          "slug": "170-uc"
+        },
+        {
+          "name": "325 UC",
+          "price": 900,
+          "key": "uc:325 UC",
+          "group": "UC",
+          "slug": "325-uc"
+        },
+        {
+          "name": "660 UC",
+          "price": 1800,
+          "key": "uc:660 UC",
+          "group": "UC",
+          "slug": "660-uc"
+        },
+        {
+          "name": "1800 UC",
+          "price": 4700,
+          "key": "uc:1800 UC",
+          "group": "UC",
+          "slug": "1800-uc"
+        },
+        {
+          "name": "3850 UC",
+          "price": 8600,
+          "key": "uc:3850 UC",
+          "group": "UC",
+          "slug": "3850-uc"
+        },
+        {
+          "name": "8100 UC",
+          "price": 16500,
+          "key": "uc:8100 UC",
+          "group": "UC",
+          "slug": "8100-uc"
+        },
+        {
+          "name": "1 Aylıq Prime",
+          "price": 300,
+          "key": "uc:1 Ayliq Prime",
+          "group": "Prime",
+          "slug": "1-ayliq-prime"
+        },
+        {
+          "name": "3 Aylıq Prime",
+          "price": 700,
+          "key": "uc:3 Ayliq Prime",
+          "group": "Prime",
+          "slug": "3-ayliq-prime"
+        },
+        {
+          "name": "6 Aylıq Prime",
+          "price": 1300,
+          "key": "uc:6 Ayliq Prime",
+          "group": "Prime",
+          "slug": "6-ayliq-prime"
+        },
+        {
+          "name": "12 Aylıq Prime",
+          "price": 2300,
+          "key": "uc:12 Ayliq Prime",
+          "group": "Prime",
+          "slug": "12-ayliq-prime"
+        },
+        {
+          "name": "1 Aylıq Prime Plus",
+          "price": 2000,
+          "key": "uc:1 Ayliq Prime Plus",
+          "group": "Prime",
+          "slug": "1-ayliq-prime-plus"
+        },
+        {
+          "name": "3 Aylıq Prime Plus",
+          "price": 5400,
+          "key": "uc:3 Ayliq Prime Plus",
+          "group": "Prime",
+          "slug": "3-ayliq-prime-plus"
+        },
+        {
+          "name": "6 Aylıq Prime Plus",
+          "price": 11000,
+          "key": "uc:6 Ayliq Prime Plus",
+          "group": "Prime",
+          "slug": "6-ayliq-prime-plus"
+        },
+        {
+          "name": "12 Aylıq Prime Plus",
+          "price": 21500,
+          "key": "uc:12 Ayliq Prime Plus",
+          "group": "Prime",
+          "slug": "12-ayliq-prime-plus"
+        }
       ]
     },
     "mobile-legends-diamond": {
@@ -152,14 +362,38 @@
       "idLabel": "MLBB ID (Server ID ilə)",
       "idPlaceholder": "Məsələn: 123456789 (1234)",
       "packages": [
-        { "name": "50 Diamonds" },
-        { "name": "86 Diamonds" },
-        { "name": "172 Diamonds" },
-        { "name": "257 Diamonds" },
-        { "name": "344 Diamonds" },
-        { "name": "514 Diamonds" },
-        { "name": "706 Diamonds" },
-        { "name": "1412 Diamonds" }
+        {
+          "name": "50 Diamonds",
+          "slug": "50-diamonds"
+        },
+        {
+          "name": "86 Diamonds",
+          "slug": "86-diamonds"
+        },
+        {
+          "name": "172 Diamonds",
+          "slug": "172-diamonds"
+        },
+        {
+          "name": "257 Diamonds",
+          "slug": "257-diamonds"
+        },
+        {
+          "name": "344 Diamonds",
+          "slug": "344-diamonds"
+        },
+        {
+          "name": "514 Diamonds",
+          "slug": "514-diamonds"
+        },
+        {
+          "name": "706 Diamonds",
+          "slug": "706-diamonds"
+        },
+        {
+          "name": "1412 Diamonds",
+          "slug": "1412-diamonds"
+        }
       ]
     },
     "pubg-hesablari": {
@@ -170,13 +404,60 @@
       "desc": "Hazır PUBG Mobile hesabları — Sadə Random-dan VIP Random-a qədər. Kampaniya çərçivəsində VIP Random alana Premium Random, Maskara Random alana isə Sadə Random hədiyyə!",
       "form": "account",
       "packages": [
-        { "name": "Sadə Random", "price": 100, "key": "pubg:Sadə Random", "desc": "PUBG Mobile random hesab" },
-        { "name": "Premium Random", "price": 200, "key": "pubg:Premium Random", "desc": "PUBG Mobile random hesab" },
-        { "name": "Destansı Random", "price": 300, "key": "pubg:Destansı Random", "desc": "PUBG Mobile random hesab", "badge": "Populyar" },
-        { "name": "Buz Random", "price": 400, "key": "pubg:Buz Random", "desc": "PUBG Mobile random hesab" },
-        { "name": "Maskara Random", "price": 500, "key": "pubg:Maskara Random", "desc": "PUBG Mobile random hesab", "badge": "Kampaniya", "gift": "Hədiyyə: Sadə Random" },
-        { "name": "VIP Random", "price": 1000, "key": "pubg:VIP Random", "desc": "PUBG Mobile random hesab", "badge": "Kampaniya", "gift": "Hədiyyə: Premium Random" },
-        { "name": "Mumya Random", "price": 2000, "key": "pubg:Mumya Random", "desc": "PUBG Mobile random hesab" }
+        {
+          "name": "Sadə Random",
+          "price": 100,
+          "key": "pubg:Sadə Random",
+          "desc": "PUBG Mobile random hesab",
+          "slug": "sade-random"
+        },
+        {
+          "name": "Premium Random",
+          "price": 200,
+          "key": "pubg:Premium Random",
+          "desc": "PUBG Mobile random hesab",
+          "slug": "premium-random"
+        },
+        {
+          "name": "Destansı Random",
+          "price": 300,
+          "key": "pubg:Destansı Random",
+          "desc": "PUBG Mobile random hesab",
+          "badge": "Populyar",
+          "slug": "destansi-random"
+        },
+        {
+          "name": "Buz Random",
+          "price": 400,
+          "key": "pubg:Buz Random",
+          "desc": "PUBG Mobile random hesab",
+          "slug": "buz-random"
+        },
+        {
+          "name": "Maskara Random",
+          "price": 500,
+          "key": "pubg:Maskara Random",
+          "desc": "PUBG Mobile random hesab",
+          "badge": "Kampaniya",
+          "gift": "Hədiyyə: Sadə Random",
+          "slug": "maskara-random"
+        },
+        {
+          "name": "VIP Random",
+          "price": 1000,
+          "key": "pubg:VIP Random",
+          "desc": "PUBG Mobile random hesab",
+          "badge": "Kampaniya",
+          "gift": "Hədiyyə: Premium Random",
+          "slug": "vip-random"
+        },
+        {
+          "name": "Mumya Random",
+          "price": 2000,
+          "key": "pubg:Mumya Random",
+          "desc": "PUBG Mobile random hesab",
+          "slug": "mumya-random"
+        }
       ]
     },
     "steam-hesablari": {
@@ -187,11 +468,32 @@
       "desc": "Hazır Steam hesabları — seçilmiş oyun sayı ilə. 1-dən 100-ə qədər oyunlu hesablar üçün tam siyahıya da baxa bilərsiniz.",
       "form": "account",
       "packages": [
-        { "name": "1 Oyunlu Hesab", "price": 200, "key": "steam:1 Oyunlu Hesab", "desc": "Seçilmiş 1 oyunlu Steam hesabı" },
-        { "name": "5 Oyunlu Hesab", "price": 800, "key": "steam:5 Oyunlu Hesab", "desc": "Seçilmiş 5 oyunlu Steam hesabı" },
-        { "name": "10 Oyunlu Hesab", "price": 1600, "key": "steam:10 Oyunlu Hesab", "desc": "Seçilmiş 10 oyunlu Steam hesabı" }
+        {
+          "name": "1 Oyunlu Hesab",
+          "price": 200,
+          "key": "steam:1 Oyunlu Hesab",
+          "desc": "Seçilmiş 1 oyunlu Steam hesabı",
+          "slug": "1-oyunlu-hesab"
+        },
+        {
+          "name": "5 Oyunlu Hesab",
+          "price": 800,
+          "key": "steam:5 Oyunlu Hesab",
+          "desc": "Seçilmiş 5 oyunlu Steam hesabı",
+          "slug": "5-oyunlu-hesab"
+        },
+        {
+          "name": "10 Oyunlu Hesab",
+          "price": 1600,
+          "key": "steam:10 Oyunlu Hesab",
+          "desc": "Seçilmiş 10 oyunlu Steam hesabı",
+          "slug": "10-oyunlu-hesab"
+        }
       ],
-      "more": { "text": "1–100 oyunlu bütün Steam hesabları", "href": "/category/steam" }
+      "more": {
+        "text": "1–100 oyunlu bütün Steam hesabları",
+        "href": "/category/steam"
+      }
     },
     "oyun-hesablari": {
       "section": "mehsullar",
@@ -201,7 +503,11 @@
       "desc": "Valorant, GTA, CS2 və digər oyunlar üzrə hesablar sifarişlə təmin olunur. Hansı oyunu istədiyinizi qeyd edin — qiymət və mövcudluq WhatsApp ilə bildirilir.",
       "form": "account",
       "packages": [
-        { "name": "Fərdi sifariş", "desc": "İstədiyiniz oyun üzrə hesab" }
+        {
+          "name": "Fərdi sifariş",
+          "desc": "İstədiyiniz oyun üzrə hesab",
+          "slug": "ferdi-sifaris"
+        }
       ]
     },
     "netflix-hesablari": {
@@ -212,7 +518,11 @@
       "desc": "Netflix hesabları və abunəliklər — mövcudluq və qiymət barədə WhatsApp ilə məlumat alın, sifarişinizi sürətlə tamamlayaq.",
       "form": "account",
       "packages": [
-        { "name": "Fərdi sifariş", "desc": "Netflix hesabı / abunəlik" }
+        {
+          "name": "Fərdi sifariş",
+          "desc": "Netflix hesabı / abunəlik",
+          "slug": "ferdi-sifaris"
+        }
       ]
     },
     "diger-mehsullar": {
@@ -223,7 +533,11 @@
       "desc": "YouTube Premium, Spotify Premium, Discord Nitro, Canva Pro və digər rəqəmsal məhsullar — istədiyiniz məhsulu qeyd edin, qiymət və mövcudluq WhatsApp ilə təsdiqlənir.",
       "form": "account",
       "packages": [
-        { "name": "Fərdi sifariş", "desc": "İstədiyiniz rəqəmsal məhsul" }
+        {
+          "name": "Fərdi sifariş",
+          "desc": "İstədiyiniz rəqəmsal məhsul",
+          "slug": "ferdi-sifaris"
+        }
       ]
     },
     "pubg-config": {
@@ -234,7 +548,802 @@
       "desc": "PUBG Premium Config — bansız full skin və emoji paketi. Sifarişdən sonra quraşdırma təlimatı verilir.",
       "form": "account",
       "packages": [
-        { "name": "Premium Config", "price": 500, "key": "config:Premium Config", "desc": "Bansız full skin və emoji paketi" }
+        {
+          "name": "Premium Config",
+          "price": 500,
+          "key": "config:Premium Config",
+          "desc": "Bansız full skin və emoji paketi",
+          "slug": "premium-config"
+        }
+      ]
+    },
+    "tiktok-xidmetleri": {
+      "name": "TikTok Xidmətləri",
+      "tagline": "İzləyici, bəyənmə, baxış və şərh",
+      "desc": "TikTok hesabınız üçün sürətli və təhlükəsiz SMM xidmətləri: izləyici, real izləyici, video baxışı, bəyənmə, şərh və canlı yayım baxışı.",
+      "icon": "/store-icons/tiktok-xidmetleri.svg",
+      "section": "xidmetler",
+      "form": "topup",
+      "idLabel": "TikTok istifadəçi adı və ya link",
+      "packages": [
+        {
+          "name": "TikTok 100 İzləyici",
+          "slug": "tiktok-100-izleyci",
+          "price": 110,
+          "old": 138,
+          "group": "İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 250 İzləyici",
+          "slug": "tiktok-250-izleyci",
+          "price": 220,
+          "old": 275,
+          "group": "İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 500 İzləyici",
+          "slug": "tiktok-500-izleyci",
+          "price": 385,
+          "old": 481,
+          "group": "İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 1000 İzləyici",
+          "slug": "tiktok-1000-izleyci",
+          "price": 660,
+          "old": 825,
+          "group": "İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 2000 İzləyici",
+          "slug": "tiktok-2000-izleyci",
+          "price": 1320,
+          "old": 1650,
+          "group": "İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 3000 İzləyici",
+          "slug": "tiktok-3000-izleyci",
+          "price": 1760,
+          "old": 2200,
+          "group": "İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 4000 İzləyici",
+          "slug": "tiktok-4000-izleyci",
+          "price": 2200,
+          "old": 2750,
+          "group": "İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 5000 İzləyici",
+          "slug": "tiktok-5000-izleyci",
+          "price": 2640,
+          "old": 3300,
+          "group": "İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 10000 İzləyici",
+          "slug": "tiktok-10000-izleyci",
+          "price": 4950,
+          "old": 6188,
+          "group": "İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 250 Real İzləyici",
+          "slug": "tiktok-real-250-izleyci",
+          "price": 220,
+          "old": 275,
+          "group": "Real İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 500 Real İzləyici",
+          "slug": "tiktok-real-500-izleyci",
+          "price": 440,
+          "old": 550,
+          "group": "Real İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 750 Real İzləyici",
+          "slug": "tiktok-real-750-izleyci",
+          "price": 660,
+          "old": 825,
+          "group": "Real İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 1000 Real İzləyici",
+          "slug": "tiktok-real-1000-izleyci",
+          "price": 880,
+          "old": 1100,
+          "group": "Real İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 2000 Real İzləyici",
+          "slug": "tiktok-real-2000-izleyci",
+          "price": 1650,
+          "old": 2062,
+          "group": "Real İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 3000 Real İzləyici",
+          "slug": "tiktok-real-3000-izleyci",
+          "price": 2530,
+          "old": 3162,
+          "group": "Real İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 5000 Real İzləyici",
+          "slug": "tiktok-real-5000-izleyci",
+          "price": 4070,
+          "old": 5088,
+          "group": "Real İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 10000 Real İzləyici",
+          "slug": "tiktok-real-10000-izleyci",
+          "price": 8030,
+          "old": 10038,
+          "group": "Real İzləyici",
+          "input": "TikTok istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 999 Video Baxışı",
+          "slug": "tiktok-999-video-baxis",
+          "price": 22,
+          "old": 28,
+          "group": "Video Baxışı",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 1000 Video Baxışı",
+          "slug": "tiktok-1000-video-baxis",
+          "price": 28,
+          "old": 35,
+          "group": "Video Baxışı",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 2000 Video Baxışı",
+          "slug": "tiktok-2000-video-baxis",
+          "price": 95,
+          "old": 119,
+          "group": "Video Baxışı",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 3000 Video Baxışı",
+          "slug": "tiktok-3000-video-baxis",
+          "price": 118,
+          "old": 148,
+          "group": "Video Baxışı",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 4000 Video Baxışı",
+          "slug": "tiktok-4000-video-baxis",
+          "price": 131,
+          "old": 164,
+          "group": "Video Baxışı",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 5000 Video Baxışı",
+          "slug": "tiktok-5000-video-baxis",
+          "price": 149,
+          "old": 186,
+          "group": "Video Baxışı",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 6000 Video Baxışı",
+          "slug": "tiktok-6000-video-baxis",
+          "price": 179,
+          "old": 224,
+          "group": "Video Baxışı",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 8000 Video Baxışı",
+          "slug": "tiktok-8000-video-baxis",
+          "price": 200,
+          "old": 250,
+          "group": "Video Baxışı",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 9000 Video Baxışı",
+          "slug": "tiktok-9000-video-baxis",
+          "price": 219,
+          "old": 274,
+          "group": "Video Baxışı",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 10000 Video Baxışı",
+          "slug": "tiktok-10000-video-baxis",
+          "price": 246,
+          "old": 308,
+          "group": "Video Baxışı",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 15000 Video Baxışı",
+          "slug": "tiktok-15000-video-baxis",
+          "price": 576,
+          "old": 720,
+          "group": "Video Baxışı",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 20000 Video Baxışı",
+          "slug": "tiktok-20000-video-baxis",
+          "price": 712,
+          "old": 890,
+          "group": "Video Baxışı",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 150 Canlı Baxışı",
+          "slug": "tiktok-150-canli-baxis",
+          "price": 469,
+          "old": 586,
+          "group": "Canlı Yayım Baxışı",
+          "input": "Canlı yayım linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 250 Canlı Baxışı",
+          "slug": "tiktok-250-canli-baxis",
+          "price": 835,
+          "old": 1044,
+          "group": "Canlı Yayım Baxışı",
+          "input": "Canlı yayım linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 500 Canlı Baxışı",
+          "slug": "tiktok-500-canli-baxis",
+          "price": 1329,
+          "old": 1661,
+          "group": "Canlı Yayım Baxışı",
+          "input": "Canlı yayım linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 111 Bəyənmə",
+          "slug": "tiktok-111-beyeni",
+          "price": 41,
+          "old": 51,
+          "group": "Bəyənmə",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 500 Bəyənmə",
+          "slug": "tiktok-500-beyeni",
+          "price": 96,
+          "old": 120,
+          "group": "Bəyənmə",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 750 Bəyənmə",
+          "slug": "tiktok-750-beyeni",
+          "price": 124,
+          "old": 155,
+          "group": "Bəyənmə",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 1000 Bəyənmə",
+          "slug": "tiktok-1000-beyeni",
+          "price": 154,
+          "old": 192,
+          "group": "Bəyənmə",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 2000 Bəyənmə",
+          "slug": "tiktok-2000-beyeni",
+          "price": 248,
+          "old": 310,
+          "group": "Bəyənmə",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 3000 Bəyənmə",
+          "slug": "tiktok-3000-beyeni",
+          "price": 374,
+          "old": 468,
+          "group": "Bəyənmə",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 4000 Bəyənmə",
+          "slug": "tiktok-4000-beyeni",
+          "price": 500,
+          "old": 625,
+          "group": "Bəyənmə",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 5000 Bəyənmə",
+          "slug": "tiktok-5000-beyeni",
+          "price": 627,
+          "old": 784,
+          "group": "Bəyənmə",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 10000 Bəyənmə",
+          "slug": "tiktok-10000-beyeni",
+          "price": 1155,
+          "old": 1444,
+          "group": "Bəyənmə",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 50 Şərh",
+          "slug": "tiktok-50-serh",
+          "price": 270,
+          "old": 338,
+          "group": "Şərh",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 100 Şərh",
+          "slug": "tiktok-100-serh",
+          "price": 517,
+          "old": 646,
+          "group": "Şərh",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 250 Şərh",
+          "slug": "tiktok-250-serh",
+          "price": 1239,
+          "old": 1549,
+          "group": "Şərh",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 500 Şərh",
+          "slug": "tiktok-500-serh",
+          "price": 2366,
+          "old": 2958,
+          "group": "Şərh",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 1000 Şərh",
+          "slug": "tiktok-1000-serh",
+          "price": 4622,
+          "old": 5778,
+          "group": "Şərh",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 2500 Şərh",
+          "slug": "tiktok-2500-serh",
+          "price": 11392,
+          "old": 14240,
+          "group": "Şərh",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 5000 Şərh",
+          "slug": "tiktok-5000-serh",
+          "price": 23662,
+          "old": 29578,
+          "group": "Şərh",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "TikTok 10000 Şərh",
+          "slug": "tiktok-10000-serh",
+          "price": 44574,
+          "old": 55718,
+          "group": "Şərh",
+          "input": "Video linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        }
+      ]
+    },
+    "instagram-xidmetleri": {
+      "name": "Instagram Xidmətləri",
+      "tagline": "İzləyici, bəyənmə, baxış və şərh",
+      "desc": "Instagram hesabınız üçün sürətli və təhlükəsiz SMM xidmətləri: izləyici, bəyənmə, baxış və şərh paketləri.",
+      "icon": "/store-icons/instagram-xidmetleri.svg",
+      "section": "xidmetler",
+      "form": "topup",
+      "idLabel": "Instagram istifadəçi adı və ya link",
+      "packages": [
+        {
+          "name": "Instagram 50 Şərh",
+          "slug": "instagram-50-serh",
+          "price": 450,
+          "old": 562,
+          "group": "Şərh",
+          "input": "Post linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 100 Şərh",
+          "slug": "instagram-100-serh",
+          "price": 866,
+          "old": 1082,
+          "group": "Şərh",
+          "input": "Post linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 250 Şərh",
+          "slug": "instagram-250-serh",
+          "price": 1972,
+          "old": 2465,
+          "group": "Şərh",
+          "input": "Post linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 500 Şərh",
+          "slug": "instagram-500-serh",
+          "price": 3923,
+          "old": 4904,
+          "group": "Şərh",
+          "input": "Post linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 1000 Şərh",
+          "slug": "instagram-1000-serh",
+          "price": 7780,
+          "old": 9725,
+          "group": "Şərh",
+          "input": "Post linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 2500 Şərh",
+          "slug": "instagram-2500-serh",
+          "price": 19284,
+          "old": 24105,
+          "group": "Şərh",
+          "input": "Post linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 5000 Şərh",
+          "slug": "instagram-5000-serh",
+          "price": 38349,
+          "old": 47936,
+          "group": "Şərh",
+          "input": "Post linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 10000 Şərh",
+          "slug": "instagram-10000-serh",
+          "price": 75049,
+          "old": 93811,
+          "group": "Şərh",
+          "input": "Post linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 100 İzləyici",
+          "slug": "instagram-100-izleyci",
+          "price": 178,
+          "old": 222,
+          "group": "İzləyici",
+          "input": "Instagram istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 250 İzləyici",
+          "slug": "instagram-250-izleyci",
+          "price": 334,
+          "old": 418,
+          "group": "İzləyici",
+          "input": "Instagram istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 750 İzləyici",
+          "slug": "instagram-750-izleyci",
+          "price": 976,
+          "old": 1220,
+          "group": "İzləyici",
+          "input": "Instagram istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 1000 İzləyici",
+          "slug": "instagram-1000-izleyci",
+          "price": 1338,
+          "old": 1672,
+          "group": "İzləyici",
+          "input": "Instagram istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 2500 İzləyici",
+          "slug": "instagram-2500-izleyci",
+          "price": 3069,
+          "old": 3836,
+          "group": "İzləyici",
+          "input": "Instagram istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 5000 İzləyici",
+          "slug": "instagram-5000-izleyci",
+          "price": 6358,
+          "old": 7948,
+          "group": "İzləyici",
+          "input": "Instagram istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 10000 İzləyici",
+          "slug": "instagram-10000-izleyci",
+          "price": 6805,
+          "old": 8506,
+          "group": "İzləyici",
+          "input": "Instagram istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 15000 İzləyici",
+          "slug": "instagram-15000-izleyci",
+          "price": 15488,
+          "old": 19360,
+          "group": "İzləyici",
+          "input": "Instagram istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 20000 İzləyici",
+          "slug": "instagram-20000-izleyci",
+          "price": 20834,
+          "old": 26042,
+          "group": "İzləyici",
+          "input": "Instagram istifadəçi adı və ya profil linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 100 Bəyənmə",
+          "slug": "instagram-100-beyeni",
+          "price": 67,
+          "old": 84,
+          "group": "Bəyənmə",
+          "input": "Post linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 500 Bəyənmə",
+          "slug": "instagram-500-beyeni",
+          "price": 149,
+          "old": 186,
+          "group": "Bəyənmə",
+          "input": "Post linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 1000 Bəyənmə",
+          "slug": "instagram-1000-beyeni",
+          "price": 245,
+          "old": 306,
+          "group": "Bəyənmə",
+          "input": "Post linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 2000 Bəyənmə",
+          "slug": "instagram-2000-beyeni",
+          "price": 481,
+          "old": 601,
+          "group": "Bəyənmə",
+          "input": "Post linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 3000 Bəyənmə",
+          "slug": "instagram-3000-beyeni",
+          "price": 616,
+          "old": 770,
+          "group": "Bəyənmə",
+          "input": "Post linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 5000 Bəyənmə",
+          "slug": "instagram-5000-beyeni",
+          "price": 867,
+          "old": 1084,
+          "group": "Bəyənmə",
+          "input": "Post linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 1000 Baxış",
+          "slug": "instagram-1000-baxis",
+          "price": 110,
+          "old": 138,
+          "group": "Baxış",
+          "input": "Post/Reels linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 3000 Baxış",
+          "slug": "instagram-3000-baxis",
+          "price": 276,
+          "old": 345,
+          "group": "Baxış",
+          "input": "Post/Reels linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 5000 Baxış",
+          "slug": "instagram-5000-baxis",
+          "price": 386,
+          "old": 482,
+          "group": "Baxış",
+          "input": "Post/Reels linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 8000 Baxış",
+          "slug": "instagram-8000-baxis",
+          "price": 497,
+          "old": 621,
+          "group": "Baxış",
+          "input": "Post/Reels linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 10000 Baxış",
+          "slug": "instagram-10000-baxis",
+          "price": 663,
+          "old": 829,
+          "group": "Baxış",
+          "input": "Post/Reels linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 15000 Baxış",
+          "slug": "instagram-15000-baxis",
+          "price": 994,
+          "old": 1242,
+          "group": "Baxış",
+          "input": "Post/Reels linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "Instagram 20000 Baxış",
+          "slug": "instagram-20000-baxis",
+          "price": 1216,
+          "old": 1520,
+          "group": "Baxış",
+          "input": "Post/Reels linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        }
+      ]
+    },
+    "youtube-xidmetleri": {
+      "name": "YouTube Xidmətləri",
+      "tagline": "Abunə xidməti",
+      "desc": "YouTube kanalınız üçün abunə xidməti — sürətli göndəriş, təhlükəsiz xidmət.",
+      "icon": "/store-icons/youtube-xidmetleri.svg",
+      "section": "xidmetler",
+      "form": "topup",
+      "idLabel": "Kanal linki",
+      "packages": [
+        {
+          "name": "YouTube 250 Abunə",
+          "slug": "youtube-250-abune",
+          "price": 290,
+          "old": 362,
+          "group": "Abunə",
+          "input": "Kanal linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "YouTube 500 Abunə",
+          "slug": "youtube-500-abune",
+          "price": 902,
+          "old": 1128,
+          "group": "Abunə",
+          "input": "Kanal linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "YouTube 1000 Abunə",
+          "slug": "youtube-1000-abune",
+          "price": 1661,
+          "old": 2076,
+          "group": "Abunə",
+          "input": "Kanal linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "YouTube 5000 Abunə",
+          "slug": "youtube-5000-abune",
+          "price": 7478,
+          "old": 9348,
+          "group": "Abunə",
+          "input": "Kanal linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        },
+        {
+          "name": "YouTube 10000 Abunə",
+          "slug": "youtube-10000-abune",
+          "price": 8199,
+          "old": 10249,
+          "group": "Abunə",
+          "input": "Kanal linki",
+          "desc": "Sürətli göndəriş. Xidmət sifariş təsdiqləndikdən sonra tətbiq olunur."
+        }
       ]
     }
   }

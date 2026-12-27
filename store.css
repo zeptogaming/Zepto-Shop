@@ -1305,3 +1305,94 @@ body.zh-page .footer {
     animation: none;
   }
 }
+
+/* ---------- Paket səhifəsi (hər paketin ayrıca ünvanı) ---------- */
+.zh-pkg-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.zh-pkg-link:hover {
+  color: var(--zh-purple3);
+}
+
+.zh-pkg-old {
+  color: var(--zh-muted);
+  text-decoration: line-through;
+  font-size: .82rem;
+  margin-right: 6px;
+}
+
+.zh-pkg-disc {
+  display: inline-grid;
+  place-items: center;
+  background: var(--zh-grad);
+  color: #fff;
+  border-radius: 99px;
+  font-size: .68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  margin-left: 6px;
+  vertical-align: 2px;
+}
+
+.zh-pkgd-desc {
+  margin: 4px 0 0;
+}
+
+.zh-pkgd-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 14px 0 4px;
+}
+
+.zh-pkgd-price b {
+  font-family: var(--zh-heading);
+  font-size: 1.7rem;
+  color: var(--zh-text);
+}
+
+.zh-pkgd-price s {
+  color: var(--zh-muted);
+  font-size: 1rem;
+}
+
+.zh-pkgd-disc {
+  background: var(--zh-grad);
+  color: #fff;
+  border-radius: 99px;
+  font-size: .78rem;
+  font-weight: 800;
+  padding: 3px 9px;
+}
+
+.zh-pkgd-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.zh-pkgd-buy {
+  text-decoration: none;
+}
+
+.zh-pkgd-cart {
+  font: inherit;
+  font-weight: 700;
+  font-size: .92rem;
+  border: 1px solid var(--zh-line2);
+  background: transparent;
+  color: var(--zh-text);
+  border-radius: 14px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+.zh-pkgd-cart:hover {
+  background: var(--zh-grad-soft);
+  border-color: var(--zh-purple);
+}

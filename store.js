@@ -15,6 +15,15 @@
   function fmt(p) {
     return p == null ? "Qiymət soruşun" : (Number(p) / 100).toFixed(2) + " ₼";
   }
+  function slugify(v) {
+    return String(v == null ? "" : v).toLowerCase()
+      .replace(/ə/g, "e").replace(/ğ/g, "g").replace(/ı/g, "i").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ş/g, "s").replace(/ç/g, "c")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+  }
+  function pkgSlugOf(pkg, idx) {
+    var s = pkg && pkg.slug ? pkg.slug : slugify(pkg && pkg.name);
+    return s || ("pkg-" + idx);
+  }
   function minPrice(cat) {
     var prices = (cat.packages || []).map(function (p) { return p.price; }).filter(function (p) { return p != null; });
     return prices.length ? Math.min.apply(null, prices) : null;
@@ -142,9 +151,9 @@
       trustStrip(data);
   }
 
-  function pkgRow(cat, pkg, idx) {
+  function pkgRow(base, catSlug, pkg, idx) {
     var pop = pkg.badge && /populyar|çox satılan/i.test(pkg.badge);
-    var h = '<div class="zh-pkg' + (pop ? " zh-pkg--pop" : "") + '"><div class="zh-pkg-info"><div class="zh-pkg-name">' + esc(pkg.name);
+    var h = '<div class="zh-pkg' + (pop ? " zh-pkg--pop" : "") + '"><div class="zh-pkg-info"><div class="zh-pkg-name"><a class="zh-pkg-link" href="/' + esc(base) + "/" + esc(catSlug) + "/" + esc(pkgSlugOf(pkg, idx)) + '">' + esc(pkg.name) + "</a>";
     if (pkg.badge) {
       var hot = /kampaniya/i.test(pkg.badge) ? " zh-pkg-tag--hot" : "";
       h += '<span class="zh-pkg-tag' + hot + '">' + esc(pkg.badge) + "</span>";
@@ -152,6 +161,10 @@
     h += "</div>";
     if (pkg.desc) h += '<div class="zh-pkg-desc">' + esc(pkg.desc) + "</div>";
     if (pkg.gift) h += '<div class="zh-pkg-gift">🎁 ' + esc(pkg.gift) + "</div>";
+    if (pkg.price != null && pkg.old && pkg.old > pkg.price) {
+      var disc = Math.round((1 - pkg.price / pkg.old) * 100);
+      h += '<span class="zh-pkg-old">' + esc(fmt(pkg.old)) + '</span><span class="zh-pkg-disc">-' + disc + "%</span>";
+    }
     h += pkg.price != null
       ? '<span class="zh-pkg-price">' + esc(fmt(pkg.price)) + "</span>"
       : '<span class="zh-pkg-price zh-pkg-price--ask">Qiymət soruşun</span>';
@@ -186,7 +199,7 @@
     order.forEach(function (g) {
       if (g) pkgs += '<h3 class="zh-group-title">' + esc(g) + "</h3>";
       pkgs += '<div class="zh-pkg-grid">';
-      groups[g].forEach(function (it) { pkgs += pkgRow(cat, it.p, it.i); });
+      groups[g].forEach(function (it) { pkgs += pkgRow(sec.base, slug, it.p, it.i); });
       pkgs += "</div>";
     });
     var note = cat.form === "topup"
@@ -205,6 +218,64 @@
       '<div class="zh-note">' + noteHtml + "</div>" +
       '<a class="zh-back" href="' + esc(sec.list) + '/">← ' + esc(sec.heading) + "</a>" +
       trustStrip(data);
+  }
+
+  function renderPackage(data, base, catSlug, pkgSlug, el) {
+    var cat = data.categories[catSlug];
+    var sec = sectionOf(data, catSlug);
+    if (!cat || !sec || sec.base !== base) { showError(el, data); return; }
+    var idx = -1, pkg = null;
+    (cat.packages || []).forEach(function (p, i) {
+      if (!pkg && pkgSlugOf(p, i) === pkgSlug) { idx = i; pkg = p; }
+    });
+    if (!pkg) { showError(el, data); return; }
+    document.title = pkg.name + " — " + cat.name + " | Zepto Shop";
+    var disc = pkg.old && pkg.price != null && pkg.old > pkg.price ? Math.round((1 - pkg.price / pkg.old) * 100) : 0;
+    var inputLabel = pkg.input || cat.idLabel || "Məlumat";
+    var rows = "";
+    (cat.packages || []).forEach(function (p, i) {
+      if (i !== idx) rows += pkgRow(sec.base, catSlug, p, i);
+    });
+    el.innerHTML =
+      crumbs(['<a href="/">Ana səhifə</a>', '<a href="' + esc(sec.list) + '">' + esc(sec.heading) + "</a>", '<a href="/' + esc(sec.base) + "/" + esc(catSlug) + '">' + esc(cat.name) + "</a>", "<b>" + esc(pkg.name) + "</b>"]) +
+      '<div class="zh-order-card zh-pkgd">' +
+      '<div class="zh-order-cat"><img src="' + esc(cat.icon) + '" width="62" height="62" alt=""><div><h1>' + esc(pkg.name) + "</h1><span>" + esc(cat.name) + "</span></div></div>" +
+      (pkg.desc ? '<p class="zh-pkg-desc zh-pkgd-desc">' + esc(pkg.desc) + "</p>" : "") +
+      '<div class="zh-pkgd-price">' + (pkg.price != null
+        ? "<b>" + esc(fmt(pkg.price)) + "</b>" + (disc ? "<s>" + esc(fmt(pkg.old)) + '</s><span class="zh-pkgd-disc">-' + disc + "%</span>" : "")
+        : "<b>Qiymət soruşun</b>") + "</div>" +
+      '<div class="zh-field"><label for="zh-pkg-target">' + esc(inputLabel) + ' <em>*</em></label><input id="zh-pkg-target" type="text" placeholder="' + esc(inputLabel) + '" autocomplete="off"><small data-err></small></div>' +
+      '<div class="zh-pkgd-actions">' +
+      '<a class="zh-btn-balance zh-pkgd-buy" href="?sifaris=1&amp;pkg=' + idx + '">İndi sifariş et</a>' +
+      '<button type="button" class="zh-pkgd-cart" id="zh-pkgd-cart">Səbətə əlavə et</button></div>' +
+      '<p class="zh-order-help">Sifariş təsdiqləndikdən sonra xidmət göstərdiyiniz məlumata tətbiq olunur. Sualınız varsa <a href="' + waLink(data, "Salam, Zepto Shop! " + cat.name + " — " + pkg.name + " barədə sualım var.") + '" target="_blank" rel="noopener">WhatsApp</a> ilə yazın.</p>' +
+      "</div>" +
+      (rows ? '<section class="zh-packages" aria-label="Digər paketlər"><div class="zh-sec-head"><div><h2>Digər paketlər</h2><p>' + esc(cat.name) + " paketlərindən digərləri.</p></div></div>" + '<div class="zh-pkg-grid">' + rows + "</div></section>" : "") +
+      stepsBlock() +
+      '<a class="zh-back" href="/' + esc(sec.base) + "/" + esc(catSlug) + '">← ' + esc(cat.name) + "</a>" +
+      trustStrip(data);
+
+    var targetInput = document.getElementById("zh-pkg-target");
+    var errEl = document.querySelector("[data-err]");
+    var cartBtn = document.getElementById("zh-pkgd-cart");
+    if (targetInput) targetInput.addEventListener("input", function () {
+      targetInput.removeAttribute("aria-invalid");
+      if (errEl) errEl.textContent = "";
+    });
+    if (cartBtn) cartBtn.addEventListener("click", function () {
+      if (!targetInput.value.trim()) {
+        targetInput.setAttribute("aria-invalid", "true");
+        targetInput.focus();
+        if (errEl) errEl.textContent = "Zəhmət olmasa " + inputLabel + " yazın.";
+        return;
+      }
+      if (window.ZSCart && pkg.price != null) {
+        window.ZSCart.add({ key: catSlug + "/" + pkgSlugOf(pkg, idx), name: cat.name + " — " + pkg.name, price: pkg.price, qty: 1, target: targetInput.value.trim() });
+        location.href = "/sebetim/";
+      } else if (errEl) {
+        errEl.textContent = "Bu paket üçün qiymət WhatsApp ilə təsdiqlənir.";
+      }
+    });
   }
 
   function renderOrder(data, slug, el) {
@@ -322,6 +393,10 @@
     var parts = path.split("/").filter(Boolean);
     if (renderHome(data)) return;
     if (!app) return;
+    if (parts.length === 3 && (parts[0] === "xidmet" || parts[0] === "mehsul")) {
+      renderPackage(data, parts[0], parts[1], parts[2], app);
+      return;
+    }
     if (parts.length === 1 && (parts[0] === "xidmetler" || parts[0] === "mehsullar")) {
       renderList(data, parts[0], app);
       return;
